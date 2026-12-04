@@ -88,7 +88,7 @@
 
     <section class="mb-8">
       <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
-        <div id="app-icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl shrink-0 shadow-sm overflow-hidden">
+        <div id="app-icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl shrink-0 shadow-sm">
           Z
         </div>
         <div>
@@ -242,7 +242,6 @@
         shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
         fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
         changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
-        icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
         image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
         downloadUrl: 'https://github.com',
         downloadLabel: 'Download APK (14.2 MB)',
@@ -263,12 +262,7 @@
 
       document.title = `${currentWork.title} (${currentWork.version}) — zentra dev.`;
       document.getElementById('crumb-title').textContent = currentWork.title;
-      const iconBox = document.getElementById('app-icon');
-      if (currentWork.icon) {
-        iconBox.innerHTML = `<img src="${currentWork.icon}" alt="${currentWork.title}" class="w-full h-full object-cover rounded-3xl" />`;
-      } else {
-        iconBox.textContent = currentWork.title.charAt(0);
-      }
+      document.getElementById('app-icon').textContent = currentWork.title.charAt(0);
       document.getElementById('app-title').textContent = currentWork.title;
       document.getElementById('app-version').textContent = currentWork.version;
       document.getElementById('app-short').textContent = currentWork.shortDesc;
@@ -307,10 +301,9 @@
       moreGrid.innerHTML = others.map(w => `
         <a href="app.html?id=${encodeURIComponent(w.id)}" class="bg-white border border-zinc-200 hover:border-zinc-950 rounded-2xl p-4 flex items-center justify-between gap-3 transition group">
           <div class="flex items-center gap-3 min-w-0">
-            ${w.icon
-              ? `<img src="${w.icon}" alt="${w.title}" class="w-10 h-10 rounded-xl object-cover border border-zinc-200 bg-zinc-950 shrink-0" />`
-              : `<div class="w-10 h-10 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-bold text-sm shrink-0 group-hover:bg-zentraBlue transition-colors">${w.title.charAt(0)}</div>`
-            }
+            <div class="w-10 h-10 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-bold text-sm shrink-0 group-hover:bg-zentraBlue transition-colors">
+              ${w.title.charAt(0)}
+            </div>
             <div class="truncate">
               <div class="font-display font-bold text-sm text-zinc-950 truncate">${w.title}</div>
               <div class="text-[11px] text-zinc-500">${w.categoryLabel} • ${w.version}</div>
