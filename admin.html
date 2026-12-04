@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zentra dev. — Admin Control Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            zentraBlue: '#1988D8',
+            zentraBlack: '#121214',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #121214;
+      -webkit-font-smoothing: antialiased;
+    }
+    .btn-primary-black {
+      background-color: #121214;
+      color: #FFFFFF;
+      border: 1.5px solid #121214;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary-black:hover {
+      background-color: #27272A;
+      border-color: #27272A;
+      transform: translateY(-1px);
+    }
+    .btn-outline-white {
+      background-color: #FFFFFF;
+      color: #121214;
+      border: 1.5px solid #121214;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-outline-white:hover {
+      background-color: #F4F4F5;
+    }
+    .input-field {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid #D4D4D8;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #121214;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #121214;
+      box-shadow: 0 0 0 3px rgba(25, 136, 216, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="selection:bg-zentraBlue selection:text-white">
+
+  <!-- 1. ADMIN LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="bg-white border border-zinc-200 rounded-[28px] max-w-md w-full p-7 sm:p-9 shadow-sm">
+      <div class="mb-6">
+        <svg class="h-8 w-auto mb-3" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">zen</text>
+          <path d="M66 15.5V31.5C66 35.2 68.3 37.2 71.8 37.2C73.4 37.2 74.8 36.8 75.8 36.2" stroke="#121214" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M59.5 21.5H74.5C77.5 21.5 79.5 19.3 79.5 16.5C79.5 13.5 77.2 11.2 74 11.2C70.2 11.2 66 14.2 66 19.5" stroke="#121214" stroke-width="4.4" stroke-linecap="round"/>
+          <text x="80" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">ra</text>
+          <text x="122" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#1988D8">dev.</text>
+        </svg>
+        <h1 class="font-display text-2xl font-extrabold text-zinc-950 tracking-tight">Admin Console</h1>
+        <p class="text-xs text-zinc-500 mt-1">Sign in with your Firebase Admin account.</p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Admin Email</label>
+          <input type="email" id="admin-email" required placeholder="you@example.com" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Password</label>
+          <input type="password" id="admin-pass" required placeholder="••••••••" class="input-field" />
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-medium text-red-600"></p>
+
+        <button type="submit" id="login-submit-btn" class="btn-primary-black w-full py-3 rounded-full text-xs font-bold mt-2">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between text-xs">
+        <a href="index.html" class="text-zinc-500 hover:text-zinc-950 font-medium">← Back to Live Site</a>
+        <span class="text-[11px] text-zentraBlue font-semibold">Firebase Auth</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ADMIN DASHBOARD WORKSPACE -->
+  <div id="dashboard-screen" class="hidden min-h-screen pb-24">
+    <header class="sticky top-3 z-40 px-4">
+      <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-zinc-200 rounded-full px-4 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+        <div class="flex items-center gap-2.5">
+          <span class="font-display font-extrabold text-base text-zinc-950">zentra <span class="text-zentraBlue">dev.</span></span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-950 text-white">Admin</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="index.html" target="_blank" class="btn-outline-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
+            View Site ↗
+          </a>
+          <button onclick="handleLogout()" class="text-xs font-semibold text-zinc-500 hover:text-zinc-950 px-2.5 py-1.5">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8">
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-7">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+          <div class="text-[11px] text-zinc-500 font-medium">Total Releases</div>
+          <div id="admin-stat-works" class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">04</div>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+          <div class="text-[11px] text-zinc-500 font-medium">Total Downloads</div>
+          <div id="admin-stat-downloads" class="font-display text-2xl font-extrabold text-zentraBlue mt-0.5">12,480</div>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+          <div class="text-[11px] text-zinc-500 font-medium">Active FAQs</div>
+          <div id="admin-stat-faqs" class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">04</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
+        <button data-tab="works" onclick="switchAdminTab('works')" class="admin-tab-btn btn-primary-black text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          All Works & Apps
+        </button>
+        <button data-tab="content" onclick="switchAdminTab('content')" class="admin-tab-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          Hero, Spotlight & Maker
+        </button>
+        <button data-tab="faqs" onclick="switchAdminTab('faqs')" class="admin-tab-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          FAQ Manager
+        </button>
+      </div>
+
+      <!-- TAB 1: ALL WORKS & APPS -->
+      <section id="tab-works" class="admin-tab-panel space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-zinc-950">Manage Releases</h2>
+            <p class="text-xs text-zinc-500">Add new APKs, web projects, update versions, or set Featured Spotlight.</p>
+          </div>
+          <button onclick="openWorkEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 shrink-0">
+            <span>+ Add New Work</span>
+          </button>
+        </div>
+
+        <div id="admin-works-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 2: HERO, SPOTLIGHT & MAKER -->
+      <section id="tab-content" class="admin-tab-panel hidden space-y-6">
+        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
+          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Hero Section Content</h3>
+          <p class="text-xs text-zinc-500 mb-5">Customize the main headline and badge shown at the top of your website.</p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Top Status Badge</label>
+              <input type="text" id="set-hero-badge" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Main Hero Headline</label>
+              <input type="text" id="set-hero-title" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Hero Subtitle</label>
+              <textarea id="set-hero-subtitle" rows="3" class="input-field"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
+          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Featured Dark Spotlight</h3>
+          <p class="text-xs text-zinc-500 mb-5">Control the prominent black showcase card right below the hero section.</p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Select Featured App / Project</label>
+              <select id="set-featured-id" class="input-field"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Spotlight Headline</label>
+              <input type="text" id="set-featured-headline" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Spotlight Description</label>
+              <textarea id="set-featured-desc" rows="2" class="input-field"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
+          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Maker Profile & Links</h3>
+          <p class="text-xs text-zinc-500 mb-5">Edit your developer bio, portrait image URL, and social links.</p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Maker Portrait / Workspace Image URL</label>
+              <input type="url" id="set-maker-img" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Developer Bio</label>
+              <textarea id="set-maker-bio" rows="3" class="input-field"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1.5">GitHub Profile URL</label>
+                <input type="url" id="set-github-url" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Location / Tagline</label>
+                <input type="text" id="set-maker-location" class="input-field" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveSiteSettings()" class="btn-primary-black px-6 py-3 rounded-full text-xs font-bold">
+            Save All Site Settings
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: FAQ MANAGER -->
+      <section id="tab-faqs" class="admin-tab-panel hidden space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-zinc-950">FAQ Manager</h2>
+            <p class="text-xs text-zinc-500">Add or edit questions displayed at the bottom of the site.</p>
+          </div>
+          <button onclick="openFaqEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full shrink-0">
+            + Add FAQ
+          </button>
+        </div>
+
+        <div id="admin-faqs-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT WORK MODAL -->
+  <div id="work-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="work-editor-heading" class="font-display text-lg font-extrabold text-zinc-950">Add New Release</h3>
+        <button onclick="closeWorkEditor()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700">✕</button>
+      </div>
+
+      <form onsubmit="saveWorkItem(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-work-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">App / Project Name *</label>
+            <input type="text" id="edit-work-title" required placeholder="e.g. Zentra Pulse" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Category *</label>
+            <select id="edit-work-cat" class="input-field">
+              <option value="android">Android App</option>
+              <option value="web">Web Project</option>
+              <option value="tools">Dev Tool</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Version *</label>
+            <input type="text" id="edit-work-ver" required placeholder="v1.0.0" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">File Size *</label>
+            <input type="text" id="edit-work-size" required placeholder="12.5 MB" class="input-field" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Short Card Summary *</label>
+          <input type="text" id="edit-work-short" required placeholder="One-line summary shown on the grid card" class="input-field" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Full Overview Description *</label>
+          <textarea id="edit-work-full" rows="3" required placeholder="Detailed description shown on download page" class="input-field"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Changelog / What's New</label>
+          <textarea id="edit-work-changelog" rows="2" placeholder="• Initial release&#10;• Added dark mode" class="input-field"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Direct Download URL (GitHub Release / Drive) *</label>
+          <input type="url" id="edit-work-dl-url" required placeholder="https://github.com/..." class="input-field" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Download Button Label</label>
+            <input type="text" id="edit-work-dl-label" placeholder="Download APK (12 MB)" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Live Demo URL (Optional)</label>
+            <input type="url" id="edit-work-demo-url" placeholder="https://..." class="input-field" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Banner / Screenshot Image URL</label>
+          <input type="url" id="edit-work-img" placeholder="https://..." class="input-field" />
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" onclick="closeWorkEditor()" class="btn-outline-white flex-1 py-2.5 rounded-full text-xs font-bold">Cancel</button>
+          <button type="submit" class="btn-primary-black flex-1 py-2.5 rounded-full text-xs font-bold">Save Release</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT FAQ MODAL -->
+  <div id="faq-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="faq-editor-heading" class="font-display text-lg font-extrabold text-zinc-950">Add FAQ</h3>
+        <button onclick="closeFaqEditor()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700">✕</button>
+      </div>
+
+      <form onsubmit="saveFaqItem(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-faq-idx" value="-1" />
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Question *</label>
+          <input type="text" id="edit-faq-q" required placeholder="e.g. Are these apps safe to install?" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Answer *</label>
+          <textarea id="edit-faq-a" rows="3" required placeholder="Write a clear, helpful answer..." class="input-field"></textarea>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" onclick="closeFaqEditor()" class="btn-outline-white flex-1 py-2.5 rounded-full text-xs font-bold">Cancel</button>
+          <button type="submit" class="btn-primary-black flex-1 py-2.5 rounded-full text-xs font-bold">Save FAQ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden bg-zinc-950 text-white text-xs font-semibold px-4 py-3 rounded-full shadow-lg border border-zinc-800">
+    Saved!
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const STORAGE_KEY = 'zentra_dev_site_data_v1';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCgGZNzd80jjn42hPtmMr88ryeGjyHg0Pw",
+      authDomain: "zentra-dev-f17b6.firebaseapp.com",
+      projectId: "zentra-dev-f17b6",
+      storageBucket: "zentra-dev-f17b6.firebasestorage.app",
+      messagingSenderId: "820116393094",
+      appId: "1:820116393094:web:57f055864e4122c69d1507"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const siteDocRef = doc(db, "zentraSite", "main");
+
+    const defaultData = {
+      settings: {
+        heroBadge: 'Independent App & Web Studio',
+        heroTitle: 'Apps and web experiences built with obsession for detail.',
+        heroSubtitle: 'Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.',
+        featuredId: 'zentra-pulse',
+        featuredHeadline: 'Zentra Pulse — Minimal Audio & Focus Engine.',
+        featuredDesc: 'Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.',
+        makerImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+        makerBio: 'No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.',
+        githubUrl: 'https://github.com',
+        makerLocation: 'Crafted in Sri Lanka for users and creators everywhere.'
+      },
+      works: [
+        {
+          id: 'zentra-pulse',
+          title: 'Zentra Pulse',
+          category: 'android',
+          categoryLabel: 'Android App',
+          version: 'v2.4.0',
+          size: '14.2 MB',
+          downloads: 5420,
+          featured: true,
+          shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
+          fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
+          changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
+          image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
+          downloadUrl: 'https://github.com',
+          downloadLabel: 'Download APK (14.2 MB)',
+          demoUrl: ''
+        },
+        {
+          id: 'zentra-folio',
+          title: 'Zentra Minimal UI Kit',
+          category: 'web',
+          categoryLabel: 'Web Project',
+          version: 'v1.8',
+          size: '2.1 MB',
+          downloads: 3190,
+          featured: false,
+          shortDesc: 'High-contrast white & black Tailwind component system for modern creators.',
+          fullDesc: 'A crisp, responsive web template and component library inspired by modern product landing pages. Zero bloat, pure HTML & Tailwind CSS.',
+          changelog: '• Added 12 new bento grid cards\n• Improved mobile touch target spacing',
+          image: 'https://placehold.co/800x450/F4F4F5/121214?text=Zentra+Minimal+Web+UI',
+          downloadUrl: 'https://github.com',
+          downloadLabel: 'Download Source (.ZIP)',
+          demoUrl: 'https://zentra-dev.example.com'
+        },
+        {
+          id: 'quick-note-apk',
+          title: 'ZenNotes Offline',
+          category: 'android',
+          categoryLabel: 'Android App',
+          version: 'v1.3.2',
+          size: '6.8 MB',
+          downloads: 2410,
+          featured: false,
+          shortDesc: 'Instant markdown note-taking app with local encryption and zero cloud lock-in.',
+          fullDesc: 'Open and start typing in under 0.3 seconds. ZenNotes keeps all your thoughts stored locally in clean markdown files you own forever.',
+          changelog: '• Added biometric lock\n• Export notes as clean PDF or Markdown',
+          image: 'https://placehold.co/800x450/1988D8/FFFFFF?text=ZenNotes+Android',
+          downloadUrl: 'https://github.com',
+          downloadLabel: 'Download APK (6.8 MB)',
+          demoUrl: ''
+        },
+        {
+          id: 'api-tester-cli',
+          title: 'Zentra JSON Studio',
+          category: 'tools',
+          categoryLabel: 'Dev Tool',
+          version: 'v1.1.0',
+          size: '1.4 MB',
+          downloads: 1460,
+          featured: false,
+          shortDesc: 'Browser-based JSON formatter, validator, and diff checker for developers.',
+          fullDesc: 'Format massive JSON payloads locally inside your browser without sending sensitive API responses to any third-party server.',
+          changelog: '• Added tree-view search\n• One-click TypeScript interface generator',
+          image: 'https://placehold.co/800x450/18181B/1988D8?text=Zentra+JSON+Studio',
+          downloadUrl: 'https://github.com',
+          downloadLabel: 'Download Offline Tool',
+          demoUrl: 'https://json.example.com'
+        }
+      ],
+      faqs: [
+        {
+          q: 'Are all apps and web builds free to download?',
+          a: 'Yes. Every public release on Zentra dev. is free to download with zero ads, no subscriptions, and no hidden paywalls.'
+        },
+        {
+          q: 'How do I install Android APKs downloaded from here?',
+          a: 'Tap the downloaded .apk file in your browser or file manager. If Android asks for permission to install from unknown sources, allow it for your browser—all builds here are signed and verified by Zentra dev.'
+        },
+        {
+          q: 'Do I need to create an account to download?',
+          a: 'Never. Click any release card, hit the black Download button, and your file starts downloading immediately.'
+        },
+        {
+          q: 'Can I request a custom app or website?',
+          a: 'Yes! Reach out via GitHub or social links in the Maker section to discuss custom Android apps or web development projects.'
+        }
+      ]
+    };
+
+    let siteState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultData;
+
+    function showAdminToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    async function persistState(toastMsg = 'Saved & synced to Firebase!') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+      refreshAdminUI();
+      try {
+        await setDoc(siteDocRef, {
+          settings: siteState.settings,
+          works: siteState.works,
+          faqs: siteState.faqs,
+          updatedAt: Date.now()
+        }, { merge: true });
+        showAdminToast(toastMsg);
+      } catch (err) {
+        console.error('Firestore write error:', err);
+        showAdminToast('Saved locally — check Firebase login/rules');
+      }
+    }
+
+    async function loadCloudState() {
+      try {
+        const snap = await getDoc(siteDocRef);
+        if (snap.exists()) {
+          const cloud = snap.data();
+          siteState = {
+            settings: { ...defaultData.settings, ...(cloud.settings || {}) },
+            works: Array.isArray(cloud.works) ? cloud.works : defaultData.works,
+            faqs: Array.isArray(cloud.faqs) ? cloud.faqs : defaultData.faqs
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+        }
+      } catch (err) {
+        console.warn('Could not load cloud state:', err);
+      }
+      refreshAdminUI();
+    }
+
+    window.handleAdminLogin = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const pass = document.getElementById('admin-pass').value;
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-submit-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showAdminToast('Signed in to Zentra Admin!');
+      } catch (err) {
+        errEl.textContent = 'Invalid email or password. Check Firebase Authentication users.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Dashboard';
+      }
+    };
+
+    window.handleLogout = async function() {
+      await signOut(auth);
+      showAdminToast('Logged out.');
+    };
+
+    window.switchAdminTab = function(tabName) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('btn-outline-white');
+          btn.classList.add('btn-primary-black');
+        } else {
+          btn.classList.remove('btn-primary-black');
+          btn.classList.add('btn-outline-white');
+        }
+      });
+    };
+
+    function refreshAdminUI() {
+      document.getElementById('admin-stat-works').textContent = String(siteState.works.length).padStart(2, '0');
+      const totalDl = siteState.works.reduce((sum, w) => sum + (Number(w.downloads) || 0), 0);
+      document.getElementById('admin-stat-downloads').textContent = totalDl.toLocaleString();
+      document.getElementById('admin-stat-faqs').textContent = String(siteState.faqs.length).padStart(2, '0');
+
+      const worksContainer = document.getElementById('admin-works-list');
+      worksContainer.innerHTML = siteState.works.map(work => `
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base shrink-0">
+              ${work.title.charAt(0)}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="font-display font-bold text-sm text-zinc-950">${work.title}</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">${work.version}</span>
+                ${work.id === siteState.settings.featuredId ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue">★ Featured</span>' : ''}
+              </div>
+              <p class="text-xs text-zinc-500 mt-0.5">${work.categoryLabel} • ${work.size} • ${(work.downloads || 0).toLocaleString()} downloads</p>
+              <p class="text-xs text-zinc-600 mt-1 line-clamp-1">${work.shortDesc}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+            <button onclick="openWorkEditor('${work.id}')" class="btn-outline-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              Edit
+            </button>
+            <button onclick="deleteWorkItem('${work.id}')" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-full transition">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      const s = siteState.settings;
+      document.getElementById('set-hero-badge').value = s.heroBadge || '';
+      document.getElementById('set-hero-title').value = s.heroTitle || '';
+      document.getElementById('set-hero-subtitle').value = s.heroSubtitle || '';
+      document.getElementById('set-featured-headline').value = s.featuredHeadline || '';
+      document.getElementById('set-featured-desc').value = s.featuredDesc || '';
+      document.getElementById('set-maker-img').value = s.makerImg || '';
+      document.getElementById('set-maker-bio').value = s.makerBio || '';
+      document.getElementById('set-github-url').value = s.githubUrl || '';
+      document.getElementById('set-maker-location').value = s.makerLocation || '';
+
+      const featSelect = document.getElementById('set-featured-id');
+      featSelect.innerHTML = siteState.works.map(w => `
+        <option value="${w.id}" ${w.id === s.featuredId ? 'selected' : ''}>${w.title} (${w.version})</option>
+      `).join('');
+
+      const faqsContainer = document.getElementById('admin-faqs-list');
+      faqsContainer.innerHTML = siteState.faqs.map((faq, idx) => `
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-semibold text-sm text-zinc-950">${faq.q}</h4>
+            <p class="text-xs text-zinc-600 mt-1">${faq.a}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <button onclick="openFaqEditor(${idx})" class="btn-outline-white text-xs font-semibold px-3.5 py-1.5 rounded-full">Edit</button>
+            <button onclick="deleteFaqItem(${idx})" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.openWorkEditor = function(id = '') {
+      const modal = document.getElementById('work-editor-modal');
+      const heading = document.getElementById('work-editor-heading');
+
+      if (id) {
+        const work = siteState.works.find(w => w.id === id);
+        if (!work) return;
+        heading.textContent = `Edit ${work.title}`;
+        document.getElementById('edit-work-id').value = work.id;
+        document.getElementById('edit-work-title').value = work.title;
+        document.getElementById('edit-work-cat').value = work.category;
+        document.getElementById('edit-work-ver').value = work.version;
+        document.getElementById('edit-work-size').value = work.size;
+        document.getElementById('edit-work-short').value = work.shortDesc;
+        document.getElementById('edit-work-full').value = work.fullDesc;
+        document.getElementById('edit-work-changelog').value = work.changelog || '';
+        document.getElementById('edit-work-dl-url').value = work.downloadUrl;
+        document.getElementById('edit-work-dl-label').value = work.downloadLabel || '';
+        document.getElementById('edit-work-demo-url').value = work.demoUrl || '';
+        document.getElementById('edit-work-img').value = work.image || '';
+      } else {
+        heading.textContent = 'Add New Release';
+        document.getElementById('edit-work-id').value = '';
+        document.getElementById('edit-work-title').value = '';
+        document.getElementById('edit-work-cat').value = 'android';
+        document.getElementById('edit-work-ver').value = 'v1.0.0';
+        document.getElementById('edit-work-size').value = '';
+        document.getElementById('edit-work-short').value = '';
+        document.getElementById('edit-work-full').value = '';
+        document.getElementById('edit-work-changelog').value = '• Initial public release';
+        document.getElementById('edit-work-dl-url').value = '';
+        document.getElementById('edit-work-dl-label').value = '';
+        document.getElementById('edit-work-demo-url').value = '';
+        document.getElementById('edit-work-img').value = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeWorkEditor = function() {
+      const modal = document.getElementById('work-editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveWorkItem = async function(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('edit-work-id').value;
+      const cat = document.getElementById('edit-work-cat').value;
+      const catLabels = { android: 'Android App', web: 'Web Project', tools: 'Dev Tool' };
+      const title = document.getElementById('edit-work-title').value.trim();
+
+      const payload = {
+        id: existingId || title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        title,
+        category: cat,
+        categoryLabel: catLabels[cat] || 'Release',
+        version: document.getElementById('edit-work-ver').value.trim(),
+        size: document.getElementById('edit-work-size').value.trim(),
+        downloads: existingId ? (siteState.works.find(w => w.id === existingId)?.downloads || 0) : 0,
+        shortDesc: document.getElementById('edit-work-short').value.trim(),
+        fullDesc: document.getElementById('edit-work-full').value.trim(),
+        changelog: document.getElementById('edit-work-changelog').value.trim(),
+        downloadUrl: document.getElementById('edit-work-dl-url').value.trim(),
+        downloadLabel: document.getElementById('edit-work-dl-label').value.trim() || 'Download Build',
+        demoUrl: document.getElementById('edit-work-demo-url').value.trim(),
+        image: document.getElementById('edit-work-img').value.trim() || `https://placehold.co/800x450/121214/FFFFFF?text=${encodeURIComponent(title)}`
+      };
+
+      if (existingId) {
+        const idx = siteState.works.findIndex(w => w.id === existingId);
+        if (idx !== -1) siteState.works[idx] = payload;
+      } else {
+        siteState.works.unshift(payload);
+      }
+
+      closeWorkEditor();
+      await persistState(existingId ? 'Release updated in cloud!' : 'New release published!');
+    };
+
+    window.deleteWorkItem = async function(id) {
+      siteState.works = siteState.works.filter(w => w.id !== id);
+      await persistState('Release removed.');
+    };
+
+    window.saveSiteSettings = async function() {
+      siteState.settings = {
+        heroBadge: document.getElementById('set-hero-badge').value.trim(),
+        heroTitle: document.getElementById('set-hero-title').value.trim(),
+        heroSubtitle: document.getElementById('set-hero-subtitle').value.trim(),
+        featuredId: document.getElementById('set-featured-id').value,
+        featuredHeadline: document.getElementById('set-featured-headline').value.trim(),
+        featuredDesc: document.getElementById('set-featured-desc').value.trim(),
+        makerImg: document.getElementById('set-maker-img').value.trim(),
+        makerBio: document.getElementById('set-maker-bio').value.trim(),
+        githubUrl: document.getElementById('set-github-url').value.trim(),
+        makerLocation: document.getElementById('set-maker-location').value.trim()
+      };
+      await persistState('Site settings synced to cloud!');
+    };
+
+    window.openFaqEditor = function(idx = -1) {
+      const modal = document.getElementById('faq-editor-modal');
+      document.getElementById('edit-faq-idx').value = idx;
+      if (idx >= 0 && siteState.faqs[idx]) {
+        document.getElementById('faq-editor-heading').textContent = 'Edit FAQ';
+        document.getElementById('edit-faq-q').value = siteState.faqs[idx].q;
+        document.getElementById('edit-faq-a').value = siteState.faqs[idx].a;
+      } else {
+        document.getElementById('faq-editor-heading').textContent = 'Add FAQ';
+        document.getElementById('edit-faq-q').value = '';
+        document.getElementById('edit-faq-a').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeFaqEditor = function() {
+      const modal = document.getElementById('faq-editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveFaqItem = async function(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('edit-faq-idx').value);
+      const item = {
+        q: document.getElementById('edit-faq-q').value.trim(),
+        a: document.getElementById('edit-faq-a').value.trim()
+      };
+      if (idx >= 0) {
+        siteState.faqs[idx] = item;
+      } else {
+        siteState.faqs.push(item);
+      }
+      closeFaqEditor();
+      await persistState('FAQ synced to cloud!');
+    };
+
+    window.deleteFaqItem = async function(idx) {
+      siteState.faqs.splice(idx, 1);
+      await persistState('FAQ deleted.');
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('dashboard-screen').classList.remove('hidden');
+        await loadCloudState();
+      } else {
+        document.getElementById('dashboard-screen').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
