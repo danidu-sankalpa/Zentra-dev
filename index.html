@@ -79,7 +79,6 @@
   <!-- Floating Top Pill Navbar -->
   <header class="sticky top-3 z-40 px-4">
     <nav class="max-w-3xl mx-auto bg-white/90 backdrop-blur-md border border-zinc-200/90 shadow-xs rounded-full px-3 py-2 flex items-center justify-between gap-2">
-      <!-- Brand Logo SVG (zentra in black + dev. in #1988D8) -->
       <a href="#" class="flex items-center pl-2 pr-1 py-1 focus:outline-none" aria-label="Zentra dev Home">
         <svg class="h-6 w-auto" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <text x="0" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#18181B">zen</text>
@@ -90,7 +89,6 @@
         </svg>
       </a>
 
-      <!-- Nav Links -->
       <div class="hidden sm:flex items-center gap-5 text-xs font-medium text-zinc-600">
         <a href="#works" class="hover:text-zinc-950 transition">Works</a>
         <a href="#craft" class="hover:text-zinc-950 transition">Craft</a>
@@ -98,7 +96,6 @@
         <a href="#faq" class="hover:text-zinc-950 transition">FAQ</a>
       </div>
 
-      <!-- Special Black Pill CTA -->
       <a href="#works" class="btn-primary-black text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-1.5">
         <span>Downloads</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -135,7 +132,6 @@
         Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.
       </p>
 
-      <!-- CTA Button Row (Black Primary + White w/ Black Border Secondary) -->
       <div class="flex flex-wrap items-center gap-3 mb-4">
         <a href="#works" class="btn-primary-black px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -206,14 +202,16 @@
           </div>
         </div>
 
-        <!-- Preview Screen Mockup -->
         <div class="bg-[#1B1B1F] border border-zinc-800 rounded-2xl p-4 sm:p-6">
           <div class="flex items-center justify-between text-[11px] text-zinc-400 pb-4 mb-4 border-b border-zinc-800/80">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-zentraBlue"></span>
-              <span id="featured-card-name" class="ml-2 font-medium text-zinc-200">Zentra Pulse</span>
+              <img id="featured-card-icon" src="" alt="" class="hidden w-5 h-5 rounded-md object-cover border border-zinc-700" />
+              <span id="featured-card-dots" class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zentraBlue"></span>
+              </span>
+              <span id="featured-card-name" class="ml-1 font-medium text-zinc-200">Zentra Pulse</span>
             </div>
             <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[10px]">v2.4.0</span>
           </div>
@@ -246,7 +244,6 @@
           </h2>
         </div>
 
-        <!-- Search Input -->
         <div class="relative w-full sm:w-64">
           <input
             type="text"
@@ -261,7 +258,6 @@
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
         <button onclick="setCategory('all')" data-cat="all" class="cat-btn btn-primary-black text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
           All Works
@@ -277,10 +273,8 @@
         </button>
       </div>
 
-      <!-- Works Grid -->
       <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-      <!-- Empty State -->
       <div id="empty-works" class="hidden text-center py-12 bg-white border border-zinc-200 rounded-3xl">
         <p class="text-sm font-semibold text-zinc-800 mb-1">No matching works found</p>
         <p class="text-xs text-zinc-500">Try clearing your search or switching category filters.</p>
@@ -460,6 +454,7 @@
           shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
           fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
           changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
+          icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
           image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download APK (14.2 MB)',
@@ -477,6 +472,7 @@
           shortDesc: 'High-contrast white & black Tailwind component system for modern creators.',
           fullDesc: 'A crisp, responsive web template and component library inspired by modern product landing pages. Zero bloat, pure HTML & Tailwind CSS.',
           changelog: '• Added 12 new bento grid cards\n• Improved mobile touch target spacing',
+          icon: 'https://placehold.co/200x200/18181B/FFFFFF?text=UI',
           image: 'https://placehold.co/800x450/F4F4F5/121214?text=Zentra+Minimal+Web+UI',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download Source (.ZIP)',
@@ -494,6 +490,7 @@
           shortDesc: 'Instant markdown note-taking app with local encryption and zero cloud lock-in.',
           fullDesc: 'Open and start typing in under 0.3 seconds. ZenNotes keeps all your thoughts stored locally in clean markdown files you own forever.',
           changelog: '• Added biometric lock\n• Export notes as clean PDF or Markdown',
+          icon: 'https://placehold.co/200x200/1988D8/FFFFFF?text=ZN',
           image: 'https://placehold.co/800x450/1988D8/FFFFFF?text=ZenNotes+Android',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download APK (6.8 MB)',
@@ -511,6 +508,7 @@
           shortDesc: 'Browser-based JSON formatter, validator, and diff checker for developers.',
           fullDesc: 'Format massive JSON payloads locally inside your browser without sending sensitive API responses to any third-party server.',
           changelog: '• Added tree-view search\n• One-click TypeScript interface generator',
+          icon: 'https://placehold.co/200x200/121214/FFFFFF?text=JS',
           image: 'https://placehold.co/800x450/18181B/1988D8?text=Zentra+JSON+Studio',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download Offline Tool',
@@ -558,6 +556,13 @@
         document.getElementById('featured-desc').textContent = s.featuredDesc || featuredWork.shortDesc;
         document.getElementById('featured-card-name').textContent = featuredWork.title;
         document.getElementById('featured-card-ver').textContent = featuredWork.version;
+        const featIconEl = document.getElementById('featured-card-icon');
+        if (featuredWork.icon) {
+          featIconEl.src = featuredWork.icon;
+          featIconEl.classList.remove('hidden');
+        } else {
+          featIconEl.classList.add('hidden');
+        }
         document.getElementById('featured-get-link').href = targetUrl;
         document.getElementById('featured-changelog-link').href = targetUrl;
       }
@@ -594,9 +599,10 @@
           <div>
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors">
-                  ${work.title.charAt(0)}
-                </div>
+                ${work.icon
+                  ? `<img src="${work.icon}" alt="${work.title} logo" class="w-11 h-11 rounded-2xl object-cover border border-zinc-200 bg-zinc-950 shrink-0" />`
+                  : `<div class="w-11 h-11 rounded-2xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors shrink-0">${work.title.charAt(0)}</div>`
+                }
                 <div>
                   <h3 class="font-display font-bold text-base text-zinc-950 group-hover:text-zentraBlue transition-colors">
                     ${work.title}
