@@ -89,31 +89,30 @@
       <form onsubmit="handleAdminLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Admin Email</label>
-          <input type="email" id="admin-email" required placeholder="you@example.com" class="input-field" />
+          <input type="email" id="admin-email" required placeholder="admin@zentradev.com" class="input-field" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Password</label>
           <input type="password" id="admin-pass" required placeholder="••••••••" class="input-field" />
         </div>
 
-        <p id="login-error" class="hidden text-xs font-medium text-red-600"></p>
+        <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
 
-        <button type="submit" id="login-submit-btn" class="btn-primary-black w-full py-3 rounded-full text-xs font-bold mt-2">
+        <button id="login-submit-btn" type="submit" class="btn-primary-black w-full py-3 rounded-full text-sm font-bold">
           Sign In to Dashboard
         </button>
-      </form>
 
-      <div class="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between text-xs">
-        <a href="index.html" class="text-zinc-500 hover:text-zinc-950 font-medium">← Back to Live Site</a>
-        <span class="text-[11px] text-zentraBlue font-semibold">Firebase Auth</span>
-      </div>
+        <div class="text-center pt-1">
+          <a href="index.html" class="text-xs text-zinc-500 hover:text-zinc-950 underline">← Back to Main Site</a>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- 2. ADMIN DASHBOARD WORKSPACE -->
-  <div id="dashboard-screen" class="hidden min-h-screen pb-24">
-    <header class="sticky top-3 z-40 px-4">
-      <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-zinc-200 rounded-full px-4 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+  <!-- 2. ADMIN DASHBOARD -->
+  <div id="dashboard-screen" class="hidden min-h-screen pb-20">
+    <header class="sticky top-3 z-40 px-4 mb-8">
+      <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-zinc-200 rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="font-display font-extrabold text-base text-zinc-950">zentra <span class="text-zentraBlue">dev.</span></span>
           <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-950 text-white">Admin</span>
@@ -130,132 +129,129 @@
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8">
-      <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-7">
-        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+    <main class="max-w-4xl mx-auto px-5 sm:px-8">
+      <!-- Stats Overview -->
+      <section class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5">
           <div class="text-[11px] text-zinc-500 font-medium">Total Releases</div>
-          <div id="admin-stat-works" class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">04</div>
+          <div id="admin-stat-works" class="font-display text-2xl font-extrabold text-zinc-950 mt-1">00</div>
         </div>
-        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5">
           <div class="text-[11px] text-zinc-500 font-medium">Total Downloads</div>
-          <div id="admin-stat-downloads" class="font-display text-2xl font-extrabold text-zentraBlue mt-0.5">12,480</div>
+          <div id="admin-stat-downloads" class="font-display text-2xl font-extrabold text-zentraBlue mt-1">0</div>
         </div>
-        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5">
           <div class="text-[11px] text-zinc-500 font-medium">Active FAQs</div>
-          <div id="admin-stat-faqs" class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">04</div>
+          <div id="admin-stat-faqs" class="font-display text-2xl font-extrabold text-zinc-950 mt-1">00</div>
         </div>
-      </div>
+      </section>
 
+      <!-- Navigation Tabs -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
-        <button data-tab="works" onclick="switchAdminTab('works')" class="admin-tab-btn btn-primary-black text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+        <button onclick="switchAdminTab('works')" data-tab="works" class="admin-tab-btn btn-primary-black text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
           All Works & Apps
         </button>
-        <button data-tab="content" onclick="switchAdminTab('content')" class="admin-tab-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+        <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
           Hero, Spotlight & Maker
         </button>
-        <button data-tab="faqs" onclick="switchAdminTab('faqs')" class="admin-tab-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          FAQ Manager
+        <button onclick="switchAdminTab('faqs')" data-tab="faqs" class="admin-tab-btn btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
+          FAQs
         </button>
       </div>
 
-      <!-- TAB 1: ALL WORKS & APPS -->
-      <section id="tab-works" class="admin-tab-panel space-y-5">
-        <div class="flex items-center justify-between gap-3">
+      <!-- TAB 1: WORKS MANAGER -->
+      <section id="tab-works" class="admin-tab-panel">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="font-display text-xl font-extrabold text-zinc-950">Manage Releases</h2>
-            <p class="text-xs text-zinc-500">Add new APKs, web projects, update versions, or set Featured Spotlight.</p>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Published Works & Downloads</h2>
+            <p class="text-xs text-zinc-500">Add apps, web builds, logos, versions, and direct download URLs.</p>
           </div>
-          <button onclick="openWorkEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 shrink-0">
-            <span>+ Add New Work</span>
+          <button onclick="openWorkEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5">
+            <span>+ Add Release</span>
           </button>
         </div>
 
         <div id="admin-works-list" class="space-y-3"></div>
       </section>
 
-      <!-- TAB 2: HERO, SPOTLIGHT & MAKER -->
-      <section id="tab-content" class="admin-tab-panel hidden space-y-6">
-        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
-          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Hero Section Content</h3>
-          <p class="text-xs text-zinc-500 mb-5">Customize the main headline and badge shown at the top of your website.</p>
+      <!-- TAB 2: SITE SETTINGS -->
+      <section id="tab-settings" class="admin-tab-panel hidden">
+        <div class="bg-white border border-zinc-200 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Hero & Featured Spotlight</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Customize the main headlines and featured dark showcase card.</p>
+          </div>
 
-          <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Top Status Badge</label>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Hero Top Badge</label>
               <input type="text" id="set-hero-badge" class="input-field" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Main Hero Headline</label>
-              <input type="text" id="set-hero-title" class="input-field" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Hero Subtitle</label>
-              <textarea id="set-hero-subtitle" rows="3" class="input-field"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
-          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Featured Dark Spotlight</h3>
-          <p class="text-xs text-zinc-500 mb-5">Control the prominent black showcase card right below the hero section.</p>
-
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Select Featured App / Project</label>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Featured App / Project</label>
               <select id="set-featured-id" class="input-field"></select>
             </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Hero Main Title</label>
+            <input type="text" id="set-hero-title" class="input-field" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Hero Subtitle</label>
+            <textarea id="set-hero-subtitle" rows="2" class="input-field"></textarea>
+          </div>
+
+          <div class="border-t border-zinc-100 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Spotlight Headline</label>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Spotlight Headline</label>
               <input type="text" id="set-featured-headline" class="input-field" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Spotlight Description</label>
-              <textarea id="set-featured-desc" rows="2" class="input-field"></textarea>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Spotlight Description</label>
+              <input type="text" id="set-featured-desc" class="input-field" />
             </div>
           </div>
-        </div>
 
-        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
-          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Maker Profile & Links</h3>
-          <p class="text-xs text-zinc-500 mb-5">Edit your developer bio, portrait image URL, and social links.</p>
-
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Maker Portrait / Workspace Image URL</label>
-              <input type="url" id="set-maker-img" class="input-field" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Developer Bio</label>
-              <textarea id="set-maker-bio" rows="3" class="input-field"></textarea>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border-t border-zinc-100 pt-5">
+            <h3 class="font-display text-base font-extrabold text-zinc-950 mb-3">Maker Story & Links</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
-                <label class="block text-xs font-semibold text-zinc-700 mb-1.5">GitHub Profile URL</label>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Maker Image URL</label>
+                <input type="url" id="set-maker-img" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">GitHub Profile URL</label>
                 <input type="url" id="set-github-url" class="input-field" />
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Location / Tagline</label>
-                <input type="text" id="set-maker-location" class="input-field" />
-              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Maker Bio</label>
+              <textarea id="set-maker-bio" rows="3" class="input-field"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Location Tagline</label>
+              <input type="text" id="set-maker-location" class="input-field" />
             </div>
           </div>
-        </div>
 
-        <div class="flex justify-end">
-          <button onclick="saveSiteSettings()" class="btn-primary-black px-6 py-3 rounded-full text-xs font-bold">
-            Save All Site Settings
-          </button>
+          <div class="pt-2">
+            <button onclick="saveSiteSettings()" class="btn-primary-black px-6 py-3 rounded-full text-xs font-bold">
+              Save All Site Settings
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- TAB 3: FAQ MANAGER -->
-      <section id="tab-faqs" class="admin-tab-panel hidden space-y-5">
-        <div class="flex items-center justify-between gap-3">
+      <section id="tab-faqs" class="admin-tab-panel hidden">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="font-display text-xl font-extrabold text-zinc-950">FAQ Manager</h2>
-            <p class="text-xs text-zinc-500">Add or edit questions displayed at the bottom of the site.</p>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Frequently Asked Questions</h2>
+            <p class="text-xs text-zinc-500">Manage questions shown at the bottom of the home page.</p>
           </div>
-          <button onclick="openFaqEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full shrink-0">
+          <button onclick="openFaqEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full">
             + Add FAQ
           </button>
         </div>
@@ -266,17 +262,17 @@
   </div>
 
   <!-- ADD / EDIT WORK MODAL -->
-  <div id="work-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
-      <div class="flex items-center justify-between mb-5">
+  <div id="work-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl my-8">
+      <div class="flex items-center justify-between mb-4">
         <h3 id="work-editor-heading" class="font-display text-lg font-extrabold text-zinc-950">Add New Release</h3>
         <button onclick="closeWorkEditor()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700">✕</button>
       </div>
 
-      <form onsubmit="saveWorkItem(event)" class="space-y-3.5">
-        <input type="hidden" id="edit-work-id" />
+      <form onsubmit="saveWorkItem(event)" class="space-y-3.5 max-h-[75vh] overflow-y-auto pr-1">
+        <input type="hidden" id="edit-work-id" value="" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">App / Project Name *</label>
             <input type="text" id="edit-work-title" required placeholder="e.g. Zentra Pulse" class="input-field" />
@@ -291,7 +287,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Version *</label>
             <input type="text" id="edit-work-ver" required placeholder="v1.0.0" class="input-field" />
@@ -303,39 +299,45 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Short Card Summary *</label>
-          <input type="text" id="edit-work-short" required placeholder="One-line summary shown on the grid card" class="input-field" />
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">App / Project Logo Image URL *</label>
+          <input type="url" id="edit-work-icon" placeholder="https://... (Square App Logo Image)" class="input-field" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Full Overview Description *</label>
-          <textarea id="edit-work-full" rows="3" required placeholder="Detailed description shown on download page" class="input-field"></textarea>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Short Summary *</label>
+          <input type="text" id="edit-work-short" required placeholder="One-line description shown on the card" class="input-field" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Changelog / What's New</label>
-          <textarea id="edit-work-changelog" rows="2" placeholder="• Initial release&#10;• Added dark mode" class="input-field"></textarea>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Full Overview *</label>
+          <textarea id="edit-work-full" rows="3" required placeholder="Detailed explanation shown on the app download page..." class="input-field"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Direct Download URL (GitHub Release / Drive) *</label>
-          <input type="url" id="edit-work-dl-url" required placeholder="https://github.com/..." class="input-field" />
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Changelog (What's New)</label>
+          <textarea id="edit-work-changelog" rows="2" placeholder="• Added new dark theme&#10;• Bug fixes" class="input-field"></textarea>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Direct Download URL *</label>
+            <input type="url" id="edit-work-dl-url" required placeholder="https://github.com/.../releases/..." class="input-field" />
+          </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Download Button Label</label>
-            <input type="text" id="edit-work-dl-label" placeholder="Download APK (12 MB)" class="input-field" />
+            <input type="text" id="edit-work-dl-label" placeholder="Download APK (12.5 MB)" class="input-field" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Banner / Screenshot URL</label>
+            <input type="url" id="edit-work-img" placeholder="https://..." class="input-field" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Live Demo URL (Optional)</label>
             <input type="url" id="edit-work-demo-url" placeholder="https://..." class="input-field" />
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Banner / Screenshot Image URL</label>
-          <input type="url" id="edit-work-img" placeholder="https://..." class="input-field" />
         </div>
 
         <div class="flex items-center gap-2 pt-2">
@@ -423,6 +425,7 @@
           shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
           fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
           changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
+          icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
           image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download APK (14.2 MB)',
@@ -440,6 +443,7 @@
           shortDesc: 'High-contrast white & black Tailwind component system for modern creators.',
           fullDesc: 'A crisp, responsive web template and component library inspired by modern product landing pages. Zero bloat, pure HTML & Tailwind CSS.',
           changelog: '• Added 12 new bento grid cards\n• Improved mobile touch target spacing',
+          icon: 'https://placehold.co/200x200/18181B/FFFFFF?text=UI',
           image: 'https://placehold.co/800x450/F4F4F5/121214?text=Zentra+Minimal+Web+UI',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download Source (.ZIP)',
@@ -457,6 +461,7 @@
           shortDesc: 'Instant markdown note-taking app with local encryption and zero cloud lock-in.',
           fullDesc: 'Open and start typing in under 0.3 seconds. ZenNotes keeps all your thoughts stored locally in clean markdown files you own forever.',
           changelog: '• Added biometric lock\n• Export notes as clean PDF or Markdown',
+          icon: 'https://placehold.co/200x200/1988D8/FFFFFF?text=ZN',
           image: 'https://placehold.co/800x450/1988D8/FFFFFF?text=ZenNotes+Android',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download APK (6.8 MB)',
@@ -474,6 +479,7 @@
           shortDesc: 'Browser-based JSON formatter, validator, and diff checker for developers.',
           fullDesc: 'Format massive JSON payloads locally inside your browser without sending sensitive API responses to any third-party server.',
           changelog: '• Added tree-view search\n• One-click TypeScript interface generator',
+          icon: 'https://placehold.co/200x200/121214/FFFFFF?text=JS',
           image: 'https://placehold.co/800x450/18181B/1988D8?text=Zentra+JSON+Studio',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download Offline Tool',
@@ -597,9 +603,10 @@
       worksContainer.innerHTML = siteState.works.map(work => `
         <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base shrink-0">
-              ${work.title.charAt(0)}
-            </div>
+            ${work.icon
+              ? `<img src="${work.icon}" alt="${work.title}" class="w-11 h-11 rounded-xl object-cover border border-zinc-200 bg-zinc-950 shrink-0" />`
+              : `<div class="w-11 h-11 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base shrink-0">${work.title.charAt(0)}</div>`
+            }
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h4 class="font-display font-bold text-sm text-zinc-950">${work.title}</h4>
@@ -672,6 +679,7 @@
         document.getElementById('edit-work-dl-url').value = work.downloadUrl;
         document.getElementById('edit-work-dl-label').value = work.downloadLabel || '';
         document.getElementById('edit-work-demo-url').value = work.demoUrl || '';
+        document.getElementById('edit-work-icon').value = work.icon || '';
         document.getElementById('edit-work-img').value = work.image || '';
       } else {
         heading.textContent = 'Add New Release';
@@ -686,6 +694,7 @@
         document.getElementById('edit-work-dl-url').value = '';
         document.getElementById('edit-work-dl-label').value = '';
         document.getElementById('edit-work-demo-url').value = '';
+        document.getElementById('edit-work-icon').value = '';
         document.getElementById('edit-work-img').value = '';
       }
 
@@ -720,6 +729,7 @@
         downloadUrl: document.getElementById('edit-work-dl-url').value.trim(),
         downloadLabel: document.getElementById('edit-work-dl-label').value.trim() || 'Download Build',
         demoUrl: document.getElementById('edit-work-demo-url').value.trim(),
+        icon: document.getElementById('edit-work-icon').value.trim(),
         image: document.getElementById('edit-work-img').value.trim() || `https://placehold.co/800x450/121214/FFFFFF?text=${encodeURIComponent(title)}`
       };
 
