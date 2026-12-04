@@ -72,6 +72,67 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* ---------- Motion + icon system ---------- */
+    :root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+    .icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes nudgeDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    @keyframes pulseBlue { 0% { box-shadow: 0 0 0 0 rgba(25,136,216,0.5); } 70% { box-shadow: 0 0 0 7px rgba(25,136,216,0); } 100% { box-shadow: 0 0 0 0 rgba(25,136,216,0); } }
+    @keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+
+    /* scroll reveal (opacity persists, transform is released so hover effects still work) */
+    .reveal { opacity: 0; }
+    .reveal.in { opacity: 1; animation: fadeUp 0.8s var(--ease-out) var(--d, 0ms) backwards; }
+    .fade-up { animation: fadeUp 0.7s var(--ease-out) var(--d, 0ms) backwards; }
+
+    .live-dot { border-radius: 9999px; animation: pulseBlue 2s infinite; }
+    .live-dot-green { border-radius: 9999px; animation: pulseGreen 2s infinite; }
+
+    /* icon micro-interactions */
+    .i-slide, .i-back, .i-down, .i-upright { transition: transform 0.25s var(--ease-out); }
+    .btn-primary-black:hover .i-slide, .btn-outline-white:hover .i-slide, .press:hover .i-slide, .group:hover .i-slide, a:hover > .i-slide { transform: translateX(3px); }
+    .btn-primary-black:hover .i-back, .btn-outline-white:hover .i-back, .press:hover .i-back, .group:hover .i-back, a:hover > .i-back { transform: translateX(-3px); }
+    .btn-primary-black:hover .i-upright, .btn-outline-white:hover .i-upright, .press:hover .i-upright, .group:hover .i-upright { transform: translate(2px, -2px); }
+    .btn-primary-black:hover .i-down, .btn-outline-white:hover .i-down, .press:hover .i-down, .group:hover .i-down { animation: nudgeDown 0.9s ease-in-out infinite; }
+
+    /* press feedback */
+    .btn-primary-black:active, .btn-outline-white:active, .press:active { transform: translateY(0) scale(0.97); }
+    .press { transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease; }
+    .press:hover { transform: translateY(-1px); }
+
+    /* cards and icon tiles */
+    .bento-card:hover { transform: translateY(-4px); }
+    .tile { transition: transform 0.3s var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+    .group:hover .tile { transform: scale(1.08) rotate(-4deg); }
+    .group:hover .tile-light { background-color: #121214; color: #FFFFFF; }
+    .feature-tile { transition: border-color 0.2s ease, transform 0.25s var(--ease-out); }
+    .feature-tile:hover { border-color: #52525B; transform: translateY(-2px); }
+
+    /* floating nav gets a shadow after scrolling */
+    header nav, header > div { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+    header.scrolled nav, header.scrolled > div { box-shadow: 0 12px 32px -14px rgba(18, 18, 20, 0.22); background-color: rgba(255, 255, 255, 0.97); }
+
+    /* smooth FAQ accordion */
+    .faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s var(--ease-out), opacity 0.3s ease; }
+    .faq-panel.open { grid-template-rows: 1fr; opacity: 1; }
+    .faq-inner { overflow: hidden; min-height: 0; }
+    .faq-chevron { transition: transform 0.35s var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+    .faq-chevron.open { transform: rotate(180deg); background-color: #121214; color: #FFFFFF; }
+
+    /* toasts and modals */
+    #app-toast:not(.hidden), #admin-toast:not(.hidden) { animation: toastIn 0.35s var(--ease-out); }
+    #work-editor-modal.flex, #faq-editor-modal.flex { animation: fadeIn 0.2s ease-out; }
+    #work-editor-modal.flex > div, #faq-editor-modal.flex > div { animation: popIn 0.3s var(--ease-out); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; }
+    }
   </style>
 </head>
 <body class="selection:bg-zentraBlue selection:text-white">
@@ -98,9 +159,7 @@
 
       <a href="#works" class="btn-primary-black text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-1.5">
         <span>Downloads</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-        </svg>
+        <span data-icon="download" class="icon i-down w-3.5 h-3.5"></span>
       </a>
     </nav>
   </header>
@@ -119,28 +178,29 @@
         </svg>
       </div>
 
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-semibold text-zinc-700 mb-4">
-        <span class="w-2 h-2 rounded-full bg-zentraBlue"></span>
+      <div class="fade-up inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-semibold text-zinc-700 mb-4" style="--d:100ms">
+        <span class="live-dot w-2 h-2 rounded-full bg-zentraBlue"></span>
         <span id="hero-badge-text">Independent App & Web Studio</span>
       </div>
 
-      <h1 id="hero-title" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.08] max-w-2xl mb-4">
+      <h1 id="hero-title" style="--d:180ms" class="fade-up font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.08] max-w-2xl mb-4">
         Apps and web experiences built with obsession for detail.
       </h1>
 
-      <p id="hero-subtitle" class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl mb-7">
+      <p id="hero-subtitle" style="--d:260ms" class="fade-up text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl mb-7">
         Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.
       </p>
 
-      <div class="flex flex-wrap items-center gap-3 mb-4">
+      <div class="fade-up flex flex-wrap items-center gap-3 mb-4" style="--d:340ms">
         <a href="#works" class="btn-primary-black px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span data-icon="download" class="icon i-down w-4 h-4"></span>
           <span>Browse & Download Works</span>
         </a>
 
-        <a id="hero-featured-link" href="app.html?id=zentra-pulse" class="btn-outline-white px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+        <a id="hero-featured-link" href="#works" class="btn-outline-white px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
           <span>Latest Release</span>
           <span id="hero-latest-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue">v2.4</span>
+          <span data-icon="arrow-right" class="icon i-slide w-4 h-4"></span>
         </a>
 
         <a href="#maker" class="text-xs font-semibold text-zinc-600 hover:text-zinc-950 px-2 py-2 underline underline-offset-4">
@@ -148,33 +208,45 @@
         </a>
       </div>
 
-      <p class="text-[11px] text-zinc-500">
-        Direct APK & web releases • Free to download • <a href="admin.html" class="underline hover:text-zinc-800">Admin Console</a>
+      <p class="fade-up text-[11px] text-zinc-500" style="--d:420ms">
+        Direct APK & web releases • Free to download
       </p>
     </section>
 
     <!-- 2. QUICK STATS STRIP -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-zinc-200 mb-12">
-      <div>
-        <div id="stat-downloads" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950">12,480</div>
-        <div class="text-[11px] text-zinc-500 mt-0.5">Total downloads</div>
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-5 py-5 border-y border-zinc-200 mb-12">
+      <div class="group flex items-center gap-3 reveal" style="--d:0ms">
+        <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="download" class="icon w-5 h-5"></span></span>
+        <div>
+          <div id="stat-downloads" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">0</div>
+          <div class="text-[11px] text-zinc-500 mt-1">Total downloads</div>
+        </div>
       </div>
-      <div>
-        <div id="stat-apps" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950">04</div>
-        <div class="text-[11px] text-zinc-500 mt-0.5">Published builds</div>
+      <div class="group flex items-center gap-3 reveal" style="--d:80ms">
+        <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="package" class="icon w-5 h-5"></span></span>
+        <div>
+          <div id="stat-apps" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">00</div>
+          <div class="text-[11px] text-zinc-500 mt-1">Published builds</div>
+        </div>
       </div>
-      <div>
-        <div class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950">APK + Web</div>
-        <div class="text-[11px] text-zinc-500 mt-0.5">Supported formats</div>
+      <div class="group flex items-center gap-3 reveal" style="--d:160ms">
+        <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="layers" class="icon w-5 h-5"></span></span>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">APK + Web</div>
+          <div class="text-[11px] text-zinc-500 mt-1">Supported formats</div>
+        </div>
       </div>
-      <div>
-        <div class="font-display text-xl sm:text-2xl font-extrabold text-zentraBlue">100% Free</div>
-        <div class="text-[11px] text-zinc-500 mt-0.5">No paywalls or ads</div>
+      <div class="group flex items-center gap-3 reveal" style="--d:240ms">
+        <span class="tile w-10 h-10 rounded-xl bg-zentraBlue/10 text-zentraBlue flex items-center justify-center shrink-0"><span data-icon="sparkles" class="icon w-5 h-5"></span></span>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-extrabold text-zentraBlue leading-none">100% Free</div>
+          <div class="text-[11px] text-zinc-500 mt-1">No paywalls or ads</div>
+        </div>
       </div>
     </section>
 
     <!-- 3. FEATURED DARK SHOWCASE CARD -->
-    <section class="mb-16">
+    <section id="featured-section" class="reveal mb-16">
       <div class="bg-[#121214] text-white rounded-[28px] p-6 sm:p-9 border border-zinc-800 shadow-xl overflow-hidden relative">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-7">
           <div class="max-w-lg">
@@ -192,11 +264,12 @@
           </div>
 
           <div class="flex items-center gap-2.5 shrink-0">
-            <a id="featured-get-link" href="app.html?id=zentra-pulse" class="bg-white text-zinc-950 hover:bg-zinc-200 transition text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <a id="featured-get-link" href="#works" class="press bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+              <span data-icon="download" class="icon i-down w-3.5 h-3.5"></span>
               <span>Get Build</span>
             </a>
-            <a id="featured-changelog-link" href="app.html?id=zentra-pulse" class="bg-transparent text-white border border-zinc-600 hover:border-white transition text-xs font-semibold px-4 py-2.5 rounded-full">
+            <a id="featured-changelog-link" href="#works" class="press inline-flex items-center gap-1.5 bg-transparent text-white border border-zinc-600 hover:border-white text-xs font-semibold px-4 py-2.5 rounded-full">
+              <span data-icon="file-text" class="icon w-3.5 h-3.5"></span>
               Changelog
             </a>
           </div>
@@ -217,16 +290,16 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-              <div class="text-[11px] font-semibold text-white mb-1">Instant Launch</div>
+            <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="zap" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Instant Launch</div>
               <p class="text-[11px] text-zinc-400">Lightweight architecture built for fast startup & low memory.</p>
             </div>
-            <div class="bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-              <div class="text-[11px] font-semibold text-zentraBlue mb-1">Clean UI System</div>
+            <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-zentraBlue mb-1"><span data-icon="layout-grid" class="icon w-3.5 h-3.5"></span>Clean UI System</div>
               <p class="text-[11px] text-zinc-400">High legibility, crisp typography, and zero visual noise.</p>
             </div>
-            <div class="bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-              <div class="text-[11px] font-semibold text-white mb-1">Direct Releases</div>
+            <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="shield-check" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Direct Releases</div>
               <p class="text-[11px] text-zinc-400">Download verified builds straight from Zentra dev.</p>
             </div>
           </div>
@@ -236,7 +309,7 @@
 
     <!-- 4. ALL WORKS & DOWNLOADS HUB -->
     <section id="works" class="mb-16 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-zentraBlue">All Works & Downloads</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight mt-1">
@@ -252,24 +325,22 @@
             placeholder="Search apps or web builds..."
             class="w-full bg-white border border-zinc-300 focus:border-zinc-950 focus:outline-none rounded-full pl-9 pr-4 py-2 text-xs text-zinc-900 placeholder:text-zinc-400"
           />
-          <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
-          </svg>
+          <span data-icon="search" class="icon w-3.5 h-3.5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></span>
         </div>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
-        <button onclick="setCategory('all')" data-cat="all" class="cat-btn btn-primary-black text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          All Works
+        <button onclick="setCategory('all')" data-cat="all" class="cat-btn inline-flex items-center gap-1.5 btn-primary-black text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="layout-grid" class="icon w-3.5 h-3.5"></span>All Works
         </button>
-        <button onclick="setCategory('android')" data-cat="android" class="cat-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          Android Apps
+        <button onclick="setCategory('android')" data-cat="android" class="cat-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="smartphone" class="icon w-3.5 h-3.5"></span>Android Apps
         </button>
-        <button onclick="setCategory('web')" data-cat="web" class="cat-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          Web Projects
+        <button onclick="setCategory('web')" data-cat="web" class="cat-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="globe" class="icon w-3.5 h-3.5"></span>Web Projects
         </button>
-        <button onclick="setCategory('tools')" data-cat="tools" class="cat-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          Dev Tools
+        <button onclick="setCategory('tools')" data-cat="tools" class="cat-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="terminal" class="icon w-3.5 h-3.5"></span>Dev Tools
         </button>
       </div>
 
@@ -283,7 +354,7 @@
 
     <!-- 5. BENTO CAPABILITIES GRID -->
     <section id="craft" class="mb-16 scroll-mt-24">
-      <div class="mb-6">
+      <div class="reveal mb-6">
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
           Built for speed, clarity & control.
         </h2>
@@ -293,7 +364,8 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bento-card rounded-3xl p-6">
+        <div class="bento-card group reveal rounded-3xl p-6" style="--d:0ms">
+          <span class="tile tile-light w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-4"><span data-icon="smartphone" class="icon w-5 h-5"></span></span>
           <div class="text-xs font-bold text-zinc-950 mb-1.5">Native Android Craft</div>
           <p class="text-xs text-zinc-600 leading-relaxed mb-4">
             Responsive layouts, smooth transitions, and offline-first capabilities packaged into clean APK releases.
@@ -305,7 +377,8 @@
           </div>
         </div>
 
-        <div class="bento-card rounded-3xl p-6">
+        <div class="bento-card group reveal rounded-3xl p-6" style="--d:90ms">
+          <span class="tile tile-light w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-4"><span data-icon="globe" class="icon w-5 h-5"></span></span>
           <div class="text-xs font-bold text-zinc-950 mb-1.5">Modern Web Engineering</div>
           <p class="text-xs text-zinc-600 leading-relaxed mb-4">
             Fast-loading web apps, landing pages, and developer utilities designed with sharp visual hierarchy.
@@ -317,15 +390,17 @@
           </div>
         </div>
 
-        <div class="bg-[#121214] text-white border border-zinc-800 rounded-3xl p-6">
+        <div class="feature-tile group reveal bg-[#121214] text-white border border-zinc-800 rounded-3xl p-6" style="--d:180ms">
+          <span class="tile w-10 h-10 rounded-2xl bg-white/10 text-zentraBlue flex items-center justify-center mb-4"><span data-icon="eye" class="icon w-5 h-5"></span></span>
           <div class="text-xs font-bold text-zentraBlue mb-1.5">Direct & Transparent</div>
           <p class="text-xs text-zinc-300 leading-relaxed">
             Clear version numbers, release notes, file sizes, and direct download links—so you always know exactly what build you are getting.
           </p>
         </div>
 
-        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+        <div class="bento-card group reveal rounded-3xl p-6 flex flex-col justify-between" style="--d:270ms">
           <div>
+            <span class="tile tile-light w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-4"><span data-icon="refresh-cw" class="icon w-5 h-5"></span></span>
             <div class="text-xs font-bold text-zinc-950 mb-1.5">Continuous Updates</div>
             <p class="text-xs text-zinc-600 leading-relaxed">
               New features, bug fixes, and fresh projects are published regularly and managed directly through the Zentra dev. admin system.
@@ -333,7 +408,7 @@
           </div>
           <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px]">
             <span class="text-zinc-500">Status</span>
-            <span class="font-semibold text-zinc-900">● Actively Maintained</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-zinc-900"><span class="live-dot-green w-2 h-2 bg-emerald-500"></span>Actively Maintained</span>
           </div>
         </div>
       </div>
@@ -341,7 +416,7 @@
 
     <!-- 6. MAKER STORY SECTION -->
     <section id="maker" class="mb-16 scroll-mt-24">
-      <div class="bg-white border border-zinc-200 rounded-[28px] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+      <div class="reveal bg-white border border-zinc-200 rounded-[28px] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
         <div class="md:col-span-5">
           <div class="aspect-[4/4.3] rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200">
             <img
@@ -361,16 +436,19 @@
           <p id="maker-bio" class="text-sm text-zinc-600 leading-relaxed mb-4">
             No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.
           </p>
-          <p id="maker-location" class="text-xs font-medium text-zinc-500 mb-6">
-            Crafted in Sri Lanka for users and creators everywhere.
+          <p class="flex items-center gap-1.5 text-xs font-medium text-zinc-500 mb-6">
+            <span data-icon="map-pin" class="icon w-3.5 h-3.5"></span>
+            <span id="maker-location">Crafted in Sri Lanka for users and creators everywhere.</span>
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <a id="link-github" href="https://github.com" target="_blank" rel="noopener" class="btn-primary-black text-xs font-semibold px-4 py-2 rounded-full">
+            <a id="link-github" href="https://github.com" target="_blank" rel="noopener" class="btn-primary-black inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
+              <span data-icon="github" class="icon w-3.5 h-3.5"></span>
               GitHub Profile
             </a>
-            <a href="#works" class="btn-outline-white text-xs font-semibold px-4 py-2 rounded-full">
+            <a href="#works" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
               Explore Releases
+              <span data-icon="arrow-right" class="icon i-slide w-3.5 h-3.5"></span>
             </a>
           </div>
         </div>
@@ -379,7 +457,7 @@
 
     <!-- 7. FAQ ACCORDION SECTION -->
     <section id="faq" class="scroll-mt-24">
-      <div class="mb-6">
+      <div class="reveal mb-6">
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
           Questions
         </h2>
@@ -388,7 +466,7 @@
         </p>
       </div>
 
-      <div id="faq-list" class="bg-white border border-zinc-200 rounded-3xl divide-y divide-zinc-200 px-5 sm:px-7"></div>
+      <div id="faq-list" class="reveal bg-white border border-zinc-200 rounded-3xl divide-y divide-zinc-200 px-5 sm:px-7"></div>
     </section>
 
   </main>
@@ -404,16 +482,104 @@
       <div class="flex items-center gap-4">
         <a href="#works" class="hover:text-zinc-950 transition">Releases</a>
         <a href="#maker" class="hover:text-zinc-950 transition">About</a>
-        <a href="admin.html" class="text-zinc-400 hover:text-zinc-950 transition">Admin</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    /* zentra dev. UI helpers: icon set, scroll reveal, count-up, nav shadow */
+    (function () {
+      var P = {
+        'download': `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
+        'arrow-right': `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,
+        'arrow-left': `<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>`,
+        'arrow-up-right': `<path d="M7 7h10v10"/><path d="M7 17 17 7"/>`,
+        'external-link': `<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>`,
+        'search': `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
+        'chevron-down': `<path d="m6 9 6 6 6-6"/>`,
+        'x': `<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,
+        'plus': `<path d="M5 12h14"/><path d="M12 5v14"/>`,
+        'star': `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,
+        'shield-check': `<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>`,
+        'smartphone': `<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>`,
+        'globe': `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`,
+        'terminal': `<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>`,
+        'zap': `<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>`,
+        'layers': `<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>`,
+        'package': `<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
+        'github': `<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>`,
+        'layout-grid': `<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`,
+        'refresh-cw': `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
+        'eye': `<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>`,
+        'map-pin': `<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>`,
+        'log-out': `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`,
+        'pencil': `<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>`,
+        'trash': `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
+        'lock': `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+        'file-text': `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>`,
+        'sparkles': `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>`,
+        'info': `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
+        'help-circle': `<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>`
+      };
+
+      window.ic = function (name, cls) {
+        return '<svg class="' + (cls || 'w-4 h-4') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
+      };
+
+      window.hydrateIcons = function (root) {
+        (root || document).querySelectorAll('[data-icon]:empty').forEach(function (el) {
+          el.innerHTML = window.ic(el.dataset.icon, 'w-full h-full');
+          el.classList.add('icon');
+        });
+      };
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+
+      window.observeReveals = function (root) {
+        (root || document).querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+          if (!io || reduce) { el.classList.add('in'); } else { io.observe(el); }
+        });
+      };
+
+      window.animateNumber = function (el, to, dur, pad) {
+        dur = dur || 900; pad = pad || 0;
+        var fmt = function (v) { v = Math.round(v); return pad ? String(v).padStart(pad, '0') : v.toLocaleString(); };
+        var from = Number(el.dataset.val || 0);
+        el.dataset.val = to;
+        if (el._raf) cancelAnimationFrame(el._raf);
+        if (reduce || from === to) { el.textContent = fmt(to); return; }
+        var start = performance.now();
+        var tick = function (now) {
+          var t = Math.min(1, (now - start) / dur);
+          var e = 1 - Math.pow(1 - t, 3);
+          el.textContent = fmt(from + (to - from) * e);
+          if (t < 1) el._raf = requestAnimationFrame(tick);
+        };
+        el._raf = requestAnimationFrame(tick);
+      };
+
+      var hdr = document.querySelector('header');
+      if (hdr) {
+        var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      window.hydrateIcons();
+      window.observeReveals();
+    })();
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const STORAGE_KEY = 'zentra_dev_site_data_v1';
+    const STATS_KEY = 'zentra_dev_stats_v1';
 
     const firebaseConfig = {
       apiKey: "AIzaSyCgGZNzd80jjn42hPtmMr88ryeGjyHg0Pw",
@@ -427,6 +593,17 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const siteDocRef = doc(db, "zentraSite", "main");
+    const statsDocRef = doc(db, "zentraSite", "stats");
+
+    // ---------- helpers ----------
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+    function readCache(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+    }
+    function writeCache(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
+    }
 
     const defaultSiteData = {
       settings: {
@@ -535,45 +712,67 @@
       ]
     };
 
-    let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultSiteData;
-    let worksData = siteData.works || defaultSiteData.works;
-    let faqsData = siteData.faqs || defaultSiteData.faqs;
+    let siteData = readCache(STORAGE_KEY) || defaultSiteData;
+    let worksData = Array.isArray(siteData.works) ? siteData.works : defaultSiteData.works;
+    let faqsData = Array.isArray(siteData.faqs) ? siteData.faqs : defaultSiteData.faqs;
+    let statsData = (readCache(STATS_KEY) || {}).downloads || {};
     let currentCategory = 'all';
 
-    function applySiteSettings() {
-      const s = siteData.settings || defaultSiteData.settings;
-      document.getElementById('hero-badge-text').textContent = s.heroBadge || defaultSiteData.settings.heroBadge;
-      document.getElementById('hero-title').textContent = s.heroTitle || defaultSiteData.settings.heroTitle;
-      document.getElementById('hero-subtitle').textContent = s.heroSubtitle || defaultSiteData.settings.heroSubtitle;
+    // Total shown = base count set in admin + live visitor counter
+    function totalDownloads(work) {
+      return (Number(work.downloads) || 0) + (Number(statsData[work.id]) || 0);
+    }
 
+    function applySiteSettings() {
+      const s = { ...defaultSiteData.settings, ...(siteData.settings || {}) };
+      document.getElementById('hero-badge-text').textContent = s.heroBadge;
+      document.getElementById('hero-title').textContent = s.heroTitle;
+      document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+
+      // "Latest release" = the most recently added work (admin adds new ones at the top)
+      const latest = worksData[0];
+      const heroLink = document.getElementById('hero-featured-link');
+      if (latest) {
+        heroLink.href = `app.html?id=${encodeURIComponent(latest.id)}`;
+        document.getElementById('hero-latest-tag').textContent = latest.version || '';
+        heroLink.classList.remove('hidden');
+      } else {
+        heroLink.classList.add('hidden');
+      }
+
+      const featuredSection = document.getElementById('featured-section');
       const featuredWork = worksData.find(w => w.id === s.featuredId) || worksData[0];
       if (featuredWork) {
+        featuredSection.classList.remove('hidden');
         const targetUrl = `app.html?id=${encodeURIComponent(featuredWork.id)}`;
-        document.getElementById('hero-featured-link').href = targetUrl;
-        document.getElementById('hero-latest-tag').textContent = featuredWork.version;
         document.getElementById('featured-platform').textContent = `${featuredWork.categoryLabel} • ${featuredWork.size}`;
         document.getElementById('featured-title').textContent = s.featuredHeadline || featuredWork.title;
         document.getElementById('featured-desc').textContent = s.featuredDesc || featuredWork.shortDesc;
         document.getElementById('featured-card-name').textContent = featuredWork.title;
         document.getElementById('featured-card-ver').textContent = featuredWork.version;
         const featIconEl = document.getElementById('featured-card-icon');
-        if (featuredWork.icon) {
-          featIconEl.src = featuredWork.icon;
+        const iconUrl = safeUrl(featuredWork.icon);
+        if (iconUrl) {
+          featIconEl.src = iconUrl;
           featIconEl.classList.remove('hidden');
         } else {
           featIconEl.classList.add('hidden');
         }
         document.getElementById('featured-get-link').href = targetUrl;
         document.getElementById('featured-changelog-link').href = targetUrl;
+      } else {
+        featuredSection.classList.add('hidden');
       }
 
-      if (s.makerImg) document.getElementById('maker-image').src = s.makerImg;
+      const makerImg = safeUrl(s.makerImg);
+      if (makerImg) document.getElementById('maker-image').src = makerImg;
       if (s.makerBio) document.getElementById('maker-bio').textContent = s.makerBio;
       if (s.makerLocation) document.getElementById('maker-location').textContent = s.makerLocation;
-      if (s.githubUrl) document.getElementById('link-github').href = s.githubUrl;
+      const gh = safeUrl(s.githubUrl);
+      if (gh) document.getElementById('link-github').href = gh;
     }
 
-    function renderWorks() {
+    function renderWorks(animate = false) {
       const grid = document.getElementById('works-grid');
       const emptyState = document.getElementById('empty-works');
       const searchQuery = document.getElementById('work-search').value.toLowerCase().trim();
@@ -581,9 +780,9 @@
       const filtered = worksData.filter(item => {
         const matchesCat = currentCategory === 'all' || item.category === currentCategory;
         const matchesSearch =
-          item.title.toLowerCase().includes(searchQuery) ||
-          item.shortDesc.toLowerCase().includes(searchQuery) ||
-          item.categoryLabel.toLowerCase().includes(searchQuery);
+          String(item.title || '').toLowerCase().includes(searchQuery) ||
+          String(item.shortDesc || '').toLowerCase().includes(searchQuery) ||
+          String(item.categoryLabel || '').toLowerCase().includes(searchQuery);
         return matchesCat && matchesSearch;
       });
 
@@ -594,36 +793,38 @@
       }
 
       emptyState.classList.add('hidden');
-      grid.innerHTML = filtered.map(work => `
-        <a href="app.html?id=${encodeURIComponent(work.id)}" class="bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between group block">
+      grid.innerHTML = filtered.map((work, i) => {
+        const iconUrl = safeUrl(work.icon);
+        return `
+        <a href="app.html?id=${encodeURIComponent(work.id)}" style="--d:${Math.min(i, 8) * 70}ms" class="bento-card ${animate ? 'reveal' : ''} rounded-3xl p-5 sm:p-6 flex flex-col justify-between group block">
           <div>
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3">
-                ${work.icon
-                  ? `<img src="${work.icon}" alt="${work.title} logo" class="w-11 h-11 rounded-2xl object-cover border border-zinc-200 bg-zinc-950 shrink-0" />`
-                  : `<div class="w-11 h-11 rounded-2xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors shrink-0">${work.title.charAt(0)}</div>`
+                ${iconUrl
+                  ? `<img src="${esc(iconUrl)}" alt="${esc(work.title)} logo" class="w-11 h-11 rounded-2xl object-cover border border-zinc-200 bg-zinc-950 shrink-0" />`
+                  : `<div class="w-11 h-11 rounded-2xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors shrink-0">${esc(String(work.title || '?').charAt(0))}</div>`
                 }
                 <div>
                   <h3 class="font-display font-bold text-base text-zinc-950 group-hover:text-zentraBlue transition-colors">
-                    ${work.title}
+                    ${esc(work.title)}
                   </h3>
                   <div class="flex items-center gap-2 text-[11px] text-zinc-500 mt-0.5">
-                    <span class="font-semibold text-zinc-700">${work.categoryLabel}</span>
+                    <span class="font-semibold text-zinc-700">${esc(work.categoryLabel)}</span>
                     <span>•</span>
-                    <span>${work.version}</span>
+                    <span>${esc(work.version)}</span>
                     <span>•</span>
-                    <span>${work.size}</span>
+                    <span>${esc(work.size)}</span>
                   </div>
                 </div>
               </div>
 
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">
-                ${(work.downloads || 0).toLocaleString()} ↓
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">
+                ${ic('download', 'w-3 h-3')}${totalDownloads(work).toLocaleString()}
               </span>
             </div>
 
             <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-5">
-              ${work.shortDesc}
+              ${esc(work.shortDesc)}
             </p>
           </div>
 
@@ -631,11 +832,12 @@
             <span class="text-xs font-semibold text-zinc-900 group-hover:underline">View details & changelog</span>
             <span class="btn-primary-black text-[11px] font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1">
               <span>Download</span>
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              ${ic('arrow-right', 'w-3 h-3 block i-slide')}
             </span>
           </div>
-        </a>
-      `).join('');
+        </a>`;
+      }).join('');
+      observeReveals(grid);
     }
 
     window.setCategory = function(cat) {
@@ -649,57 +851,58 @@
           btn.classList.add('btn-outline-white');
         }
       });
-      renderWorks();
+      renderWorks(true);
     };
 
     window.filterWorks = function() {
-      renderWorks();
+      renderWorks(true);
     };
 
     function updateTotalStats() {
-      const totalDl = worksData.reduce((sum, item) => sum + (Number(item.downloads) || 0), 0);
-      document.getElementById('stat-downloads').textContent = totalDl.toLocaleString();
-      document.getElementById('stat-apps').textContent = String(worksData.length).padStart(2, '0');
+      const totalDl = worksData.reduce((sum, item) => sum + totalDownloads(item), 0);
+      animateNumber(document.getElementById('stat-downloads'), totalDl);
+      animateNumber(document.getElementById('stat-apps'), worksData.length, 700, 2);
     }
 
     function renderFaqs() {
       const container = document.getElementById('faq-list');
       container.innerHTML = faqsData.map((faq, idx) => `
         <div class="py-4">
-          <button onclick="toggleFaq(${idx})" class="w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
-            <span class="text-sm font-semibold text-zinc-900">${faq.q}</span>
-            <svg id="faq-icon-${idx}" class="w-4 h-4 text-zinc-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+          <button onclick="toggleFaq(${idx})" aria-expanded="false" aria-controls="faq-ans-${idx}" class="group w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
+            <span class="text-sm font-semibold text-zinc-900 group-hover:text-zentraBlue transition-colors">${esc(faq.q)}</span>
+            <span id="faq-icon-${idx}" class="faq-chevron icon w-7 h-7 rounded-full bg-zinc-100 text-zinc-600">${ic('chevron-down', 'w-4 h-4')}</span>
           </button>
-          <div id="faq-ans-${idx}" class="hidden pt-2 pr-6 text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            ${faq.a}
+          <div id="faq-ans-${idx}" class="faq-panel">
+            <div class="faq-inner">
+              <p class="pt-2 pr-9 text-xs sm:text-sm text-zinc-600 leading-relaxed">${esc(faq.a)}</p>
+            </div>
           </div>
         </div>
       `).join('');
     }
 
     window.toggleFaq = function(idx) {
-      const ans = document.getElementById(`faq-ans-${idx}`);
+      const panel = document.getElementById(`faq-ans-${idx}`);
       const icon = document.getElementById(`faq-icon-${idx}`);
-      const isHidden = ans.classList.contains('hidden');
-      ans.classList.toggle('hidden');
-      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      const open = panel.classList.toggle('open');
+      icon.classList.toggle('open', open);
+      icon.closest('button').setAttribute('aria-expanded', String(open));
     };
 
-    function renderAll() {
+    function renderAll(animate = false) {
       applySiteSettings();
-      renderWorks();
+      renderWorks(animate);
       renderFaqs();
       updateTotalStats();
     }
 
     async function syncFromCloud() {
-      renderAll();
+      renderAll(true);
       try {
-        const snap = await getDoc(siteDocRef);
-        if (snap.exists()) {
-          const cloudData = snap.data();
+        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDoc(statsDocRef)]);
+
+        if (siteSnap.exists()) {
+          const cloudData = siteSnap.data();
           siteData = {
             settings: { ...defaultSiteData.settings, ...(cloudData.settings || {}) },
             works: Array.isArray(cloudData.works) ? cloudData.works : defaultSiteData.works,
@@ -707,11 +910,15 @@
           };
           worksData = siteData.works;
           faqsData = siteData.faqs;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-          renderAll();
-        } else {
-          await setDoc(siteDocRef, { ...defaultSiteData, updatedAt: Date.now() });
+          writeCache(STORAGE_KEY, siteData);
         }
+
+        if (statsSnap.exists()) {
+          statsData = (statsSnap.data() || {}).downloads || {};
+          writeCache(STATS_KEY, { downloads: statsData });
+        }
+
+        renderAll();
       } catch (err) {
         console.warn('Using local cache:', err);
       }
