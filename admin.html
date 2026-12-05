@@ -365,6 +365,15 @@
       <form onsubmit="saveWorkItem(event)" class="space-y-3.5 max-h-[75vh] overflow-y-auto pr-1">
         <input type="hidden" id="edit-work-id" value="" />
 
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Status</label>
+          <select id="edit-work-status" onchange="applyStatusUI()" class="input-field">
+            <option value="released">Released (people can download it)</option>
+            <option value="soon">Coming soon (still in development)</option>
+          </select>
+          <p id="status-hint" class="text-[11px] text-zinc-500 mt-1"></p>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">App / Project Name *</label>
@@ -439,7 +448,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Live Demo URL (Optional)</label>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Live Demo URL (optional, shown for web projects and tools)</label>
           <input type="url" id="edit-work-demo-url" placeholder="https://..." class="input-field" />
         </div>
 
@@ -726,6 +735,13 @@
       box.innerHTML = u ? skelImg(u, 'preview', 'w-full h-full', 'w-full h-full object-cover object-top', '', true) : 'No image';
       sweepImages(box);
     }
+    window.applyStatusUI = function() {
+      const soon = document.getElementById('edit-work-status').value === 'soon';
+      ['edit-work-ver', 'edit-work-size', 'edit-work-dl-url'].forEach(id => { document.getElementById(id).required = !soon; });
+      document.getElementById('status-hint').textContent = soon
+        ? 'The page shows "Coming soon" with no download button. Version, size and download link can stay empty.'
+        : 'The page shows the download button, version and size.';
+    };
     window.updatePreviews = function() {
       setPreview('prev-icon', document.getElementById('edit-work-icon').value);
       setPreview('prev-img', document.getElementById('edit-work-img').value);
@@ -856,10 +872,11 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h4 class="font-display font-bold text-sm text-zinc-950">${esc(work.title)}</h4>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">${esc(work.version)}</span>
+                ${work.version ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">${esc(work.version)}</span>` : ''}
+                ${work.status === 'soon' ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Coming soon</span>' : ''}
                 ${work.id === siteState.settings.featuredId ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue">${ic('star', 'w-3 h-3')}Featured</span>` : ''}
               </div>
-              <p class="text-xs text-zinc-500 mt-0.5">${esc(work.categoryLabel)} • ${esc(work.size)} • ${totalDownloads(work).toLocaleString()} downloads</p>
+              <p class="text-xs text-zinc-500 mt-0.5">${esc(work.categoryLabel)}${work.status === 'soon' ? ' • not released yet' : ` • ${esc(work.size)} • ${totalDownloads(work).toLocaleString()} downloads`}</p>
               <p class="text-xs text-zinc-600 mt-1 line-clamp-1">${esc(work.shortDesc)}</p>
             </div>
           </div>
@@ -921,6 +938,7 @@
         document.getElementById('edit-work-id').value = work.id;
         document.getElementById('edit-work-title').value = work.title;
         document.getElementById('edit-work-cat').value = work.category;
+        document.getElementById('edit-work-status').value = work.status === 'soon' ? 'soon' : 'released';
         document.getElementById('edit-work-ver').value = work.version;
         document.getElementById('edit-work-size').value = work.size;
         document.getElementById('edit-work-short').value = work.shortDesc;
@@ -937,6 +955,7 @@
         document.getElementById('edit-work-id').value = '';
         document.getElementById('edit-work-title').value = '';
         document.getElementById('edit-work-cat').value = 'android';
+        document.getElementById('edit-work-status').value = 'released';
         document.getElementById('edit-work-ver').value = 'v1.0.0';
         document.getElementById('edit-work-size').value = '';
         document.getElementById('edit-work-short').value = '';
@@ -953,6 +972,7 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       updatePreviews();
+      applyStatusUI();
     };
 
     window.closeWorkEditor = function() {
@@ -976,6 +996,7 @@
         categoryLabel: catLabels[cat] || 'Release',
         version: document.getElementById('edit-work-ver').value.trim(),
         size: document.getElementById('edit-work-size').value.trim(),
+        status: document.getElementById('edit-work-status').value === 'soon' ? 'soon' : 'released',
         downloads: baseDl,
         shortDesc: document.getElementById('edit-work-short').value.trim(),
         fullDesc: document.getElementById('edit-work-full').value.trim(),
