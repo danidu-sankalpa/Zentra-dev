@@ -245,21 +245,21 @@
       </div>
 
       <p class="text-xs text-zinc-500">
-        Verified build hosted by <span class="font-semibold text-zinc-800">zentra <span class="text-zentraBlue">dev.</span></span> • Free, clean, no ads.
+        Hosted by <span class="font-semibold text-zinc-800">zentra <span class="text-zentraBlue">dev.</span></span> • Free, no ads.
       </p>
     </section>
 
     <section class="reveal grid grid-cols-3 gap-4 py-5 px-6 bg-white border border-zinc-200 rounded-3xl mb-8">
       <div>
-        <div class="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500"><span id="meta-category-icon" class="icon w-3.5 h-3.5"></span>Category</div>
+        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span id="meta-category-icon" class="icon w-3.5 h-3.5"></span>Category</div>
         <div id="meta-category" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">Android App</div>
       </div>
       <div>
-        <div class="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500"><span data-icon="package" class="icon w-3.5 h-3.5"></span>Package Size</div>
+        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="package" class="icon w-3.5 h-3.5"></span>Package Size</div>
         <div id="meta-size" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">14.2 MB</div>
       </div>
       <div>
-        <div class="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500"><span data-icon="download" class="icon w-3.5 h-3.5"></span>Total Downloads</div>
+        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="download" class="icon w-3.5 h-3.5"></span>Total Downloads</div>
         <div id="meta-downloads" data-sk class="font-display font-bold text-sm sm:text-base text-zentraBlue mt-0.5">0</div>
       </div>
     </section>
@@ -270,7 +270,7 @@
 
     <section class="reveal grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
       <div class="md:col-span-7 bg-white border border-zinc-200 rounded-3xl p-6 sm:p-7">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-zentraBlue">About this release</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-zentraBlue">About this release</span>
         <h2 class="font-display text-xl font-extrabold text-zinc-950 mt-1 mb-3">Overview</h2>
         <p id="app-full-desc" data-sk class="text-sm text-zinc-700 leading-relaxed whitespace-pre-line">
           ...
@@ -279,7 +279,7 @@
 
       <div class="md:col-span-5 bg-[#121214] text-white border border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zentraBlue">Release Notes</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-zentraBlue">Release Notes</span>
           <h2 class="font-display text-xl font-extrabold text-white mt-1 mb-3">What's New</h2>
           <p id="app-changelog" data-sk class="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
             • Performance improvements
@@ -287,8 +287,8 @@
         </div>
 
         <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
-          <span>Build Status</span>
-          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"><span data-icon="shield-check" class="icon w-4 h-4"></span>Verified Stable</span>
+          <span>Version</span>
+          <span id="notes-version" class="font-semibold text-zinc-200"></span>
         </div>
       </div>
     </section>
@@ -296,7 +296,7 @@
     <section id="install-guide" class="reveal bg-white border border-zinc-200 rounded-3xl p-6 sm:p-7 mb-12">
       <h3 class="flex items-center gap-2 font-display text-base font-extrabold text-zinc-950 mb-2"><span data-icon="info" class="icon w-4 h-4 text-zentraBlue"></span>How to install</h3>
       <p id="install-note-text" class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-        Tap the black Download button above to get the package.
+        Press the Download button above to get the file.
       </p>
     </section>
 
@@ -454,7 +454,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, updateDoc, increment, FieldPath } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, setDoc, collection, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const STORAGE_KEY = 'zentra_dev_site_data_v1';
     const STATS_KEY = 'zentra_dev_stats_v1';
@@ -472,7 +472,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const siteDocRef = doc(db, "zentraSite", "main");
-    const statsDocRef = doc(db, "zentraSite", "stats");
+    const countsRef = collection(db, "downloadCounts");
+    const countsFrom = (snap) => { const m = {}; snap.forEach(d => { m[d.id] = Number((d.data() || {}).count) || 0; }); return m; };
 
     // ---------- helpers ----------
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -484,26 +485,7 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
     }
 
-    const fallbackWorks = [
-      {
-        id: 'zentra-pulse',
-        title: 'Zentra Pulse',
-        category: 'android',
-        categoryLabel: 'Android App',
-        version: 'v2.4.0',
-        size: '14.2 MB',
-        downloads: 5420,
-        featured: true,
-        shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
-        fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
-        changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
-        icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
-        image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
-        downloadUrl: 'https://github.com',
-        downloadLabel: 'Download APK (14.2 MB)',
-        demoUrl: ''
-      }
-    ];
+    const fallbackWorks = [];
 
     const cachedState = readCache(STORAGE_KEY);
     let ready = !!(cachedState && Array.isArray(cachedState.works) && cachedState.works.length);
@@ -550,6 +532,21 @@
       sweepImages(box);
     }
 
+    function showNotFound() {
+      document.title = 'Release not found — zentra dev.';
+      document.getElementById('crumb-title').textContent = 'Not found';
+      document.getElementById('app-icon').textContent = '?';
+      document.getElementById('app-title').textContent = 'Release not found';
+      document.getElementById('app-short').textContent = 'This page does not exist, or the release was removed.';
+      ['app-download-btn', 'app-demo-btn', 'app-version'].forEach(i => document.getElementById(i).classList.add('hidden'));
+      ['meta-category', 'meta-size', 'meta-downloads'].forEach(i => { document.getElementById(i).textContent = '—'; });
+      document.getElementById('app-full-desc').textContent = '';
+      document.getElementById('app-changelog').textContent = '';
+      document.getElementById('notes-version').textContent = '';
+      const mb = document.getElementById('app-media'); mb.dataset.key = ''; mb.innerHTML = '';
+      document.getElementById('more-works-grid').innerHTML = '';
+    }
+
     function setLoading(on) {
       document.querySelectorAll('[data-sk]').forEach(el => el.classList.toggle('skel-text', on));
     }
@@ -569,8 +566,10 @@
       }
       setLoading(false);
 
-      currentWork = works.find(w => w.id === id) || works[0];
-      if (!currentWork) return;
+      currentWork = id ? works.find(w => w.id === id) : works[0];
+      if (!currentWork) { showNotFound(); return; }
+      document.getElementById('app-download-btn').classList.remove('hidden');
+      document.getElementById('app-version').classList.remove('hidden');
       preconnectImages([currentWork]);
 
       document.title = `${currentWork.title} (${currentWork.version}) — zentra dev.`;
@@ -585,6 +584,7 @@
       }
       document.getElementById('app-title').textContent = currentWork.title;
       document.getElementById('app-version').textContent = currentWork.version;
+      document.getElementById('notes-version').textContent = currentWork.version;
       document.getElementById('app-short').textContent = currentWork.shortDesc;
 
       document.getElementById('meta-category').textContent = currentWork.categoryLabel;
@@ -611,15 +611,16 @@
 
       const noteEl = document.getElementById('install-note-text');
       if (currentWork.category === 'android') {
-        noteEl.textContent = 'Tap the black Download button to get the .APK file. Open it from your browser downloads and allow "Install from this source" if prompted by Android.';
+        noteEl.textContent = 'Press Download to get the .APK file. Open it from your browser downloads and allow "Install from this source" if prompted by Android.';
       } else if (currentWork.category === 'web') {
-        noteEl.textContent = 'You can inspect the live deployment using the Live Preview button, or download the complete source archive (.ZIP) using the black Download button.';
+        noteEl.textContent = 'Open the live version with Live Preview, or press Download to get the source files.';
       } else {
-        noteEl.textContent = 'Click the black Download button to grab the latest verified package directly from Zentra dev.';
+        noteEl.textContent = 'Press Download to get the file.';
       }
 
       const others = works.filter(w => w.id !== currentWork.id).slice(0, 2);
       const moreGrid = document.getElementById('more-works-grid');
+      moreGrid.closest('section').classList.toggle('hidden', others.length === 0);
       moreGrid.innerHTML = others.map(w => {
         const wIcon = safeUrl(w.icon);
         return `
@@ -631,7 +632,7 @@
             }
             <div class="truncate">
               <div class="font-display font-bold text-sm text-zinc-950 truncate">${esc(w.title)}</div>
-              <div class="text-[11px] text-zinc-500">${esc(w.categoryLabel)} • ${esc(w.version)}</div>
+              <div class="text-xs text-zinc-500">${esc(w.categoryLabel)} • ${esc(w.version)}</div>
             </div>
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-900 shrink-0">View ${ic('arrow-right', 'w-3.5 h-3.5 block i-slide')}</span>
@@ -659,7 +660,7 @@
 
       counting = true;
       try {
-        await updateDoc(statsDocRef, new FieldPath('downloads', currentWork.id), increment(1));
+        await setDoc(doc(db, 'downloadCounts', currentWork.id), { count: increment(1) }, { merge: true });
         statsData = { ...statsData, [currentWork.id]: (Number(statsData[currentWork.id]) || 0) + 1 };
         writeCache(STATS_KEY, { downloads: statsData });
         try { localStorage.setItem(flagKey, String(Date.now())); } catch (e) { /* ignore */ }
@@ -676,7 +677,7 @@
       const wasReady = ready;
       const before = JSON.stringify([siteState.works, statsData]);
       try {
-        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDoc(statsDocRef)]);
+        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDocs(countsRef)]);
         if (siteSnap.exists()) {
           const data = siteSnap.data();
           if (Array.isArray(data.works)) {
@@ -684,10 +685,8 @@
             writeCache(STORAGE_KEY, siteState);
           }
         }
-        if (statsSnap.exists()) {
-          statsData = (statsSnap.data() || {}).downloads || {};
-          writeCache(STATS_KEY, { downloads: statsData });
-        }
+        statsData = countsFrom(statsSnap);
+        writeCache(STATS_KEY, { downloads: statsData });
       } catch (err) {
         console.warn('Using cached work data:', err);
       }
