@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>zentra dev. — Admin Control Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +68,82 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ---------- Motion + icon system ---------- */
+    :root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+    .icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes nudgeDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    @keyframes pulseBlue { 0% { box-shadow: 0 0 0 0 rgba(25,136,216,0.5); } 70% { box-shadow: 0 0 0 7px rgba(25,136,216,0); } 100% { box-shadow: 0 0 0 0 rgba(25,136,216,0); } }
+    @keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+
+    /* scroll reveal (opacity persists, transform is released so hover effects still work) */
+    .reveal { opacity: 0; }
+    .reveal.in { opacity: 1; animation: fadeUp 0.8s var(--ease-out) var(--d, 0ms) backwards; }
+    .fade-up { animation: fadeUp 0.7s var(--ease-out) var(--d, 0ms) backwards; }
+
+    .live-dot { border-radius: 9999px; animation: pulseBlue 2s infinite; }
+    .live-dot-green { border-radius: 9999px; animation: pulseGreen 2s infinite; }
+
+    /* icon micro-interactions */
+    .i-slide, .i-back, .i-down, .i-upright { transition: transform 0.25s var(--ease-out); }
+    .btn-primary-black:hover .i-slide, .btn-outline-white:hover .i-slide, .press:hover .i-slide, .group:hover .i-slide, a:hover > .i-slide { transform: translateX(3px); }
+    .btn-primary-black:hover .i-back, .btn-outline-white:hover .i-back, .press:hover .i-back, .group:hover .i-back, a:hover > .i-back { transform: translateX(-3px); }
+    .btn-primary-black:hover .i-upright, .btn-outline-white:hover .i-upright, .press:hover .i-upright, .group:hover .i-upright { transform: translate(2px, -2px); }
+    .btn-primary-black:hover .i-down, .btn-outline-white:hover .i-down, .press:hover .i-down, .group:hover .i-down { animation: nudgeDown 0.9s ease-in-out infinite; }
+
+    /* press feedback */
+    .btn-primary-black:active, .btn-outline-white:active, .press:active { transform: translateY(0) scale(0.97); }
+    .press { transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease; }
+    .press:hover { transform: translateY(-1px); }
+
+    /* cards and icon tiles */
+    .bento-card:hover { transform: translateY(-4px); }
+    .tile { transition: transform 0.3s var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+    .group:hover .tile { transform: scale(1.08) rotate(-4deg); }
+    .group:hover .tile-light { background-color: #121214; color: #FFFFFF; }
+    .feature-tile { transition: border-color 0.2s ease, transform 0.25s var(--ease-out); }
+    .feature-tile:hover { border-color: #52525B; transform: translateY(-2px); }
+
+    /* floating nav gets a shadow after scrolling */
+    header nav, header > div { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+    header.scrolled nav, header.scrolled > div { box-shadow: 0 12px 32px -14px rgba(18, 18, 20, 0.22); background-color: rgba(255, 255, 255, 0.97); }
+
+    /* smooth FAQ accordion */
+    .faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s var(--ease-out), opacity 0.3s ease; }
+    .faq-panel.open { grid-template-rows: 1fr; opacity: 1; }
+    .faq-inner { overflow: hidden; min-height: 0; }
+    .faq-chevron { transition: transform 0.35s var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+    .faq-chevron.open { transform: rotate(180deg); background-color: #121214; color: #FFFFFF; }
+
+    /* toasts and modals */
+    #app-toast:not(.hidden), #admin-toast:not(.hidden) { animation: toastIn 0.35s var(--ease-out); }
+    #work-editor-modal.flex, #faq-editor-modal.flex { animation: fadeIn 0.2s ease-out; }
+    #work-editor-modal.flex > div, #faq-editor-modal.flex > div { animation: popIn 0.3s var(--ease-out); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; }
+    }
+
+    /* ---------- Image loading shimmer ---------- */
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes imgShow { to { opacity: 1; } }
+    .skel { position: relative; display: block; overflow: hidden; background: linear-gradient(100deg, #e4e4e7 30%, #f6f6f7 50%, #e4e4e7 70%); background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+    .skel.dark { background: linear-gradient(100deg, #1c1c20 30%, #2e2e35 50%, #1c1c20 70%); background-size: 200% 100%; }
+    .skel.is-loaded { animation: none; }
+    .skel .fade-img { opacity: 0; transition: opacity 0.5s ease; animation: imgShow 0.01s 8s forwards; }
+    .skel.is-loaded .fade-img { opacity: 1; }
+    .skel .fb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .skel.is-error { animation: none; background: #121214; color: #fff; }
+    .skel.is-error .fb { opacity: 1; }
+    .skel.is-error .fade-img { display: none; }
+    .skel-text { color: transparent !important; user-select: none; border-radius: 10px; width: min(72%, 22rem); min-height: 1.2em;
+      background: linear-gradient(100deg, rgba(120,120,130,.22) 30%, rgba(120,120,130,.45) 50%, rgba(120,120,130,.22) 70%); background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
   </style>
 </head>
 <body class="selection:bg-zentraBlue selection:text-white">
@@ -82,181 +159,179 @@
           <text x="80" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">ra</text>
           <text x="122" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#1988D8">dev.</text>
         </svg>
-        <h1 class="font-display text-2xl font-extrabold text-zinc-950 tracking-tight">Admin Console</h1>
+        <h1 class="flex items-center gap-2 font-display text-2xl font-extrabold text-zinc-950 tracking-tight"><span data-icon="lock" class="icon w-5 h-5 text-zentraBlue"></span>Admin Console</h1>
         <p class="text-xs text-zinc-500 mt-1">Sign in with your Firebase Admin account.</p>
       </div>
 
       <form onsubmit="handleAdminLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Admin Email</label>
-          <input type="email" id="admin-email" required placeholder="you@example.com" class="input-field" />
+          <input type="email" id="admin-email" required placeholder="admin@zentradev.com" class="input-field" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Password</label>
           <input type="password" id="admin-pass" required placeholder="••••••••" class="input-field" />
         </div>
 
-        <p id="login-error" class="hidden text-xs font-medium text-red-600"></p>
+        <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
 
-        <button type="submit" id="login-submit-btn" class="btn-primary-black w-full py-3 rounded-full text-xs font-bold mt-2">
+        <button id="login-submit-btn" type="submit" class="btn-primary-black w-full py-3 rounded-full text-sm font-bold">
           Sign In to Dashboard
         </button>
-      </form>
 
-      <div class="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between text-xs">
-        <a href="index.html" class="text-zinc-500 hover:text-zinc-950 font-medium">← Back to Live Site</a>
-        <span class="text-[11px] text-zentraBlue font-semibold">Firebase Auth</span>
-      </div>
+        <div class="text-center pt-1">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-950 underline"><span data-icon="arrow-left" class="icon i-back w-3 h-3"></span>Back to Main Site</a>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- 2. ADMIN DASHBOARD WORKSPACE -->
-  <div id="dashboard-screen" class="hidden min-h-screen pb-24">
-    <header class="sticky top-3 z-40 px-4">
-      <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-zinc-200 rounded-full px-4 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+  <!-- 2. ADMIN DASHBOARD -->
+  <div id="dashboard-screen" class="hidden min-h-screen pb-20">
+    <header class="sticky top-3 z-40 px-4 mb-8">
+      <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md border border-zinc-200 rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="font-display font-extrabold text-base text-zinc-950">zentra <span class="text-zentraBlue">dev.</span></span>
           <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-950 text-white">Admin</span>
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="index.html" target="_blank" class="btn-outline-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
-            View Site ↗
+          <a href="index.html" target="_blank" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+            View Site
+            <span data-icon="arrow-up-right" class="icon i-upright w-3.5 h-3.5"></span>
           </a>
-          <button onclick="handleLogout()" class="text-xs font-semibold text-zinc-500 hover:text-zinc-950 px-2.5 py-1.5">
+          <button onclick="handleLogout()" class="press inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-950 px-2.5 py-1.5">
+            <span data-icon="log-out" class="icon w-3.5 h-3.5"></span>
             Logout
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8">
-      <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-7">
-        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
-          <div class="text-[11px] text-zinc-500 font-medium">Total Releases</div>
-          <div id="admin-stat-works" class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">04</div>
+    <main class="max-w-4xl mx-auto px-5 sm:px-8">
+      <!-- Stats Overview -->
+      <section class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 font-medium"><span data-icon="package" class="icon w-3.5 h-3.5"></span>Total Releases</div>
+          <div id="admin-stat-works" class="font-display text-2xl font-extrabold text-zinc-950 mt-1">00</div>
         </div>
-        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
-          <div class="text-[11px] text-zinc-500 font-medium">Total Downloads</div>
-          <div id="admin-stat-downloads" class="font-display text-2xl font-extrabold text-zentraBlue mt-0.5">12,480</div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 font-medium"><span data-icon="download" class="icon w-3.5 h-3.5"></span>Total Downloads</div>
+          <div id="admin-stat-downloads" class="font-display text-2xl font-extrabold text-zentraBlue mt-1">0</div>
         </div>
-        <div class="bg-white border border-zinc-200 rounded-2xl p-4">
-          <div class="text-[11px] text-zinc-500 font-medium">Active FAQs</div>
-          <div id="admin-stat-faqs" class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">04</div>
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 font-medium"><span data-icon="help-circle" class="icon w-3.5 h-3.5"></span>Active FAQs</div>
+          <div id="admin-stat-faqs" class="font-display text-2xl font-extrabold text-zinc-950 mt-1">00</div>
         </div>
-      </div>
+      </section>
 
+      <!-- Navigation Tabs -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
-        <button data-tab="works" onclick="switchAdminTab('works')" class="admin-tab-btn btn-primary-black text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          All Works & Apps
+        <button onclick="switchAdminTab('works')" data-tab="works" class="admin-tab-btn inline-flex items-center gap-1.5 btn-primary-black text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="layers" class="icon w-3.5 h-3.5"></span>All Works & Apps
         </button>
-        <button data-tab="content" onclick="switchAdminTab('content')" class="admin-tab-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          Hero, Spotlight & Maker
+        <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="layout-grid" class="icon w-3.5 h-3.5"></span>Hero, Spotlight & Maker
         </button>
-        <button data-tab="faqs" onclick="switchAdminTab('faqs')" class="admin-tab-btn btn-outline-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">
-          FAQ Manager
+        <button onclick="switchAdminTab('faqs')" data-tab="faqs" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="help-circle" class="icon w-3.5 h-3.5"></span>FAQs
         </button>
       </div>
 
-      <!-- TAB 1: ALL WORKS & APPS -->
-      <section id="tab-works" class="admin-tab-panel space-y-5">
-        <div class="flex items-center justify-between gap-3">
+      <!-- TAB 1: WORKS MANAGER -->
+      <section id="tab-works" class="admin-tab-panel">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="font-display text-xl font-extrabold text-zinc-950">Manage Releases</h2>
-            <p class="text-xs text-zinc-500">Add new APKs, web projects, update versions, or set Featured Spotlight.</p>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Published Works & Downloads</h2>
+            <p class="text-xs text-zinc-500">Add apps, web builds, logos, versions, and direct download URLs.</p>
           </div>
-          <button onclick="openWorkEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 shrink-0">
-            <span>+ Add New Work</span>
+          <button onclick="openWorkEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5">
+            <span data-icon="plus" class="icon w-3.5 h-3.5"></span><span>Add Release</span>
           </button>
         </div>
 
         <div id="admin-works-list" class="space-y-3"></div>
       </section>
 
-      <!-- TAB 2: HERO, SPOTLIGHT & MAKER -->
-      <section id="tab-content" class="admin-tab-panel hidden space-y-6">
-        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
-          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Hero Section Content</h3>
-          <p class="text-xs text-zinc-500 mb-5">Customize the main headline and badge shown at the top of your website.</p>
+      <!-- TAB 2: SITE SETTINGS -->
+      <section id="tab-settings" class="admin-tab-panel hidden">
+        <div class="bg-white border border-zinc-200 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Hero & Featured Spotlight</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Customize the main headlines and featured dark showcase card.</p>
+          </div>
 
-          <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Top Status Badge</label>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Hero Top Badge</label>
               <input type="text" id="set-hero-badge" class="input-field" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Main Hero Headline</label>
-              <input type="text" id="set-hero-title" class="input-field" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Hero Subtitle</label>
-              <textarea id="set-hero-subtitle" rows="3" class="input-field"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
-          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Featured Dark Spotlight</h3>
-          <p class="text-xs text-zinc-500 mb-5">Control the prominent black showcase card right below the hero section.</p>
-
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Select Featured App / Project</label>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Featured App / Project</label>
               <select id="set-featured-id" class="input-field"></select>
             </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Hero Main Title</label>
+            <input type="text" id="set-hero-title" class="input-field" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Hero Subtitle</label>
+            <textarea id="set-hero-subtitle" rows="2" class="input-field"></textarea>
+          </div>
+
+          <div class="border-t border-zinc-100 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Spotlight Headline</label>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Spotlight Headline</label>
               <input type="text" id="set-featured-headline" class="input-field" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Spotlight Description</label>
-              <textarea id="set-featured-desc" rows="2" class="input-field"></textarea>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Spotlight Description</label>
+              <input type="text" id="set-featured-desc" class="input-field" />
             </div>
           </div>
-        </div>
 
-        <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-7">
-          <h3 class="font-display text-lg font-extrabold text-zinc-950 mb-1">Maker Profile & Links</h3>
-          <p class="text-xs text-zinc-500 mb-5">Edit your developer bio, portrait image URL, and social links.</p>
-
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Maker Portrait / Workspace Image URL</label>
-              <input type="url" id="set-maker-img" class="input-field" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Developer Bio</label>
-              <textarea id="set-maker-bio" rows="3" class="input-field"></textarea>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border-t border-zinc-100 pt-5">
+            <h3 class="font-display text-base font-extrabold text-zinc-950 mb-3">Maker Story & Links</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
-                <label class="block text-xs font-semibold text-zinc-700 mb-1.5">GitHub Profile URL</label>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Maker Image URL</label>
+                <input type="url" id="set-maker-img" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">GitHub Profile URL</label>
                 <input type="url" id="set-github-url" class="input-field" />
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Location / Tagline</label>
-                <input type="text" id="set-maker-location" class="input-field" />
-              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Maker Bio</label>
+              <textarea id="set-maker-bio" rows="3" class="input-field"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Location Tagline</label>
+              <input type="text" id="set-maker-location" class="input-field" />
             </div>
           </div>
-        </div>
 
-        <div class="flex justify-end">
-          <button onclick="saveSiteSettings()" class="btn-primary-black px-6 py-3 rounded-full text-xs font-bold">
-            Save All Site Settings
-          </button>
+          <div class="pt-2">
+            <button onclick="saveSiteSettings()" class="btn-primary-black px-6 py-3 rounded-full text-xs font-bold">
+              Save All Site Settings
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- TAB 3: FAQ MANAGER -->
-      <section id="tab-faqs" class="admin-tab-panel hidden space-y-5">
-        <div class="flex items-center justify-between gap-3">
+      <section id="tab-faqs" class="admin-tab-panel hidden">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="font-display text-xl font-extrabold text-zinc-950">FAQ Manager</h2>
-            <p class="text-xs text-zinc-500">Add or edit questions displayed at the bottom of the site.</p>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Frequently Asked Questions</h2>
+            <p class="text-xs text-zinc-500">Manage questions shown at the bottom of the home page.</p>
           </div>
-          <button onclick="openFaqEditor()" class="btn-primary-black text-xs font-bold px-4 py-2.5 rounded-full shrink-0">
-            + Add FAQ
+          <button onclick="openFaqEditor()" class="btn-primary-black inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-full">
+            <span data-icon="plus" class="icon w-3.5 h-3.5"></span>Add FAQ
           </button>
         </div>
 
@@ -266,24 +341,24 @@
   </div>
 
   <!-- ADD / EDIT WORK MODAL -->
-  <div id="work-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
-      <div class="flex items-center justify-between mb-5">
+  <div id="work-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl my-8">
+      <div class="flex items-center justify-between mb-4">
         <h3 id="work-editor-heading" class="font-display text-lg font-extrabold text-zinc-950">Add New Release</h3>
-        <button onclick="closeWorkEditor()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700">✕</button>
+        <button onclick="closeWorkEditor()" aria-label="Close" class="press w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700"><span data-icon="x" class="icon w-4 h-4"></span></button>
       </div>
 
-      <form onsubmit="saveWorkItem(event)" class="space-y-3.5">
-        <input type="hidden" id="edit-work-id" />
+      <form onsubmit="saveWorkItem(event)" class="space-y-3.5 max-h-[75vh] overflow-y-auto pr-1">
+        <input type="hidden" id="edit-work-id" value="" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">App / Project Name *</label>
             <input type="text" id="edit-work-title" required placeholder="e.g. Zentra Pulse" class="input-field" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Category *</label>
-            <select id="edit-work-cat" class="input-field">
+            <select id="edit-work-cat" onchange="updatePreviews()" class="input-field">
               <option value="android">Android App</option>
               <option value="web">Web Project</option>
               <option value="tools">Dev Tool</option>
@@ -291,7 +366,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Version *</label>
             <input type="text" id="edit-work-ver" required placeholder="v1.0.0" class="input-field" />
@@ -303,39 +378,61 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Short Card Summary *</label>
-          <input type="text" id="edit-work-short" required placeholder="One-line summary shown on the grid card" class="input-field" />
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">App Icon / Logo (image link)</label>
+          <div class="flex items-center gap-3">
+            <div id="prev-icon" class="w-14 h-14 rounded-2xl border border-zinc-200 bg-zinc-50 overflow-hidden shrink-0 flex items-center justify-center text-[10px] text-zinc-400"></div>
+            <input type="text" inputmode="url" id="edit-work-icon" oninput="queuePreview()" placeholder="https://.../icon.png   or   images/icon.png" class="input-field" />
+          </div>
+          <p class="text-[11px] text-zinc-500 mt-1">Square image (e.g. 512×512). If left empty, the first letter of the name is shown.</p>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Full Overview Description *</label>
-          <textarea id="edit-work-full" rows="3" required placeholder="Detailed description shown on download page" class="input-field"></textarea>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Short Summary *</label>
+          <input type="text" id="edit-work-short" required placeholder="One-line description shown on the card" class="input-field" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Changelog / What's New</label>
-          <textarea id="edit-work-changelog" rows="2" placeholder="• Initial release&#10;• Added dark mode" class="input-field"></textarea>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Full Overview *</label>
+          <textarea id="edit-work-full" rows="3" required placeholder="Detailed explanation shown on the app download page..." class="input-field"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Direct Download URL (GitHub Release / Drive) *</label>
-          <input type="url" id="edit-work-dl-url" required placeholder="https://github.com/..." class="input-field" />
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Changelog (What's New)</label>
+          <textarea id="edit-work-changelog" rows="2" placeholder="• Added new dark theme&#10;• Bug fixes" class="input-field"></textarea>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Direct Download URL *</label>
+            <input type="text" id="edit-work-dl-url" required placeholder="https://github.com/.../releases/..." class="input-field" />
+          </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Download Button Label</label>
-            <input type="text" id="edit-work-dl-label" placeholder="Download APK (12 MB)" class="input-field" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-700 mb-1">Live Demo URL (Optional)</label>
-            <input type="url" id="edit-work-demo-url" placeholder="https://..." class="input-field" />
+            <input type="text" id="edit-work-dl-label" placeholder="Download APK (12.5 MB)" class="input-field" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Banner / Screenshot Image URL</label>
-          <input type="url" id="edit-work-img" placeholder="https://..." class="input-field" />
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Screenshot (image link)</label>
+          <div class="flex items-start gap-3">
+            <div id="prev-img" class="w-24 h-28 rounded-2xl border border-zinc-200 bg-zinc-50 overflow-hidden shrink-0 flex items-center justify-center text-[10px] text-zinc-400"></div>
+            <div class="flex-1 min-w-0">
+              <input type="text" inputmode="url" id="edit-work-img" oninput="queuePreview()" placeholder="https://.../screenshot.png   or   images/shot.png" class="input-field" />
+              <p id="shot-hint" class="text-[11px] text-zinc-500 mt-1"></p>
+              <p class="text-[11px] text-zinc-500 mt-1">Use a direct image link (ends with .png / .jpg / .webp). Images kept in your own GitHub repo load fastest.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Live Demo URL (Optional)</label>
+          <input type="url" id="edit-work-demo-url" placeholder="https://..." class="input-field" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Starting Download Count</label>
+          <input type="number" min="0" id="edit-work-base-dl" placeholder="0" class="input-field" />
+          <p class="text-[11px] text-zinc-500 mt-1">Real visitor downloads are counted automatically and added on top of this number.</p>
         </div>
 
         <div class="flex items-center gap-2 pt-2">
@@ -351,7 +448,7 @@
     <div class="bg-white border border-zinc-200 rounded-3xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 id="faq-editor-heading" class="font-display text-lg font-extrabold text-zinc-950">Add FAQ</h3>
-        <button onclick="closeFaqEditor()" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700">✕</button>
+        <button onclick="closeFaqEditor()" aria-label="Close" class="press w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700"><span data-icon="x" class="icon w-4 h-4"></span></button>
       </div>
 
       <form onsubmit="saveFaqItem(event)" class="space-y-3.5">
@@ -376,12 +473,143 @@
     Saved!
   </div>
 
+  <script>
+    /* zentra dev. UI helpers: icon set, scroll reveal, count-up, nav shadow */
+    (function () {
+      var P = {
+        'download': `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
+        'arrow-right': `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,
+        'arrow-left': `<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>`,
+        'arrow-up-right': `<path d="M7 7h10v10"/><path d="M7 17 17 7"/>`,
+        'external-link': `<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>`,
+        'search': `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
+        'chevron-down': `<path d="m6 9 6 6 6-6"/>`,
+        'x': `<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,
+        'plus': `<path d="M5 12h14"/><path d="M12 5v14"/>`,
+        'star': `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,
+        'shield-check': `<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>`,
+        'smartphone': `<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>`,
+        'globe': `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`,
+        'terminal': `<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>`,
+        'zap': `<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>`,
+        'layers': `<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>`,
+        'package': `<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
+        'github': `<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>`,
+        'layout-grid': `<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`,
+        'refresh-cw': `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
+        'eye': `<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>`,
+        'map-pin': `<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>`,
+        'log-out': `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`,
+        'pencil': `<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>`,
+        'trash': `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
+        'lock': `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+        'file-text': `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>`,
+        'sparkles': `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>`,
+        'info': `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
+        'help-circle': `<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>`
+      };
+
+      window.ic = function (name, cls) {
+        return '<svg class="' + (cls || 'w-4 h-4') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
+      };
+
+      window.hydrateIcons = function (root) {
+        (root || document).querySelectorAll('[data-icon]:empty').forEach(function (el) {
+          el.innerHTML = window.ic(el.dataset.icon, 'w-full h-full');
+          el.classList.add('icon');
+        });
+      };
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+
+      window.observeReveals = function (root) {
+        (root || document).querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+          if (!io || reduce) { el.classList.add('in'); } else { io.observe(el); }
+        });
+      };
+
+      window.animateNumber = function (el, to, dur, pad) {
+        dur = dur || 900; pad = pad || 0;
+        var fmt = function (v) { v = Math.round(v); return pad ? String(v).padStart(pad, '0') : v.toLocaleString(); };
+        var from = Number(el.dataset.val || 0);
+        el.dataset.val = to;
+        if (el._raf) cancelAnimationFrame(el._raf);
+        if (reduce || from === to) { el.textContent = fmt(to); return; }
+        var start = performance.now();
+        var tick = function (now) {
+          var t = Math.min(1, (now - start) / dur);
+          var e = 1 - Math.pow(1 - t, 3);
+          el.textContent = fmt(from + (to - from) * e);
+          if (t < 1) el._raf = requestAnimationFrame(tick);
+        };
+        el._raf = requestAnimationFrame(tick);
+      };
+
+      var hdr = document.querySelector('header');
+      if (hdr) {
+        var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      window.imgLoaded = function (img) { var w = img.closest('.skel'); if (w) w.classList.add('is-loaded'); };
+      window.imgFailed = function (img) { var w = img.closest('.skel'); if (w) w.classList.add('is-error'); };
+      window.sweepImages = function (root) {
+        (root || document).querySelectorAll('.skel img.fade-img').forEach(function (i) { if (i.complete && i.naturalWidth > 0) window.imgLoaded(i); });
+      };
+      window.preconnectImages = function (list) {
+        var seen = {};
+        (list || []).forEach(function (w) {
+          [w.icon, w.image].forEach(function (u) {
+            try {
+              var o = new URL(u, location.href).origin;
+              if (o !== location.origin && o !== 'null' && !seen[o]) {
+                seen[o] = 1;
+                if (!document.querySelector('link[rel="preconnect"][href="' + o + '"]')) {
+                  var l = document.createElement('link'); l.rel = 'preconnect'; l.href = o; document.head.appendChild(l);
+                }
+              }
+            } catch (e) {}
+          });
+        });
+      };
+
+      // Hero logo: draw itself once fonts are ready (replays on click)
+      (function () {
+        var svg = document.getElementById('hero-logo');
+        if (!svg) return;
+        if (!document.documentElement.classList.contains('logo-anim')) { svg.classList.remove('logo-wait'); return; }
+        var started = false;
+        function start() { if (started) return; started = true; svg.classList.remove('logo-wait'); svg.classList.add('logo-draw'); }
+        var fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('800 34px "Plus Jakarta Sans"') : Promise.resolve();
+        Promise.race([fontReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(start, start);
+        setTimeout(start, 2000);
+        svg.addEventListener('click', function () {
+          svg.classList.remove('logo-draw'); void svg.getBoundingClientRect(); svg.classList.add('logo-draw');
+        });
+      })();
+
+      window.hydrateIcons();
+      window.observeReveals();
+    })();
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
     const STORAGE_KEY = 'zentra_dev_site_data_v1';
+    const STATS_KEY = 'zentra_dev_stats_v1';
+
+    // Put your Firebase Auth UID here (Firebase Console → Authentication → Users → User UID).
+    // Any other signed-in user is signed out immediately. Leave '' to skip this client-side check.
+    // The real protection is firestore.rules — put the same UID there.
+    const ADMIN_UID = 'wp0kChDHbHgYn7bRzfZelxoxSo92';
 
     const firebaseConfig = {
       apiKey: "AIzaSyCgGZNzd80jjn42hPtmMr88ryeGjyHg0Pw",
@@ -396,6 +624,17 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
     const siteDocRef = doc(db, "zentraSite", "main");
+    const statsDocRef = doc(db, "zentraSite", "stats");
+
+    // ---------- helpers ----------
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => { const v = String(u || '').trim(); if (!v) return ''; if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return /^https?:/i.test(v) ? v : ''; return /^[\w./%~@+ -]/.test(v) ? v : ''; };
+    function readCache(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+    }
+    function writeCache(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
+    }
 
     const defaultData = {
       settings: {
@@ -423,6 +662,7 @@
           shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
           fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
           changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
+          icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
           image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download APK (14.2 MB)',
@@ -440,6 +680,7 @@
           shortDesc: 'High-contrast white & black Tailwind component system for modern creators.',
           fullDesc: 'A crisp, responsive web template and component library inspired by modern product landing pages. Zero bloat, pure HTML & Tailwind CSS.',
           changelog: '• Added 12 new bento grid cards\n• Improved mobile touch target spacing',
+          icon: 'https://placehold.co/200x200/18181B/FFFFFF?text=UI',
           image: 'https://placehold.co/800x450/F4F4F5/121214?text=Zentra+Minimal+Web+UI',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download Source (.ZIP)',
@@ -457,6 +698,7 @@
           shortDesc: 'Instant markdown note-taking app with local encryption and zero cloud lock-in.',
           fullDesc: 'Open and start typing in under 0.3 seconds. ZenNotes keeps all your thoughts stored locally in clean markdown files you own forever.',
           changelog: '• Added biometric lock\n• Export notes as clean PDF or Markdown',
+          icon: 'https://placehold.co/200x200/1988D8/FFFFFF?text=ZN',
           image: 'https://placehold.co/800x450/1988D8/FFFFFF?text=ZenNotes+Android',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download APK (6.8 MB)',
@@ -474,6 +716,7 @@
           shortDesc: 'Browser-based JSON formatter, validator, and diff checker for developers.',
           fullDesc: 'Format massive JSON payloads locally inside your browser without sending sensitive API responses to any third-party server.',
           changelog: '• Added tree-view search\n• One-click TypeScript interface generator',
+          icon: 'https://placehold.co/200x200/121214/FFFFFF?text=JS',
           image: 'https://placehold.co/800x450/18181B/1988D8?text=Zentra+JSON+Studio',
           downloadUrl: 'https://github.com',
           downloadLabel: 'Download Offline Tool',
@@ -500,7 +743,39 @@
       ]
     };
 
-    let siteState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultData;
+    let siteState = readCache(STORAGE_KEY) || defaultData;
+    let statsData = {};
+    // Saving is blocked until the latest cloud copy has been loaded,
+    // so stale local data can never overwrite what is online.
+    let cloudReady = false;
+
+    function totalDownloads(work) {
+      return (Number(work.downloads) || 0) + (Number(statsData[work.id]) || 0);
+    }
+
+
+    function skelImg(url, alt, wrap, imgCls, fb, eager) {
+      return `<span class="skel ${wrap}"><span class="fb">${esc(fb || '')}</span><img src="${esc(url)}" alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} onload="imgLoaded(this)" onerror="imgFailed(this)" class="fade-img ${imgCls}"></span>`;
+    }
+
+    function setPreview(boxId, url) {
+      const box = document.getElementById(boxId);
+      const u = safeUrl(url);
+      if (box.dataset.url === u) return;
+      box.dataset.url = u;
+      box.innerHTML = u ? skelImg(u, 'preview', 'w-full h-full', 'w-full h-full object-cover object-top', '', true) : 'No image';
+      sweepImages(box);
+    }
+    window.updatePreviews = function() {
+      setPreview('prev-icon', document.getElementById('edit-work-icon').value);
+      setPreview('prev-img', document.getElementById('edit-work-img').value);
+      const cat = document.getElementById('edit-work-cat').value;
+      document.getElementById('shot-hint').textContent = cat === 'android'
+        ? 'Shown inside a phone frame: use a tall portrait screenshot (e.g. 1080×2340).'
+        : 'Shown inside a laptop frame: use a wide screenshot (e.g. 1440×900).';
+    };
+    let previewTimer;
+    window.queuePreview = function() { clearTimeout(previewTimer); previewTimer = setTimeout(updatePreviews, 350); };
 
     function showAdminToast(msg) {
       const t = document.getElementById('admin-toast');
@@ -510,8 +785,10 @@
     }
 
     async function persistState(toastMsg = 'Saved & synced to Firebase!') {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
-      refreshAdminUI();
+      if (!cloudReady) {
+        showAdminToast('Cloud data not loaded yet — refresh and try again.');
+        return false;
+      }
       try {
         await setDoc(siteDocRef, {
           settings: siteState.settings,
@@ -519,27 +796,46 @@
           faqs: siteState.faqs,
           updatedAt: Date.now()
         }, { merge: true });
+        writeCache(STORAGE_KEY, siteState);
+        refreshAdminUI();
         showAdminToast(toastMsg);
+        return true;
       } catch (err) {
         console.error('Firestore write error:', err);
-        showAdminToast('Saved locally — check Firebase login/rules');
+        showAdminToast('Save failed — check Firebase login/rules');
+        return false;
       }
     }
 
     async function loadCloudState() {
+      cloudReady = false;
       try {
-        const snap = await getDoc(siteDocRef);
-        if (snap.exists()) {
-          const cloud = snap.data();
+        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDoc(statsDocRef)]);
+
+        if (siteSnap.exists()) {
+          const cloud = siteSnap.data();
           siteState = {
             settings: { ...defaultData.settings, ...(cloud.settings || {}) },
             works: Array.isArray(cloud.works) ? cloud.works : defaultData.works,
             faqs: Array.isArray(cloud.faqs) ? cloud.faqs : defaultData.faqs
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+          writeCache(STORAGE_KEY, siteState);
+        } else {
+          // First run: nothing online yet, start from defaults
+          siteState = JSON.parse(JSON.stringify(defaultData));
         }
+
+        if (statsSnap.exists()) {
+          statsData = (statsSnap.data() || {}).downloads || {};
+        } else {
+          // Create the counter document once (admin only, see firestore.rules)
+          try { await setDoc(statsDocRef, { downloads: {} }); } catch (e) { console.warn('Could not create stats doc:', e); }
+        }
+        writeCache(STATS_KEY, { downloads: statsData });
+        cloudReady = true;
       } catch (err) {
         console.warn('Could not load cloud state:', err);
+        showAdminToast('Could not load cloud data — saving is disabled.');
       }
       refreshAdminUI();
     }
@@ -557,7 +853,6 @@
 
       try {
         await signInWithEmailAndPassword(auth, email, pass);
-        showAdminToast('Signed in to Zentra Admin!');
       } catch (err) {
         errEl.textContent = 'Invalid email or password. Check Firebase Authentication users.';
         errEl.classList.remove('hidden');
@@ -589,38 +884,42 @@
 
     function refreshAdminUI() {
       document.getElementById('admin-stat-works').textContent = String(siteState.works.length).padStart(2, '0');
-      const totalDl = siteState.works.reduce((sum, w) => sum + (Number(w.downloads) || 0), 0);
+      const totalDl = siteState.works.reduce((sum, w) => sum + totalDownloads(w), 0);
       document.getElementById('admin-stat-downloads').textContent = totalDl.toLocaleString();
       document.getElementById('admin-stat-faqs').textContent = String(siteState.faqs.length).padStart(2, '0');
 
       const worksContainer = document.getElementById('admin-works-list');
-      worksContainer.innerHTML = siteState.works.map(work => `
+      worksContainer.innerHTML = siteState.works.map(work => {
+        const iconUrl = safeUrl(work.icon);
+        return `
         <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base shrink-0">
-              ${work.title.charAt(0)}
-            </div>
+            ${iconUrl
+              ? skelImg(iconUrl, work.title, 'w-11 h-11 rounded-xl border border-zinc-200 shrink-0 font-display font-extrabold text-base', 'w-full h-full object-cover', String(work.title || '?').charAt(0))
+              : `<div class="w-11 h-11 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base shrink-0">${esc(String(work.title || '?').charAt(0))}</div>`
+            }
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h4 class="font-display font-bold text-sm text-zinc-950">${work.title}</h4>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">${work.version}</span>
-                ${work.id === siteState.settings.featuredId ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue">★ Featured</span>' : ''}
+                <h4 class="font-display font-bold text-sm text-zinc-950">${esc(work.title)}</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">${esc(work.version)}</span>
+                ${work.id === siteState.settings.featuredId ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue">${ic('star', 'w-3 h-3')}Featured</span>` : ''}
               </div>
-              <p class="text-xs text-zinc-500 mt-0.5">${work.categoryLabel} • ${work.size} • ${(work.downloads || 0).toLocaleString()} downloads</p>
-              <p class="text-xs text-zinc-600 mt-1 line-clamp-1">${work.shortDesc}</p>
+              <p class="text-xs text-zinc-500 mt-0.5">${esc(work.categoryLabel)} • ${esc(work.size)} • ${totalDownloads(work).toLocaleString()} downloads</p>
+              <p class="text-xs text-zinc-600 mt-1 line-clamp-1">${esc(work.shortDesc)}</p>
             </div>
           </div>
 
           <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-            <button onclick="openWorkEditor('${work.id}')" class="btn-outline-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
-              Edit
+            <button onclick="openWorkEditor('${esc(work.id)}')" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              ${ic('pencil', 'w-3.5 h-3.5')}Edit
             </button>
-            <button onclick="deleteWorkItem('${work.id}')" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-full transition">
-              Delete
+            <button onclick="deleteWorkItem('${esc(work.id)}')" class="press inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">
+              ${ic('trash', 'w-3.5 h-3.5')}Delete
             </button>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
+      sweepImages(worksContainer);
 
       const s = siteState.settings;
       document.getElementById('set-hero-badge').value = s.heroBadge || '';
@@ -635,19 +934,19 @@
 
       const featSelect = document.getElementById('set-featured-id');
       featSelect.innerHTML = siteState.works.map(w => `
-        <option value="${w.id}" ${w.id === s.featuredId ? 'selected' : ''}>${w.title} (${w.version})</option>
+        <option value="${esc(w.id)}" ${w.id === s.featuredId ? 'selected' : ''}>${esc(w.title)} (${esc(w.version)})</option>
       `).join('');
 
       const faqsContainer = document.getElementById('admin-faqs-list');
       faqsContainer.innerHTML = siteState.faqs.map((faq, idx) => `
         <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h4 class="font-semibold text-sm text-zinc-950">${faq.q}</h4>
-            <p class="text-xs text-zinc-600 mt-1">${faq.a}</p>
+            <h4 class="font-semibold text-sm text-zinc-950">${esc(faq.q)}</h4>
+            <p class="text-xs text-zinc-600 mt-1">${esc(faq.a)}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-            <button onclick="openFaqEditor(${idx})" class="btn-outline-white text-xs font-semibold px-3.5 py-1.5 rounded-full">Edit</button>
-            <button onclick="deleteFaqItem(${idx})" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">Delete</button>
+            <button onclick="openFaqEditor(${idx})" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full">${ic('pencil', 'w-3.5 h-3.5')}Edit</button>
+            <button onclick="deleteFaqItem(${idx})" class="press inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">${ic('trash', 'w-3.5 h-3.5')}Delete</button>
           </div>
         </div>
       `).join('');
@@ -672,7 +971,9 @@
         document.getElementById('edit-work-dl-url').value = work.downloadUrl;
         document.getElementById('edit-work-dl-label').value = work.downloadLabel || '';
         document.getElementById('edit-work-demo-url').value = work.demoUrl || '';
+        document.getElementById('edit-work-icon').value = work.icon || '';
         document.getElementById('edit-work-img').value = work.image || '';
+        document.getElementById('edit-work-base-dl').value = Number(work.downloads) || 0;
       } else {
         heading.textContent = 'Add New Release';
         document.getElementById('edit-work-id').value = '';
@@ -686,11 +987,14 @@
         document.getElementById('edit-work-dl-url').value = '';
         document.getElementById('edit-work-dl-label').value = '';
         document.getElementById('edit-work-demo-url').value = '';
+        document.getElementById('edit-work-icon').value = '';
         document.getElementById('edit-work-img').value = '';
+        document.getElementById('edit-work-base-dl').value = 0;
       }
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      updatePreviews();
     };
 
     window.closeWorkEditor = function() {
@@ -705,22 +1009,24 @@
       const cat = document.getElementById('edit-work-cat').value;
       const catLabels = { android: 'Android App', web: 'Web Project', tools: 'Dev Tool' };
       const title = document.getElementById('edit-work-title').value.trim();
+      const baseDl = Math.max(0, Number(document.getElementById('edit-work-base-dl').value) || 0);
 
       const payload = {
-        id: existingId || title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        id: existingId || (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'release') + '-' + Date.now().toString().slice(-4),
         title,
         category: cat,
         categoryLabel: catLabels[cat] || 'Release',
         version: document.getElementById('edit-work-ver').value.trim(),
         size: document.getElementById('edit-work-size').value.trim(),
-        downloads: existingId ? (siteState.works.find(w => w.id === existingId)?.downloads || 0) : 0,
+        downloads: baseDl,
         shortDesc: document.getElementById('edit-work-short').value.trim(),
         fullDesc: document.getElementById('edit-work-full').value.trim(),
         changelog: document.getElementById('edit-work-changelog').value.trim(),
         downloadUrl: document.getElementById('edit-work-dl-url').value.trim(),
         downloadLabel: document.getElementById('edit-work-dl-label').value.trim() || 'Download Build',
         demoUrl: document.getElementById('edit-work-demo-url').value.trim(),
-        image: document.getElementById('edit-work-img').value.trim() || `https://placehold.co/800x450/121214/FFFFFF?text=${encodeURIComponent(title)}`
+        icon: document.getElementById('edit-work-icon').value.trim(),
+        image: document.getElementById('edit-work-img').value.trim() || (cat === 'android' ? `https://placehold.co/540x1140/121214/FFFFFF?text=${encodeURIComponent(title)}` : `https://placehold.co/1440x900/121214/FFFFFF?text=${encodeURIComponent(title)}`)
       };
 
       if (existingId) {
@@ -735,7 +1041,13 @@
     };
 
     window.deleteWorkItem = async function(id) {
+      const work = siteState.works.find(w => w.id === id);
+      if (!work) return;
+      if (!confirm(`Delete "${work.title}"? This cannot be undone.`)) return;
       siteState.works = siteState.works.filter(w => w.id !== id);
+      if (siteState.settings.featuredId === id) {
+        siteState.settings.featuredId = (siteState.works[0] || {}).id || '';
+      }
       await persistState('Release removed.');
     };
 
@@ -794,16 +1106,27 @@
     };
 
     window.deleteFaqItem = async function(idx) {
+      const faq = siteState.faqs[idx];
+      if (!faq) return;
+      if (!confirm('Delete this FAQ?')) return;
       siteState.faqs.splice(idx, 1);
       await persistState('FAQ deleted.');
     };
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
+        if (ADMIN_UID && user.uid !== ADMIN_UID) {
+          await signOut(auth);
+          const errEl = document.getElementById('login-error');
+          errEl.textContent = 'This account does not have admin access.';
+          errEl.classList.remove('hidden');
+          return;
+        }
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('dashboard-screen').classList.remove('hidden');
         await loadCloudState();
       } else {
+        cloudReady = false;
         document.getElementById('dashboard-screen').classList.add('hidden');
         document.getElementById('login-screen').classList.remove('hidden');
       }
