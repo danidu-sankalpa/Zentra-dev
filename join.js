@@ -1,6 +1,6 @@
 /* zentra dev. — Join (email updates) + Google sign-in
    Shared by index.html and app.html. Exposes window.zentraJoin. */
-import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -13,7 +13,23 @@ const firebaseConfig = {
   appId: "1:820116393094:web:57f055864e4122c69d1507"
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+// Own Firebase app instance for visitor sign-in (keeps visitor sessions separate from the admin session).
+// On a custom/Vercel domain, sign-in goes through this site's own /__/auth/ proxy (see vercel.json) so
+// mobile browsers that partition storage do not break the Google redirect. Falls back to the default domain.
+async function pickAuthDomain() {
+  const h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || /(firebaseapp\.com|web\.app)$/.test(h)) return firebaseConfig.authDomain;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 2500);
+    const r = await fetch('/__/auth/handler', { method: 'GET', signal: ctrl.signal, cache: 'no-store' });
+    clearTimeout(t);
+    if (r.ok) return location.host;
+  } catch (e) { /* use default */ }
+  return firebaseConfig.authDomain;
+}
+const authDomain = await pickAuthDomain();
+const app = (() => { try { return getApp('zentra-join'); } catch (e) { return initializeApp({ ...firebaseConfig, authDomain }, 'zentra-join'); } })();
 const auth = getAuth(app);
 const db = getFirestore(app);
 const CACHE_KEY = 'zentra_join_user_v1';
@@ -51,7 +67,22 @@ style.textContent = `
   @keyframes zjSpin { to { transform: rotate(360deg); } }
   .zj-overlay { animation: zjFade 0.2s ease-out; }
   .zj-card { animation: zjPop 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-  .zj-menu { transform-origin: top right; animation: zjPop 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .zj-menu {
+    transform-origin: top right; opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(-10px) scale(0.92); filter: blur(6px);
+    background: rgba(255, 255, 255, 0.84); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
+    transition: opacity 0.22s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease, visibility 0s linear 0.38s;
+  }
+  .zj-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; filter: none; transition-delay: 0s; }
+  .zj-menu > * { opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .zj-menu.open > * { opacity: 1; transform: none; transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .zj-menu.open > *:nth-child(1) { transition-delay: 0.06s; }
+  .zj-menu.open > *:nth-child(2) { transition-delay: 0.12s; }
+  .zj-menu.open > *:nth-child(3) { transition-delay: 0.18s; }
+  @keyframes zjFadeOut { to { opacity: 0; } }
+  @keyframes zjPopOut { to { opacity: 0; transform: translateY(12px) scale(0.95); } }
+  .zj-overlay.zj-closing { animation: zjFadeOut 0.22s ease forwards; pointer-events: none; }
+  .zj-overlay.zj-closing .zj-card { animation: zjPopOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards; }
   .zj-ring { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid rgba(25, 136, 216, 0.45); animation: zjRing 2.6s ease-out infinite; }
   .zj-ring.b { animation-delay: 1.3s; }
   .zj-bell { animation: zjFloat 3.2s ease-in-out infinite; }
@@ -60,7 +91,7 @@ style.textContent = `
   .zj-spin { animation: zjSpin 0.8s linear infinite; }
   .zj-row { opacity: 0; animation: zjPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   .zj-avatar-ring { background: conic-gradient(from 180deg, #1988D8, #7cc4f5, #1988D8); }
-  @media (prefers-reduced-motion: reduce) { .zj-ring, .zj-bell, .zj-spin, .zj-sk { animation: none !important; } .zj-card, .zj-menu, .zj-overlay, .zj-row { animation-duration: 0.01ms !important; opacity: 1; } .zj-check path { animation-duration: 0.01ms !important; } }
+  @media (prefers-reduced-motion: reduce) { .zj-ring, .zj-bell, .zj-spin, .zj-sk { animation: none !important; } .zj-card, .zj-overlay, .zj-row { animation-duration: 0.01ms !important; opacity: 1; } .zj-menu, .zj-menu > * { transition-duration: 0.01ms !important; } .zj-check path { animation-duration: 0.01ms !important; } }
 `;
 document.head.appendChild(style);
 
@@ -152,9 +183,9 @@ function renderSlot() {
   slot.innerHTML = `
     <button type="button" id="zj-avatar-btn" aria-haspopup="true" aria-expanded="${menuOpen}" aria-label="Your profile" class="group inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full hover:bg-zinc-100 transition">
       <span class="zj-avatar-ring p-[2px] rounded-full"><span class="block bg-white p-[2px] rounded-full">${avatarHTML(u, 'w-8 h-8')}</span></span>
-      <span class="text-zinc-500 transition-transform duration-300 ${menuOpen ? 'rotate-180' : ''}">${ic('chevron', 'w-3.5 h-3.5')}</span>
+      <span class="zj-chev text-zinc-500 transition-transform duration-300 ${menuOpen ? 'rotate-180' : ''}">${ic('chevron', 'w-3.5 h-3.5')}</span>
     </button>
-    <div id="zj-menu" class="${menuOpen ? '' : 'hidden'} zj-menu absolute right-0 top-full mt-3 w-[300px] max-w-[calc(100vw-2rem)] bg-white border border-zinc-200 rounded-3xl shadow-2xl p-4 z-50 text-left">
+    <div id="zj-menu" class="zj-menu ${menuOpen ? 'open' : ''} absolute right-0 top-full mt-3 w-[300px] max-w-[calc(100vw-2rem)] border border-white/70 rounded-3xl shadow-2xl p-4 z-50 text-left">
       <div class="flex items-center gap-3 pb-4 border-b border-zinc-100">
         <span class="zj-avatar-ring p-[2px] rounded-full shrink-0"><span class="block bg-white p-[2px] rounded-full">${avatarHTML(u, 'w-12 h-12')}</span></span>
         <div class="min-w-0">
@@ -179,7 +210,7 @@ function renderSlot() {
       </div>
     </div>`;
 
-  slot.querySelector('#zj-avatar-btn').addEventListener('click', (e) => { e.stopPropagation(); menuOpen = !menuOpen; renderSlot(); });
+  slot.querySelector('#zj-avatar-btn').addEventListener('click', (e) => { e.stopPropagation(); setMenu(!menuOpen); });
   const sub = slot.querySelector('#zj-menu-subscribe');
   if (sub) sub.addEventListener('click', async () => { sub.disabled = true; sub.textContent = 'Subscribing...'; try { await subscribe(auth.currentUser); } catch (e) { toast('Could not subscribe. Please try again.'); } publish(); });
   const un = slot.querySelector('#zj-unsub');
@@ -188,17 +219,28 @@ function renderSlot() {
     try { await deleteDoc(doc(db, 'subscribers', state.user.uid)); seq++; state.joined = false; toast('You have been unsubscribed.'); } catch (e) { toast('Could not unsubscribe. Please try again.'); }
     publish();
   });
-  slot.querySelector('#zj-logout').addEventListener('click', async () => { menuOpen = false; await signOut(auth); toast('Logged out.'); });
+  slot.querySelector('#zj-logout').addEventListener('click', async () => { setMenu(false); await new Promise((r) => setTimeout(r, 320)); await signOut(auth); toast('Logged out.'); });
 }
 
+function setMenu(open) {
+  menuOpen = open;
+  const slot = document.getElementById('join-slot');
+  const m = slot && slot.querySelector('#zj-menu');
+  const b = slot && slot.querySelector('#zj-avatar-btn');
+  if (!m || !b) { renderSlot(); return; }
+  m.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+  const chev = b.querySelector('.zj-chev');
+  if (chev) chev.classList.toggle('rotate-180', open);
+}
 document.addEventListener('click', (e) => {
   if (!menuOpen) return;
   const slot = document.getElementById('join-slot');
-  if (slot && !slot.contains(e.target)) { menuOpen = false; renderSlot(); }
+  if (slot && !slot.contains(e.target)) setMenu(false);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (menuOpen) { menuOpen = false; renderSlot(); }
+  if (menuOpen) setMenu(false);
   closeModal();
 });
 
@@ -253,7 +295,6 @@ function modalBody(mode, extra) {
       </div>
       <h2 class="font-display text-2xl font-extrabold text-zinc-950 tracking-tight mb-2">Be the first to know.</h2>
       <p class="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto">Get an email when a new app is released, when an app gets an update, and for important news from <span class="font-semibold text-zinc-900">zentra <span class="text-zentraBlue">dev.</span></span></p>
-      <p class="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto mt-2">අලුත් app එකක් release කළාමත්, update කළාමත්, වැදගත් දේවල් තියෙනවා නම් ඒවාත් ඔබගේ Email එකටම දැනුම් දෙනවා.</p>
     </div>
     <div class="px-7 pb-7">
       <div class="space-y-4 pb-6 border-b border-zinc-100">
@@ -344,7 +385,7 @@ function showSuccess(email) {
 }
 
 function openModal() {
-  if (state.user && state.joined) { menuOpen = true; renderSlot(); return; }
+  if (state.user && state.joined) { setMenu(true); return; }
   closeModal();
   menuOpen = false;
   modalEl = document.createElement('div');
@@ -365,9 +406,11 @@ function openModal() {
 
 function closeModal() {
   if (!modalEl) return;
-  modalEl.remove();
+  const el = modalEl;
   modalEl = null;
   document.body.style.overflow = '';
+  el.classList.add('zj-closing');
+  setTimeout(() => el.remove(), 260);
 }
 
 // ---------------------------------------------------------------- public API

@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>zentra dev. — Apps & Web Builds</title>
   <script>try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('logo-anim'); } catch (e) {}</script>
+  <meta name="description" content="Android apps, web projects and developer tools by zentra dev. Browse the latest releases and get notified about updates." />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="zentra dev." />
+  <meta property="og:title" content="zentra dev. — Apps & Web Builds" />
+  <meta property="og:description" content="Android apps, web projects and developer tools by zentra dev. Browse the latest releases and get notified about updates." />
+  <meta property="og:url" content="https://zentralk.vercel.app/" />
+  <meta property="og:image" content="https://zentralk.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="zentra dev. — Android apps, web projects and developer tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="zentra dev. — Apps & Web Builds" />
+  <meta name="twitter:description" content="Android apps, web projects and developer tools by zentra dev. Browse the latest releases and get notified about updates." />
+  <meta name="twitter:image" content="https://zentralk.vercel.app/og-image.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,8 +132,6 @@
     .feature-tile:hover { border-color: #52525B; transform: translateY(-2px); }
 
     /* floating nav gets a shadow after scrolling */
-    header nav, header > div { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
-    header.scrolled nav, header.scrolled > div { box-shadow: 0 12px 32px -14px rgba(18, 18, 20, 0.22); background-color: rgba(255, 255, 255, 0.97); }
 
     /* smooth FAQ accordion */
     .faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s var(--ease-out), opacity 0.3s ease; }
@@ -140,19 +155,19 @@
     .phone-float { animation: floaty 6s ease-in-out infinite; }
     .phone {
       position: relative; width: min(100%, 236px); aspect-ratio: 9 / 19; margin: 0 auto;
-      padding: 9px; border-radius: 38px;
-      background: linear-gradient(145deg, #34343b 0%, #0d0d10 55%, #26262c 100%);
-      box-shadow: 0 0 0 1.5px #4a4a52 inset, 0 0 0 1px #000, 0 38px 60px -24px rgba(0, 0, 0, 0.55), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+      padding: 4px; border-radius: 34px;
+      background: linear-gradient(145deg, #3b3b43 0%, #0b0b0d 50%, #2b2b32 100%);
+      box-shadow: 0 0 0 1px #000, 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 34px 54px -24px rgba(0, 0, 0, 0.55), 0 10px 22px -12px rgba(0, 0, 0, 0.4);
     }
     .phone::before { /* side buttons */
-      content: ''; position: absolute; right: -3px; top: 22%; width: 3px; height: 54px; border-radius: 0 3px 3px 0;
-      background: #2c2c32; box-shadow: 0 -70px 0 #2c2c32;
+      content: ''; position: absolute; right: -2px; top: 22%; width: 2px; height: 50px; border-radius: 0 2px 2px 0;
+      background: #2c2c32; box-shadow: 0 -64px 0 #2c2c32;
     }
     .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #09090b; }
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .phone-screen::before { /* camera punch-hole */
-      content: ''; position: absolute; z-index: 3; top: 10px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px;
-      border-radius: 9999px; background: #000; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06);
+      content: ''; position: absolute; z-index: 3; top: 8px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
+      border-radius: 9999px; background: #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.06);
     }
     .phone-screen::after { /* soft glass glare */
       content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -220,21 +235,51 @@
     /* once drawn, drop every animation helper so the logo is exactly the original artwork */
     .logo-draw.logo-done .lg-t { animation: none; stroke: none; stroke-dasharray: none; fill-opacity: 1; }
     .logo-draw.logo-done .lg-p { animation: none; stroke-dasharray: none; stroke-opacity: 1; }
+    /* ---------- Liquid glass toolbar ---------- */
+    header nav {
+      position: relative; isolation: isolate;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.5) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1.5px 1px rgba(255,255,255,0.4), inset 0 0 22px rgba(255,255,255,0.38),
+        0 14px 34px -14px rgba(18,18,20,0.28), 0 2px 8px rgba(18,18,20,0.06);
+      transition: box-shadow 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+    }
+    header nav::before { /* specular rim */
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none; z-index: -1;
+      background: linear-gradient(115deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,0.85) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    header nav::after { /* soft top sheen */
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+      background: radial-gradient(120% 160% at 14% -60%, rgba(255,255,255,0.75), rgba(255,255,255,0) 58%), radial-gradient(90% 120% at 100% 130%, rgba(25,136,216,0.10), rgba(25,136,216,0) 60%);
+    }
+    header.scrolled nav {
+      background: linear-gradient(135deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.42) 45%, rgba(255,255,255,0.64) 100%);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1.5px 1px rgba(255,255,255,0.45), inset 0 0 22px rgba(255,255,255,0.4), 0 18px 40px -16px rgba(18,18,20,0.34), 0 2px 8px rgba(18,18,20,0.08);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header nav { background: rgba(255,255,255,0.94); } }
+
+    /* ---------- Greeting ---------- */
+    @keyframes greetFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(6deg); } }
+    @keyframes greetIn { from { opacity: 0; transform: translateY(5px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+    .greet-ic { animation: greetFloat 5s ease-in-out infinite; }
+    .greet-in { animation: greetIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
 <body class="selection:bg-zentraBlue selection:text-white">
 
   <!-- Floating Top Pill Navbar -->
   <header class="sticky top-3 z-40 px-4">
-    <nav class="max-w-3xl mx-auto bg-white/90 backdrop-blur-md border border-zinc-200/90 shadow-xs rounded-full px-3 py-2 flex items-center justify-between gap-2">
-      <a href="#" class="flex items-center pl-2 pr-1 py-1 focus:outline-none" aria-label="Zentra dev Home">
-        <svg class="h-6 w-auto" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#18181B">zen</text>
-          <path d="M66 15.5V31.5C66 35.2 68.3 37.2 71.8 37.2C73.4 37.2 74.8 36.8 75.8 36.2" stroke="#18181B" stroke-width="4.2" stroke-linecap="round"/>
-          <path d="M59.5 21.5H74.5C77.5 21.5 79.5 19.3 79.5 16.5C79.5 13.5 77.2 11.2 74 11.2C70.2 11.2 66 14.2 66 19.5" stroke="#18181B" stroke-width="4.2" stroke-linecap="round"/>
-          <text x="80" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#18181B">ra</text>
-          <text x="122" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#1988D8">dev.</text>
-        </svg>
+    <nav class="max-w-3xl mx-auto rounded-full px-3 py-2 flex items-center justify-between gap-2">
+      <a href="#" id="nav-greeting" class="flex items-center gap-2.5 pl-1 pr-2 py-0.5 min-w-0 focus:outline-none" aria-label="zentra dev. home">
+        <span class="greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br from-amber-300 to-orange-400 shadow-[0_6px_16px_-4px_rgba(251,146,60,0.7),inset_0_1px_1px_rgba(255,255,255,0.6)]"></span>
+        <span class="min-w-0 leading-tight greet-in">
+          <span class="greet-hi block font-display font-bold text-[13px] text-zinc-950 truncate">Hello</span>
+          <span class="greet-sub block text-[11px] text-zinc-500 truncate">Welcome to zentra dev.</span>
+        </span>
       </a>
 
       <div class="hidden sm:flex items-center gap-5 text-xs font-medium text-zinc-600">
@@ -361,24 +406,24 @@
             <div class="bg-[#1B1B1F] border border-zinc-800 rounded-2xl p-4 sm:p-5">
               <div class="flex items-center justify-between text-xs text-zinc-400 pb-4 mb-4 border-b border-zinc-800/80">
                 <div class="flex items-center gap-2">
-                  <img id="featured-card-icon" src="" alt="" class="hidden w-5 h-5 rounded-md object-cover border border-zinc-700" />
+                  <img id="featured-card-icon" src="" alt="" class="hidden w-5 h-5 rounded-[22%] object-cover border border-zinc-700" />
                   <span id="featured-card-name" class="font-medium text-zinc-200"></span>
                 </div>
                 <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[11px]"></span>
               </div>
 
-              <div class="grid grid-cols-3 gap-3">
-                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div class="text-xs text-zinc-500 mb-1">Type</div>
-                  <div id="featured-fact-cat" class="text-sm font-semibold text-white">—</div>
+              <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3 sm:p-3.5 min-w-0">
+                  <div class="text-[11px] sm:text-xs text-zinc-500 mb-1 truncate">Type</div>
+                  <div id="featured-fact-cat" class="text-[13px] sm:text-sm font-semibold text-white leading-snug break-words">—</div>
                 </div>
-                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div id="featured-fact-l2" class="text-xs text-zinc-500 mb-1">Size</div>
-                  <div id="featured-fact-size" class="text-sm font-semibold text-white">—</div>
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3 sm:p-3.5 min-w-0">
+                  <div id="featured-fact-l2" class="text-[11px] sm:text-xs text-zinc-500 mb-1 truncate">Size</div>
+                  <div id="featured-fact-size" class="text-[13px] sm:text-sm font-semibold text-white leading-snug break-words">—</div>
                 </div>
-                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div id="featured-fact-l3" class="text-xs text-zinc-500 mb-1">Downloads</div>
-                  <div id="featured-fact-dl" class="text-sm font-semibold text-zentraBlue">—</div>
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3 sm:p-3.5 min-w-0">
+                  <div id="featured-fact-l3" class="text-[11px] sm:text-xs text-zinc-500 mb-1 truncate">Downloads</div>
+                  <div id="featured-fact-dl" class="text-[13px] sm:text-sm font-semibold text-zentraBlue leading-snug break-words">—</div>
                 </div>
               </div>
             </div>
@@ -598,7 +643,7 @@
       window.preconnectImages = function (list) {
         var seen = {};
         (list || []).forEach(function (w) {
-          [w.icon, w.image].forEach(function (u) {
+          [w.icon, w.image].concat(Array.isArray(w.images) ? w.images : []).forEach(function (u) {
             try {
               var o = new URL(u, location.href).origin;
               if (o !== location.origin && o !== 'null' && !seen[o]) {
@@ -900,8 +945,8 @@
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3">
                 ${iconUrl
-                  ? skelImg(iconUrl, work.title + ' logo', 'w-11 h-11 rounded-2xl border border-zinc-200 shrink-0 font-display font-extrabold text-base', 'w-full h-full object-cover', String(work.title || '?').charAt(0))
-                  : `<div class="w-11 h-11 rounded-2xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors shrink-0">${esc(String(work.title || '?').charAt(0))}</div>`
+                  ? skelImg(iconUrl, work.title + ' logo', 'w-11 h-11 rounded-[22%] border border-zinc-200 shrink-0 font-display font-extrabold text-base', 'w-full h-full object-cover', String(work.title || '?').charAt(0))
+                  : `<div class="w-11 h-11 rounded-[22%] bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors shrink-0">${esc(String(work.title || '?').charAt(0))}</div>`
                 }
                 <div>
                   <h3 class="font-display font-bold text-base text-zinc-950 group-hover:text-zentraBlue transition-colors">
@@ -1041,5 +1086,48 @@
     syncFromCloud();
   </script>
   <script type="module" src="join.js"></script>
+  <script>
+    (function () {
+      var el = document.getElementById('nav-greeting');
+      if (!el) return;
+      var P = {
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        sunset: '<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+      };
+      var BG = {
+        sun: ['from-amber-300 to-orange-400', 'rgba(251,146,60,0.7)'],
+        sunset: ['from-orange-400 to-rose-500', 'rgba(244,63,94,0.55)'],
+        moon: ['from-indigo-400 to-violet-600', 'rgba(99,102,241,0.6)']
+      };
+      function part(h) {
+        if (h >= 5 && h < 12) return ['Good morning', 'sun'];
+        if (h >= 12 && h < 17) return ['Good afternoon', 'sun'];
+        if (h >= 17 && h < 21) return ['Good evening', 'sunset'];
+        return ['Good night', 'moon'];
+      }
+      function firstName() {
+        try { var u = JSON.parse(localStorage.getItem('zentra_join_user_v1') || 'null'); return u && u.name ? String(u.name).trim().split(/\s+/)[0] : ''; } catch (e) { return ''; }
+      }
+      var last = '';
+      function render() {
+        var p = part(new Date().getHours()), n = firstName();
+        var key = p[0] + '|' + n;
+        if (key === last) return;
+        var first = last === '';
+        last = key;
+        var ic = el.querySelector('.greet-ic'), txt = el.querySelector('.greet-in');
+        ic.className = 'greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br ' + BG[p[1]][0];
+        ic.style.boxShadow = '0 6px 16px -4px ' + BG[p[1]][1] + ', inset 0 1px 1px rgba(255,255,255,0.6)';
+        ic.innerHTML = '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[p[1]] + '</svg>';
+        el.querySelector('.greet-hi').textContent = p[0];
+        el.querySelector('.greet-sub').textContent = n ? n : 'Welcome to zentra dev.';
+        if (!first) { txt.classList.remove('greet-in'); void txt.offsetWidth; txt.classList.add('greet-in'); }
+      }
+      render();
+      setInterval(render, 60000);
+      window.addEventListener('zentra-join-change', render);
+    })();
+  </script>
 </body>
 </html>

@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Release Details — zentra dev.</title>
+  <meta name="description" content="Details, screenshots and downloads for apps and web projects by zentra dev." />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="zentra dev." />
+  <meta property="og:title" content="zentra dev. — Release details" />
+  <meta property="og:description" content="Details, screenshots and downloads for apps and web projects by zentra dev." />
+  <meta property="og:url" content="https://zentralk.vercel.app/app.html" />
+  <meta property="og:image" content="https://zentralk.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="zentra dev. — Android apps, web projects and developer tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="zentra dev. — Release details" />
+  <meta name="twitter:description" content="Details, screenshots and downloads for apps and web projects by zentra dev." />
+  <meta name="twitter:image" content="https://zentralk.vercel.app/og-image.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,8 +111,6 @@
     .feature-tile:hover { border-color: #52525B; transform: translateY(-2px); }
 
     /* floating nav gets a shadow after scrolling */
-    header nav, header > div { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
-    header.scrolled nav, header.scrolled > div { box-shadow: 0 12px 32px -14px rgba(18, 18, 20, 0.22); background-color: rgba(255, 255, 255, 0.97); }
 
     /* smooth FAQ accordion */
     .faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s var(--ease-out), opacity 0.3s ease; }
@@ -119,19 +134,19 @@
     .phone-float { animation: floaty 6s ease-in-out infinite; }
     .phone {
       position: relative; width: min(100%, 236px); aspect-ratio: 9 / 19; margin: 0 auto;
-      padding: 9px; border-radius: 38px;
-      background: linear-gradient(145deg, #34343b 0%, #0d0d10 55%, #26262c 100%);
-      box-shadow: 0 0 0 1.5px #4a4a52 inset, 0 0 0 1px #000, 0 38px 60px -24px rgba(0, 0, 0, 0.55), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+      padding: 4px; border-radius: 34px;
+      background: linear-gradient(145deg, #3b3b43 0%, #0b0b0d 50%, #2b2b32 100%);
+      box-shadow: 0 0 0 1px #000, 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 34px 54px -24px rgba(0, 0, 0, 0.55), 0 10px 22px -12px rgba(0, 0, 0, 0.4);
     }
     .phone::before { /* side buttons */
-      content: ''; position: absolute; right: -3px; top: 22%; width: 3px; height: 54px; border-radius: 0 3px 3px 0;
-      background: #2c2c32; box-shadow: 0 -70px 0 #2c2c32;
+      content: ''; position: absolute; right: -2px; top: 22%; width: 2px; height: 50px; border-radius: 0 2px 2px 0;
+      background: #2c2c32; box-shadow: 0 -64px 0 #2c2c32;
     }
     .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #09090b; }
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .phone-screen::before { /* camera punch-hole */
-      content: ''; position: absolute; z-index: 3; top: 10px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px;
-      border-radius: 9999px; background: #000; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06);
+      content: ''; position: absolute; z-index: 3; top: 8px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
+      border-radius: 9999px; background: #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.06);
     }
     .phone-screen::after { /* soft glass glare */
       content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -143,6 +158,32 @@
       border-radius: 9999px; background: radial-gradient(closest-side, rgba(25, 136, 216, 0.35), rgba(25, 136, 216, 0)); filter: blur(10px);
     }
     .phone-stage .phone { position: relative; z-index: 1; }
+
+    /* ---------- App icon glow ---------- */
+    @keyframes glowPulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.1); opacity: 1; } }
+    .icon-wrap { --glow: 25, 136, 216; }
+    .icon-glow { position: absolute; inset: -26px; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.9s ease; }
+    .icon-glow::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: radial-gradient(closest-side, rgba(var(--glow), 0.5), rgba(var(--glow), 0) 100%); filter: blur(8px); animation: glowPulse 5s ease-in-out infinite; }
+    .icon-glow::after { content: ''; position: absolute; inset: 22px; border-radius: 28%; background: rgb(var(--glow)); filter: blur(20px); opacity: 0.5; animation: glowPulse 5s ease-in-out infinite reverse; }
+    .icon-wrap.glow-on .icon-glow { opacity: 1; }
+
+    /* ---------- Phone gallery (coverflow) ---------- */
+    .pg { --pw: min(58vw, 224px); position: relative; z-index: 1; width: 100%; height: calc(var(--pw) * 19 / 9); perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+    .pg[data-n="1"] { cursor: default; }
+    .pg.dragging { cursor: grabbing; }
+    .pg-track { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .pg-item { position: absolute; top: 0; left: 50%; width: var(--pw); margin-left: calc(var(--pw) / -2); will-change: transform, opacity, filter; backface-visibility: hidden; }
+    .pg-item .phone { width: 100%; margin: 0; }
+    .pg-item img { -webkit-user-drag: none; pointer-events: none; }
+    .pg-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; position: relative; z-index: 2; }
+    .pg-btn { width: 36px; height: 36px; border-radius: 9999px; border: 1px solid #e4e4e7; background: #fff; color: #18181b; display: inline-flex; align-items: center; justify-content: center; transition: transform .2s, border-color .2s, background .2s; }
+    .pg-btn:hover { border-color: #18181b; transform: scale(1.06); }
+    .pg-btn:active { transform: scale(0.94); }
+    .pg-btn.next svg { transform: rotate(180deg); }
+    .pg-dots { display: flex; align-items: center; gap: 6px; }
+    .pg-dot { height: 6px; width: 6px; border-radius: 9999px; background: #d4d4d8; border: 0; padding: 0; transition: width .35s cubic-bezier(.16,1,.3,1), background .25s; cursor: pointer; }
+    .pg-dot.on { width: 22px; background: #18181b; }
+    .pg-hint { text-align: center; font-size: 11px; color: #a1a1aa; margin-top: 12px; }
     .phone-in { animation: popIn 0.8s var(--ease-out) backwards; }
 
     .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
@@ -178,27 +219,57 @@
     .laptop-base { position: relative; height: 13px; margin: 0 -5%; border-radius: 0 0 20px 20px / 0 0 14px 14px; background: linear-gradient(#d4d4d9, #9d9da5); box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0.5); }
     .laptop-base::before { content: ''; position: absolute; top: 0; left: 50%; width: 18%; height: 5px; margin-left: -9%; border-radius: 0 0 8px 8px; background: #7d7d86; }
     @media (min-width: 768px) { .feat-grid.has-laptop { grid-template-columns: minmax(0, 1fr) 340px; } }
+    /* ---------- Liquid glass toolbar ---------- */
+    header nav {
+      position: relative; isolation: isolate;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.5) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1.5px 1px rgba(255,255,255,0.4), inset 0 0 22px rgba(255,255,255,0.38),
+        0 14px 34px -14px rgba(18,18,20,0.28), 0 2px 8px rgba(18,18,20,0.06);
+      transition: box-shadow 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+    }
+    header nav::before { /* specular rim */
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none; z-index: -1;
+      background: linear-gradient(115deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,0.85) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    header nav::after { /* soft top sheen */
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+      background: radial-gradient(120% 160% at 14% -60%, rgba(255,255,255,0.75), rgba(255,255,255,0) 58%), radial-gradient(90% 120% at 100% 130%, rgba(25,136,216,0.10), rgba(25,136,216,0) 60%);
+    }
+    header.scrolled nav {
+      background: linear-gradient(135deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.42) 45%, rgba(255,255,255,0.64) 100%);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1.5px 1px rgba(255,255,255,0.45), inset 0 0 22px rgba(255,255,255,0.4), 0 18px 40px -16px rgba(18,18,20,0.34), 0 2px 8px rgba(18,18,20,0.08);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header nav { background: rgba(255,255,255,0.94); } }
+
+    /* ---------- Greeting ---------- */
+    @keyframes greetFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(6deg); } }
+    @keyframes greetIn { from { opacity: 0; transform: translateY(5px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+    .greet-ic { animation: greetFloat 5s ease-in-out infinite; }
+    .greet-in { animation: greetIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
 <body class="selection:bg-zentraBlue selection:text-white min-h-screen flex flex-col">
 
   <header class="sticky top-3 z-40 px-4">
-    <nav class="max-w-3xl mx-auto bg-white/90 backdrop-blur-md border border-zinc-200/90 shadow-xs rounded-full px-3 py-2 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center pl-2 pr-1 py-1 focus:outline-none" aria-label="Zentra dev Home">
-        <svg class="h-6 w-auto" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#18181B">zen</text>
-          <path d="M66 15.5V31.5C66 35.2 68.3 37.2 71.8 37.2C73.4 37.2 74.8 36.8 75.8 36.2" stroke="#18181B" stroke-width="4.2" stroke-linecap="round"/>
-          <path d="M59.5 21.5H74.5C77.5 21.5 79.5 19.3 79.5 16.5C79.5 13.5 77.2 11.2 74 11.2C70.2 11.2 66 14.2 66 19.5" stroke="#18181B" stroke-width="4.2" stroke-linecap="round"/>
-          <text x="80" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#18181B">ra</text>
-          <text x="122" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.2" fill="#1988D8">dev.</text>
-        </svg>
+    <nav class="max-w-3xl mx-auto rounded-full px-3 py-2 flex items-center justify-between gap-2">
+      <a href="index.html" id="nav-greeting" class="flex items-center gap-2.5 pl-1 pr-2 py-0.5 min-w-0 focus:outline-none" aria-label="zentra dev. home">
+        <span class="greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br from-amber-300 to-orange-400 shadow-[0_6px_16px_-4px_rgba(251,146,60,0.7),inset_0_1px_1px_rgba(255,255,255,0.6)]"></span>
+        <span class="min-w-0 leading-tight greet-in">
+          <span class="greet-hi block font-display font-bold text-[13px] text-zinc-950 truncate">Hello</span>
+          <span class="greet-sub block text-[11px] text-zinc-500 truncate">Welcome to zentra dev.</span>
+        </span>
       </a>
 
       <div class="flex items-center gap-2">
         <div id="join-slot" class="shrink-0 order-2"></div>
-        <a href="index.html#works" class="btn-outline-white text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-1.5">
+        <a href="index.html#works" class="btn-outline-white text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full inline-flex items-center gap-1.5 whitespace-nowrap">
           <span data-icon="arrow-left" class="icon i-back w-3.5 h-3.5"></span>
-          <span>All Works</span>
+          <span><span class="hidden sm:inline">All </span>Works</span>
         </a>
       </div>
     </nav>
@@ -215,8 +286,11 @@
 
     <section class="fade-up mb-8">
       <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
-        <div id="app-icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl shrink-0 shadow-sm overflow-hidden">
-          Z
+        <div id="app-icon-wrap" class="icon-wrap relative shrink-0 w-16 h-16 sm:w-20 sm:h-20">
+          <span class="icon-glow" aria-hidden="true"></span>
+          <div id="app-icon" class="relative z-[1] w-full h-full rounded-[22%] bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl shadow-sm ring-1 ring-black/5 overflow-hidden">
+            Z
+          </div>
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
@@ -244,6 +318,8 @@
           Coming soon
         </span>
 
+        <button id="app-join-btn" type="button" class="hidden px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center gap-2.5 transition"></button>
+
         <a id="app-demo-btn" href="#" target="_blank" rel="noopener" class="btn-outline-white px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center gap-2">
           <span>Live Preview</span>
           <span data-icon="arrow-up-right" class="icon i-upright w-4 h-4"></span>
@@ -255,7 +331,7 @@
       </p>
     </section>
 
-    <section class="reveal grid grid-cols-3 gap-4 py-5 px-6 bg-white border border-zinc-200 rounded-3xl mb-8">
+    <section class="reveal grid grid-cols-3 gap-3 sm:gap-4 py-5 px-4 sm:px-6 bg-white border border-zinc-200 rounded-3xl mb-8">
       <div>
         <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span id="meta-category-icon" class="icon w-3.5 h-3.5"></span>Category</div>
         <div id="meta-category" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">Android App</div>
@@ -364,6 +440,8 @@
         'trash': `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
         'lock': `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
         'file-text': `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>`,
+        'bell': `<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>`,
+        'check': `<path d="M20 6 9 17l-5-5"/>`,
         'sparkles': `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>`,
         'info': `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
         'help-circle': `<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>`
@@ -425,7 +503,7 @@
       window.preconnectImages = function (list) {
         var seen = {};
         (list || []).forEach(function (w) {
-          [w.icon, w.image].forEach(function (u) {
+          [w.icon, w.image].concat(Array.isArray(w.images) ? w.images : []).forEach(function (u) {
             try {
               var o = new URL(u, location.href).origin;
               if (o !== location.origin && o !== 'null' && !seen[o]) {
@@ -498,6 +576,32 @@
     let siteState = ready ? cachedState : { works: [] };
     let statsData = (readCache(STATS_KEY) || {}).downloads || {};
     let currentWork = null;
+
+    function updateJoinBtn() {
+      const btn = document.getElementById('app-join-btn');
+      if (!btn) return;
+      if (!currentWork) { btn.classList.add('hidden'); return; }
+      const soon = currentWork.status === 'soon';
+      const st = (window.zentraJoin && window.zentraJoin.state) || { ready: false, user: null, joined: false };
+      let cached = null;
+      try { cached = localStorage.getItem('zentra_join_user_v1'); } catch (e) { /* ignore */ }
+      btn.classList.remove('hidden');
+      // signed-in visitor whose status is still loading: keep the space, avoid flicker
+      if (!st.ready && cached) { btn.style.visibility = 'hidden'; return; }
+      btn.style.visibility = '';
+      if (st.ready && st.joined) {
+        btn.className = 'px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center gap-2.5 bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default';
+        btn.innerHTML = ic('check', 'w-4 h-4') + '<span>Joined</span>';
+        btn.onclick = null;
+        btn.title = "You'll get emails about releases and updates";
+      } else {
+        btn.className = (soon ? 'btn-primary-black' : 'btn-outline-white') + ' px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center gap-2.5';
+        btn.innerHTML = ic('bell', 'w-4 h-4') + '<span>' + (soon ? 'Join zentra' : 'Join for updates') + '</span>';
+        btn.title = '';
+        btn.onclick = () => { if (window.zentraJoin) window.zentraJoin.open(); };
+      }
+    }
+    window.addEventListener('zentra-join-change', updateJoinBtn);
     let counting = false;
 
     function totalDownloads(work) {
@@ -512,8 +616,8 @@
 
     const PH_PHONE = 'https://placehold.co/540x1140/121214/FFFFFF?text=zentra+dev.';
     const PH_LAPTOP = 'https://placehold.co/1440x900/121214/FFFFFF?text=zentra+dev.';
-    function screenImg(url, alt, ph) {
-      return `<img src="${esc(url)}" alt="${esc(alt)}" decoding="async" fetchpriority="high" onload="imgLoaded(this)" onerror="this.onerror=null;this.src='${ph}'" class="fade-img" />`;
+    function screenImg(url, alt, ph, eager) {
+      return `<img src="${esc(url)}" alt="${esc(alt)}" decoding="async" ${eager === false ? 'loading="lazy"' : 'fetchpriority="high"'} onload="imgLoaded(this)" onerror="this.onerror=null;this.src='${ph}'" class="fade-img" />`;
     }
     function phoneHTML(url, alt) {
       return `<div class="phone phone-float"><div class="phone-screen skel dark">${screenImg(url, alt, PH_PHONE)}</div></div>`;
@@ -522,20 +626,234 @@
       return `<div class="laptop laptop-float"><div class="laptop-lid"><div class="laptop-screen skel dark">${screenImg(url, alt, PH_LAPTOP)}</div></div><div class="laptop-base"></div></div>`;
     }
 
+    const glowCache = {};
+    function sampleIconColor(url) {
+      return new Promise((resolve) => {
+        if (glowCache[url] !== undefined) return resolve(glowCache[url]);
+        try { const c = sessionStorage.getItem('zentra_glow_' + url); if (c) { glowCache[url] = JSON.parse(c); return resolve(glowCache[url]); } } catch (e) { /* ignore */ }
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.decoding = 'async';
+        im.onload = () => {
+          let rgb = null;
+          try {
+            const N = 28, cv = document.createElement('canvas');
+            cv.width = cv.height = N;
+            const cx = cv.getContext('2d', { willReadFrequently: true });
+            cx.drawImage(im, 0, 0, N, N);
+            const d = cx.getImageData(0, 0, N, N).data;
+            const B = 12, buckets = Array.from({ length: B }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+            let mr = 0, mg = 0, mb = 0, mc = 0;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i + 3] < 200) continue;
+              const r = d[i], g = d[i + 1], b = d[i + 2];
+              const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+              const lum = (mx + mn) / 510, sat = mx === 0 ? 0 : (mx - mn) / mx;
+              if (lum > 0.94 || lum < 0.06) continue;
+              mr += r; mg += g; mb += b; mc++;
+              if (sat < 0.18) continue;
+              let h;
+              const dd = mx - mn;
+              if (mx === r) h = ((g - b) / dd) % 6; else if (mx === g) h = (b - r) / dd + 2; else h = (r - g) / dd + 4;
+              h = (h * 60 + 360) % 360;
+              const bk = buckets[Math.floor(h / (360 / B)) % B];
+              const w = sat * sat * (0.4 + (1 - Math.abs(lum - 0.5)));
+              bk.w += w; bk.r += r * w; bk.g += g * w; bk.b += b * w;
+            }
+            let best = null;
+            buckets.forEach((bk) => { if (bk.w > 0 && (!best || bk.w > best.w)) best = bk; });
+            if (best && best.w > 0.5) rgb = [best.r / best.w, best.g / best.w, best.b / best.w];
+            else if (mc > 8) rgb = [mr / mc, mg / mc, mb / mc];
+            if (rgb) {
+              // make the glow vivid: push away from grey
+              const avg = (rgb[0] + rgb[1] + rgb[2]) / 3;
+              rgb = rgb.map((v) => Math.max(0, Math.min(255, Math.round(avg + (v - avg) * 1.25))));
+            }
+          } catch (e) { rgb = null; /* canvas blocked by CORS */ }
+          glowCache[url] = rgb;
+          try { if (rgb) sessionStorage.setItem('zentra_glow_' + url, JSON.stringify(rgb)); } catch (e) { /* ignore */ }
+          resolve(rgb);
+        };
+        im.onerror = () => { glowCache[url] = null; resolve(null); };
+        im.src = url;
+      });
+    }
+
+    let glowToken = 0;
+    function applyIconGlow(url) {
+      const wrap = document.getElementById('app-icon-wrap');
+      if (!wrap) return;
+      const my = ++glowToken;
+      const show = (rgb) => {
+        if (my !== glowToken) return;
+        wrap.style.setProperty('--glow', (rgb || [25, 136, 216]).join(', '));
+        wrap.classList.add('glow-on');
+      };
+      if (!url) { show(null); return; }
+      sampleIconColor(url).then(show);
+    }
+
+    function shotList(work) {
+      const arr = Array.isArray(work.images) ? work.images : [];
+      return (arr.length ? arr : [work.image]).map(safeUrl).filter(Boolean).slice(0, 12);
+    }
+
+    function phoneGalleryHTML(urls, alt) {
+      const n = urls.length;
+      const items = urls.map((u, i) => `<div class="pg-item" data-i="${i}"><div class="phone"><div class="phone-screen skel dark">${screenImg(u, alt + ' ' + (i + 1), PH_PHONE, i < 3)}</div></div></div>`).join('');
+      const ui = n > 1 ? `
+        <div class="pg-ui">
+          <button type="button" class="pg-btn prev" aria-label="Previous screenshot">${ic('arrow-left', 'w-4 h-4')}</button>
+          <div class="pg-dots">${urls.map((_, i) => `<button type="button" class="pg-dot" data-i="${i}" aria-label="Screenshot ${i + 1}"></button>`).join('')}</div>
+          <button type="button" class="pg-btn next" aria-label="Next screenshot">${ic('arrow-left', 'w-4 h-4')}</button>
+        </div>
+        <div class="pg-hint">Drag or swipe to explore</div>` : '';
+      return `<div class="pg" data-n="${n}" tabindex="${n > 1 ? 0 : -1}" role="group" aria-label="${esc(alt)} gallery"><div class="pg-track">${items}</div></div>${ui}`;
+    }
+
+    function initPhoneGallery(wrap) {
+      const track = wrap.querySelector('.pg-track');
+      const items = Array.from(track.children);
+      const n = items.length;
+      const stageEl = wrap.parentElement;
+      const dots = Array.from(stageEl.querySelectorAll('.pg-dot'));
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pos = 0, spread = n > 1 ? 0 : 1, raf = 0, introRaf = 0, active = -1;
+      const stepPx = () => (items[0].firstElementChild.offsetWidth || 220) * 0.7;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+      function render() {
+        const step = stepPx();
+        const cur = clamp(Math.round(pos), 0, n - 1);
+        items.forEach((it, i) => {
+          const d = i - pos, ad = Math.abs(d);
+          let o = ad > 2.6 ? 0 : Math.max(0, 1 - ad * 0.3);
+          if (ad >= 0.5) o *= spread;
+          const x = d * step * spread;
+          const sc = 1 - Math.min(ad, 2) * 0.15 * spread;
+          const ry = clamp(-d * 24 * spread, -48, 48);
+          const z = -Math.min(ad, 3) * 70 * spread;
+          it.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${ry}deg) scale(${sc})`;
+          it.style.opacity = o.toFixed(3);
+          it.style.filter = ad < 0.05 ? '' : `brightness(${(1 - Math.min(ad, 2) * 0.16).toFixed(3)})`;
+          it.style.zIndex = String(100 - Math.round(ad * 10));
+          it.style.pointerEvents = o < 0.05 ? 'none' : '';
+          it.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+        });
+        if (cur !== active) {
+          active = cur;
+          dots.forEach((dt, i) => dt.classList.toggle('on', i === cur));
+        }
+      }
+
+      function go(to, dur) {
+        to = clamp(to, 0, n - 1);
+        cancelAnimationFrame(raf);
+        if (reduce || dur === 0) { pos = to; render(); return; }
+        const from = pos, t0 = performance.now(), D = dur || 620;
+        const ease = (t) => 1 - Math.pow(1 - t, 4);
+        const tick = (now) => {
+          if (!wrap.isConnected) return;
+          const t = Math.min(1, (now - t0) / D);
+          pos = from + (to - from) * ease(t);
+          render();
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }
+
+      function intro() {
+        if (n < 2 || spread === 1) return;
+        if (reduce) { spread = 1; render(); return; }
+        const t0 = performance.now(), D = 1100;
+        const ease = (t) => 1 - Math.pow(1 - t, 3) * Math.cos(t * 2.2);
+        const tick = (now) => {
+          if (!wrap.isConnected) return;
+          const t = Math.min(1, (now - t0) / D);
+          spread = t >= 1 ? 1 : Math.max(0, Math.min(1.08, ease(t)));
+          render();
+          if (t < 1) introRaf = requestAnimationFrame(tick); else { spread = 1; render(); }
+        };
+        introRaf = requestAnimationFrame(tick);
+      }
+
+      render();
+      if (n > 1) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); intro(); } }, { threshold: 0.35 });
+          io.observe(wrap);
+        } else { intro(); }
+
+        let down = false, moved = false, sx = 0, spos = 0, lastX = 0, lastT = 0, vel = 0, tapItem = null;
+        wrap.addEventListener('pointerdown', (e) => {
+          if (e.button > 0) return;
+          down = true; moved = false; sx = lastX = e.clientX; spos = pos; lastT = performance.now(); vel = 0;
+          tapItem = e.target.closest('.pg-item');
+          cancelAnimationFrame(raf);
+          if (spread < 1) { cancelAnimationFrame(introRaf); spread = 1; }
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        });
+        wrap.addEventListener('pointermove', (e) => {
+          if (!down) return;
+          const dx = e.clientX - sx;
+          if (!moved && Math.abs(dx) > 5) { moved = true; wrap.classList.add('dragging'); }
+          if (!moved) return;
+          const now = performance.now();
+          const dt = Math.max(1, now - lastT);
+          vel = vel * 0.7 + ((e.clientX - lastX) / dt) * 0.3;
+          lastX = e.clientX; lastT = now;
+          let p = spos - dx / stepPx();
+          if (p < 0) p = p * 0.35;
+          if (p > n - 1) p = n - 1 + (p - (n - 1)) * 0.35;
+          pos = p;
+          render();
+        });
+        const end = (e, cancelled) => {
+          if (!down) return;
+          down = false;
+          wrap.classList.remove('dragging');
+          try { wrap.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+          if (moved) {
+            const projected = pos - (vel * 220) / stepPx();
+            const base = clamp(Math.round(pos), 0, n - 1);
+            go(clamp(Math.round(projected), base - 2, base + 2), 650);
+          } else if (!cancelled && tapItem) {
+            const i = Number(tapItem.dataset.i);
+            if (i !== Math.round(pos)) go(i, 600);
+          } else { go(Math.round(pos), 400); }
+        };
+        wrap.addEventListener('pointerup', (e) => end(e, false));
+        wrap.addEventListener('pointercancel', (e) => end(e, true));
+        wrap.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(pos) - 1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(pos) + 1); }
+        });
+        const prev = stageEl.querySelector('.pg-btn.prev'), next = stageEl.querySelector('.pg-btn.next');
+        if (prev) prev.addEventListener('click', () => go(Math.round(pos) - 1));
+        if (next) next.addEventListener('click', () => go(Math.round(pos) + 1));
+        dots.forEach((dt) => dt.addEventListener('click', () => go(Number(dt.dataset.i))));
+        window.addEventListener('resize', () => { if (wrap.isConnected) render(); });
+      }
+    }
+
     function renderMedia(work) {
       const box = document.getElementById('app-media');
-      const url = safeUrl(work.image);
       const kind = work.category === 'android' ? 'phone' : 'laptop';
-      const key = kind + '|' + url;
+      const urls = kind === 'phone' ? shotList(work) : [safeUrl(work.image)].filter(Boolean);
+      const key = kind + '|' + urls.join('|');
       if (box.dataset.key === key) return;
       box.dataset.key = key;
-      const shot = url || (kind === 'phone' ? PH_PHONE : PH_LAPTOP);
       const alt = work.title + ' screenshot';
-      box.innerHTML = `
-        <div class="relative rounded-[28px] border border-zinc-200 bg-gradient-to-b from-white to-zinc-100 overflow-hidden px-6 py-12 sm:py-14">
-          <div class="phone-stage phone-in">${kind === 'phone' ? phoneHTML(shot, alt) : laptopHTML(shot, alt)}</div>
-        </div>`;
+      let inner;
+      if (kind === 'phone') {
+        inner = `<div class="phone-stage phone-in" style="flex-direction:column;align-items:stretch">${phoneGalleryHTML(urls.length ? urls : [PH_PHONE], alt)}</div>`;
+      } else {
+        inner = `<div class="phone-stage phone-in">${laptopHTML(urls[0] || PH_LAPTOP, alt)}</div>`;
+      }
+      box.innerHTML = `<div class="relative rounded-[28px] border border-zinc-200 bg-gradient-to-b from-white to-zinc-100 overflow-hidden px-4 sm:px-6 py-12 sm:py-14">${inner}</div>`;
       sweepImages(box);
+      const pg = box.querySelector('.pg');
+      if (pg) initPhoneGallery(pg);
     }
 
     function showNotFound() {
@@ -544,7 +862,7 @@
       document.getElementById('app-icon').textContent = '?';
       document.getElementById('app-title').textContent = 'Release not found';
       document.getElementById('app-short').textContent = 'This page does not exist, or the release was removed.';
-      ['app-download-btn', 'app-demo-btn', 'app-version', 'app-soon-pill'].forEach(i => document.getElementById(i).classList.add('hidden'));
+      ['app-download-btn', 'app-demo-btn', 'app-version', 'app-soon-pill', 'app-join-btn'].forEach(i => document.getElementById(i).classList.add('hidden'));
       ['meta-category', 'meta-size', 'meta-downloads'].forEach(i => { document.getElementById(i).textContent = '—'; });
       document.getElementById('app-full-desc').textContent = '';
       document.getElementById('app-changelog').textContent = '';
@@ -589,11 +907,12 @@
       } else {
         iconBox.textContent = String(currentWork.title || '?').charAt(0);
       }
+      applyIconGlow(iconUrl);
       document.getElementById('app-title').textContent = currentWork.title;
       const verEl = document.getElementById('app-version');
       verEl.textContent = soon ? 'Coming soon' : currentWork.version;
       verEl.className = 'text-xs font-bold px-3 py-1 rounded-full ' + (soon ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-zentraBlue/10 text-zentraBlue');
-      verEl.classList.toggle('hidden', !soon && !currentWork.version);
+      verEl.classList.toggle('hidden', soon || !currentWork.version);
       document.getElementById('notes-version').textContent = currentWork.version;
       document.getElementById('app-short').textContent = currentWork.shortDesc;
 
@@ -603,7 +922,10 @@
       document.getElementById('meta-l3').textContent = soon ? 'Release' : 'Total Downloads';
       if (soon) {
         document.getElementById('meta-size').textContent = 'In development';
-        document.getElementById('meta-downloads').textContent = 'Coming soon';
+        const dlEl = document.getElementById('meta-downloads');
+        if (dlEl._raf) cancelAnimationFrame(dlEl._raf);
+        dlEl.dataset.val = 0;
+        dlEl.textContent = 'Coming soon';
       } else {
         document.getElementById('meta-size').textContent = currentWork.size || '—';
         animateNumber(document.getElementById('meta-downloads'), totalDownloads(currentWork));
@@ -619,13 +941,14 @@
 
       const demoBtn = document.getElementById('app-demo-btn');
       const demoUrl = safeUrl(currentWork.demoUrl);
-      if (demoUrl && currentWork.category !== 'android') {
+      if (demoUrl && currentWork.category === 'web') {
         demoBtn.href = demoUrl;
         demoBtn.classList.remove('hidden');
       } else {
         demoBtn.classList.add('hidden');
       }
 
+      updateJoinBtn();
       dlBtn.classList.toggle('hidden', soon);
       document.getElementById('app-soon-pill').classList.toggle('hidden', !soon);
       document.getElementById('notes-eyebrow').textContent = soon ? 'Plans' : 'Release Notes';
@@ -651,8 +974,8 @@
         <a href="app.html?id=${encodeURIComponent(w.id)}" class="bg-white border border-zinc-200 hover:border-zinc-950 rounded-2xl p-4 flex items-center justify-between gap-3 transition group">
           <div class="flex items-center gap-3 min-w-0">
             ${wIcon
-              ? skelImg(wIcon, w.title, 'w-10 h-10 rounded-xl border border-zinc-200 shrink-0 font-display font-bold text-sm', 'w-full h-full object-cover', String(w.title || '?').charAt(0))
-              : `<div class="w-10 h-10 rounded-xl bg-zinc-950 text-white flex items-center justify-center font-display font-bold text-sm shrink-0 group-hover:bg-zentraBlue transition-colors">${esc(String(w.title || '?').charAt(0))}</div>`
+              ? skelImg(wIcon, w.title, 'w-10 h-10 rounded-[22%] border border-zinc-200 shrink-0 font-display font-bold text-sm', 'w-full h-full object-cover', String(w.title || '?').charAt(0))
+              : `<div class="w-10 h-10 rounded-[22%] bg-zinc-950 text-white flex items-center justify-center font-display font-bold text-sm shrink-0 group-hover:bg-zentraBlue transition-colors">${esc(String(w.title || '?').charAt(0))}</div>`
             }
             <div class="truncate">
               <div class="font-display font-bold text-sm text-zinc-950 truncate">${esc(w.title)}</div>
@@ -722,5 +1045,48 @@
     initAppPage();
   </script>
   <script type="module" src="join.js"></script>
+  <script>
+    (function () {
+      var el = document.getElementById('nav-greeting');
+      if (!el) return;
+      var P = {
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        sunset: '<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+      };
+      var BG = {
+        sun: ['from-amber-300 to-orange-400', 'rgba(251,146,60,0.7)'],
+        sunset: ['from-orange-400 to-rose-500', 'rgba(244,63,94,0.55)'],
+        moon: ['from-indigo-400 to-violet-600', 'rgba(99,102,241,0.6)']
+      };
+      function part(h) {
+        if (h >= 5 && h < 12) return ['Good morning', 'sun'];
+        if (h >= 12 && h < 17) return ['Good afternoon', 'sun'];
+        if (h >= 17 && h < 21) return ['Good evening', 'sunset'];
+        return ['Good night', 'moon'];
+      }
+      function firstName() {
+        try { var u = JSON.parse(localStorage.getItem('zentra_join_user_v1') || 'null'); return u && u.name ? String(u.name).trim().split(/\s+/)[0] : ''; } catch (e) { return ''; }
+      }
+      var last = '';
+      function render() {
+        var p = part(new Date().getHours()), n = firstName();
+        var key = p[0] + '|' + n;
+        if (key === last) return;
+        var first = last === '';
+        last = key;
+        var ic = el.querySelector('.greet-ic'), txt = el.querySelector('.greet-in');
+        ic.className = 'greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br ' + BG[p[1]][0];
+        ic.style.boxShadow = '0 6px 16px -4px ' + BG[p[1]][1] + ', inset 0 1px 1px rgba(255,255,255,0.6)';
+        ic.innerHTML = '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[p[1]] + '</svg>';
+        el.querySelector('.greet-hi').textContent = p[0];
+        el.querySelector('.greet-sub').textContent = n ? n : 'Welcome to zentra dev.';
+        if (!first) { txt.classList.remove('greet-in'); void txt.offsetWidth; txt.classList.add('greet-in'); }
+      }
+      render();
+      setInterval(render, 60000);
+      window.addEventListener('zentra-join-change', render);
+    })();
+  </script>
 </body>
 </html>
