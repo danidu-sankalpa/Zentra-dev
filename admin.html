@@ -297,12 +297,26 @@
             <h3 class="font-display text-base font-extrabold text-zinc-950 mb-3">Maker Story & Links</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
-                <label class="block text-xs font-semibold text-zinc-700 mb-1">Maker Image URL</label>
-                <input type="url" id="set-maker-img" class="input-field" />
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Your photo (image link, optional)</label>
+                <input type="text" inputmode="url" id="set-maker-img" placeholder="Leave empty to hide the photo" class="input-field" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-zinc-700 mb-1">GitHub Profile URL</label>
-                <input type="url" id="set-github-url" class="input-field" />
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">GitHub profile link</label>
+                <input type="url" id="set-github-url" placeholder="https://github.com/your-name" class="input-field" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Your name (optional)</label>
+                <input type="text" id="set-maker-name" placeholder="Shows as &quot;Made by ...&quot;" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Telegram link (optional)</label>
+                <input type="url" id="set-telegram-url" placeholder="https://t.me/username" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Email (optional)</label>
+                <input type="email" id="set-email" placeholder="you@example.com" class="input-field" />
               </div>
             </div>
             <div class="mb-4">
@@ -600,7 +614,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, setDoc, collection } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
     const STORAGE_KEY = 'zentra_dev_site_data_v1';
@@ -624,7 +638,8 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
     const siteDocRef = doc(db, "zentraSite", "main");
-    const statsDocRef = doc(db, "zentraSite", "stats");
+    const countsRef = collection(db, "downloadCounts");
+    const countsFrom = (snap) => { const m = {}; snap.forEach(d => { m[d.id] = Number((d.data() || {}).count) || 0; }); return m; };
 
     // ---------- helpers ----------
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -636,112 +651,57 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
     }
 
-    const defaultData = {
-      settings: {
-        heroBadge: 'Independent App & Web Studio',
-        heroTitle: 'Apps and web experiences built with obsession for detail.',
-        heroSubtitle: 'Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.',
-        featuredId: 'zentra-pulse',
-        featuredHeadline: 'Zentra Pulse — Minimal Audio & Focus Engine.',
-        featuredDesc: 'Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.',
-        makerImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
-        makerBio: 'No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.',
-        githubUrl: 'https://github.com',
-        makerLocation: 'Crafted in Sri Lanka for users and creators everywhere.'
-      },
-      works: [
-        {
-          id: 'zentra-pulse',
-          title: 'Zentra Pulse',
-          category: 'android',
-          categoryLabel: 'Android App',
-          version: 'v2.4.0',
-          size: '14.2 MB',
-          downloads: 5420,
-          featured: true,
-          shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
-          fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
-          changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
-          icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
-          image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download APK (14.2 MB)',
-          demoUrl: ''
-        },
-        {
-          id: 'zentra-folio',
-          title: 'Zentra Minimal UI Kit',
-          category: 'web',
-          categoryLabel: 'Web Project',
-          version: 'v1.8',
-          size: '2.1 MB',
-          downloads: 3190,
-          featured: false,
-          shortDesc: 'High-contrast white & black Tailwind component system for modern creators.',
-          fullDesc: 'A crisp, responsive web template and component library inspired by modern product landing pages. Zero bloat, pure HTML & Tailwind CSS.',
-          changelog: '• Added 12 new bento grid cards\n• Improved mobile touch target spacing',
-          icon: 'https://placehold.co/200x200/18181B/FFFFFF?text=UI',
-          image: 'https://placehold.co/800x450/F4F4F5/121214?text=Zentra+Minimal+Web+UI',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download Source (.ZIP)',
-          demoUrl: 'https://zentra-dev.example.com'
-        },
-        {
-          id: 'quick-note-apk',
-          title: 'ZenNotes Offline',
-          category: 'android',
-          categoryLabel: 'Android App',
-          version: 'v1.3.2',
-          size: '6.8 MB',
-          downloads: 2410,
-          featured: false,
-          shortDesc: 'Instant markdown note-taking app with local encryption and zero cloud lock-in.',
-          fullDesc: 'Open and start typing in under 0.3 seconds. ZenNotes keeps all your thoughts stored locally in clean markdown files you own forever.',
-          changelog: '• Added biometric lock\n• Export notes as clean PDF or Markdown',
-          icon: 'https://placehold.co/200x200/1988D8/FFFFFF?text=ZN',
-          image: 'https://placehold.co/800x450/1988D8/FFFFFF?text=ZenNotes+Android',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download APK (6.8 MB)',
-          demoUrl: ''
-        },
-        {
-          id: 'api-tester-cli',
-          title: 'Zentra JSON Studio',
-          category: 'tools',
-          categoryLabel: 'Dev Tool',
-          version: 'v1.1.0',
-          size: '1.4 MB',
-          downloads: 1460,
-          featured: false,
-          shortDesc: 'Browser-based JSON formatter, validator, and diff checker for developers.',
-          fullDesc: 'Format massive JSON payloads locally inside your browser without sending sensitive API responses to any third-party server.',
-          changelog: '• Added tree-view search\n• One-click TypeScript interface generator',
-          icon: 'https://placehold.co/200x200/121214/FFFFFF?text=JS',
-          image: 'https://placehold.co/800x450/18181B/1988D8?text=Zentra+JSON+Studio',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download Offline Tool',
-          demoUrl: 'https://json.example.com'
-        }
-      ],
-      faqs: [
-        {
-          q: 'Are all apps and web builds free to download?',
-          a: 'Yes. Every public release on Zentra dev. is free to download with zero ads, no subscriptions, and no hidden paywalls.'
-        },
-        {
-          q: 'How do I install Android APKs downloaded from here?',
-          a: 'Tap the downloaded .apk file in your browser or file manager. If Android asks for permission to install from unknown sources, allow it for your browser—all builds here are signed and verified by Zentra dev.'
-        },
-        {
-          q: 'Do I need to create an account to download?',
-          a: 'Never. Click any release card, hit the black Download button, and your file starts downloading immediately.'
-        },
-        {
-          q: 'Can I request a custom app or website?',
-          a: 'Yes! Reach out via GitHub or social links in the Maker section to discuss custom Android apps or web development projects.'
-        }
-      ]
+    const NEW_SETTINGS = {
+      heroBadge: 'Independent developer',
+      heroTitle: 'Free Android apps and web projects, made by one developer.',
+      heroSubtitle: 'Download an APK or open a web project. No ads and no sign-up.',
+      featuredId: '',
+      featuredHeadline: '',
+      featuredDesc: '',
+      makerImg: '',
+      makerName: '',
+      makerBio: 'I build Android apps and web tools on my own, and publish them here for free.',
+      githubUrl: '',
+      telegramUrl: '',
+      email: '',
+      makerLocation: 'Based in Sri Lanka'
     };
+    const NEW_FAQS = [
+      { q: 'Are the apps and web projects free?', a: 'Yes. Everything here is free to download, with no ads and no sign-up.' },
+      { q: 'How do I install an APK?', a: 'Open the downloaded .apk file. These apps are not on the Play Store, so Android will ask you to allow installs from your browser or file manager the first time. You can turn that permission off again afterwards.' },
+      { q: 'Do I need an account to download?', a: 'No. Open a project and press Download.' },
+      { q: 'Can you build something for me?', a: 'Possibly. Use the contact links in the About section and tell me what you need.' }
+    ];
+
+    const defaultData = { settings: NEW_SETTINGS, works: [], faqs: NEW_FAQS };
+
+    // Older saved copy that sounded generic or made claims that can't be verified is replaced with plainer text.
+    const OLD_STOCK_PHOTO = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c';
+    const OLD_SETTINGS = {
+      heroBadge: 'Independent App & Web Studio',
+      heroTitle: 'Apps and web experiences built with obsession for detail.',
+      heroSubtitle: 'Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.',
+      featuredHeadline: 'Zentra Pulse — Minimal Audio & Focus Engine.',
+      featuredDesc: 'Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.',
+      makerBio: 'No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.',
+      makerLocation: 'Crafted in Sri Lanka for users and creators everywhere.',
+      githubUrl: 'https://github.com'
+    };
+    const OLD_FAQ_ANSWERS = {
+      'Yes. Every public release on Zentra dev. is free to download with zero ads, no subscriptions, and no hidden paywalls.': 'Yes. Everything here is free to download, with no ads and no sign-up.',
+      'Tap the downloaded .apk file in your browser or file manager. If Android asks for permission to install from unknown sources, allow it for your browser—all builds here are signed and verified by Zentra dev.': 'Open the downloaded .apk file. These apps are not on the Play Store, so Android will ask you to allow installs from your browser or file manager the first time. You can turn that permission off again afterwards.',
+      'Never. Click any release card, hit the black Download button, and your file starts downloading immediately.': 'No. Open a project and press Download.',
+      'Yes! Reach out via GitHub or social links in the Maker section to discuss custom Android apps or web development projects.': 'Possibly. Use the contact links in the About section and tell me what you need.'
+    };
+    function migrateSettings(s) {
+      const out = { ...s };
+      for (const k in OLD_SETTINGS) if (out[k] === OLD_SETTINGS[k]) out[k] = NEW_SETTINGS[k] || '';
+      if (String(out.makerImg || '').startsWith(OLD_STOCK_PHOTO)) out.makerImg = '';
+      return out;
+    }
+    function migrateFaqs(list) {
+      return (list || []).map(f => (OLD_FAQ_ANSWERS[f.a] ? { q: f.q, a: OLD_FAQ_ANSWERS[f.a] } : f));
+    }
 
     let siteState = readCache(STORAGE_KEY) || defaultData;
     let statsData = {};
@@ -810,14 +770,14 @@
     async function loadCloudState() {
       cloudReady = false;
       try {
-        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDoc(statsDocRef)]);
+        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDocs(countsRef)]);
 
         if (siteSnap.exists()) {
           const cloud = siteSnap.data();
           siteState = {
-            settings: { ...defaultData.settings, ...(cloud.settings || {}) },
+            settings: migrateSettings({ ...defaultData.settings, ...(cloud.settings || {}) }),
             works: Array.isArray(cloud.works) ? cloud.works : defaultData.works,
-            faqs: Array.isArray(cloud.faqs) ? cloud.faqs : defaultData.faqs
+            faqs: migrateFaqs(Array.isArray(cloud.faqs) ? cloud.faqs : defaultData.faqs)
           };
           writeCache(STORAGE_KEY, siteState);
         } else {
@@ -825,12 +785,7 @@
           siteState = JSON.parse(JSON.stringify(defaultData));
         }
 
-        if (statsSnap.exists()) {
-          statsData = (statsSnap.data() || {}).downloads || {};
-        } else {
-          // Create the counter document once (admin only, see firestore.rules)
-          try { await setDoc(statsDocRef, { downloads: {} }); } catch (e) { console.warn('Could not create stats doc:', e); }
-        }
+        statsData = countsFrom(statsSnap);
         writeCache(STATS_KEY, { downloads: statsData });
         cloudReady = true;
       } catch (err) {
@@ -931,6 +886,9 @@
       document.getElementById('set-maker-bio').value = s.makerBio || '';
       document.getElementById('set-github-url').value = s.githubUrl || '';
       document.getElementById('set-maker-location').value = s.makerLocation || '';
+      document.getElementById('set-maker-name').value = s.makerName || '';
+      document.getElementById('set-telegram-url').value = s.telegramUrl || '';
+      document.getElementById('set-email').value = s.email || '';
 
       const featSelect = document.getElementById('set-featured-id');
       featSelect.innerHTML = siteState.works.map(w => `
@@ -1062,7 +1020,10 @@
         makerImg: document.getElementById('set-maker-img').value.trim(),
         makerBio: document.getElementById('set-maker-bio').value.trim(),
         githubUrl: document.getElementById('set-github-url').value.trim(),
-        makerLocation: document.getElementById('set-maker-location').value.trim()
+        makerLocation: document.getElementById('set-maker-location').value.trim(),
+        makerName: document.getElementById('set-maker-name').value.trim(),
+        telegramUrl: document.getElementById('set-telegram-url').value.trim(),
+        email: document.getElementById('set-email').value.trim()
       };
       await persistState('Site settings synced to cloud!');
     };
