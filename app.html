@@ -159,13 +159,16 @@
     }
     .phone-stage .phone { position: relative; z-index: 1; }
 
-    /* ---------- App icon glow ---------- */
-    @keyframes glowPulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.1); opacity: 1; } }
-    .icon-wrap { --glow: 25, 136, 216; }
-    .icon-glow { position: absolute; inset: -26px; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.9s ease; }
-    .icon-glow::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: radial-gradient(closest-side, rgba(var(--glow), 0.5), rgba(var(--glow), 0) 100%); filter: blur(8px); animation: glowPulse 5s ease-in-out infinite; }
-    .icon-glow::after { content: ''; position: absolute; inset: 22px; border-radius: 28%; background: rgb(var(--glow)); filter: blur(20px); opacity: 0.5; animation: glowPulse 5s ease-in-out infinite reverse; }
-    .icon-wrap.glow-on .icon-glow { opacity: 1; }
+    /* ---------- Page glow (tinted by the app icon colors) ---------- */
+    :root { --glow: 25, 136, 216; }
+    #page-glow {
+      position: absolute; top: 0; left: 0; right: 0; height: 520px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+      background:
+        radial-gradient(55% 90% at 16% 0%, rgba(var(--glow), 0.16), rgba(var(--glow), 0) 72%),
+        radial-gradient(38% 65% at 92% 0%, rgba(var(--glow), 0.07), rgba(var(--glow), 0) 72%);
+      -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+    }
+    #page-glow.on { opacity: 1; }
 
     /* ---------- Phone gallery (coverflow) ---------- */
     .pg { --pw: min(58vw, 224px); position: relative; z-index: 1; width: 100%; height: calc(var(--pw) * 19 / 9); perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
@@ -253,7 +256,8 @@
     .greet-in { animation: greetIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
-<body class="selection:bg-zentraBlue selection:text-white min-h-screen flex flex-col">
+<body class="selection:bg-zentraBlue selection:text-white min-h-screen flex flex-col relative">
+  <div id="page-glow" aria-hidden="true"></div>
 
   <header class="sticky top-3 z-40 px-4">
     <nav class="max-w-3xl mx-auto rounded-full px-3 py-2 flex items-center justify-between gap-2">
@@ -287,7 +291,6 @@
     <section class="fade-up mb-8">
       <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
         <div id="app-icon-wrap" class="icon-wrap relative shrink-0 w-16 h-16 sm:w-20 sm:h-20">
-          <span class="icon-glow" aria-hidden="true"></span>
           <div id="app-icon" class="relative z-[1] w-full h-full rounded-[22%] bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl shadow-sm ring-1 ring-black/5 overflow-hidden">
             Z
           </div>
@@ -681,13 +684,13 @@
 
     let glowToken = 0;
     function applyIconGlow(url) {
-      const wrap = document.getElementById('app-icon-wrap');
-      if (!wrap) return;
+      const glow = document.getElementById('page-glow');
+      if (!glow) return;
       const my = ++glowToken;
       const show = (rgb) => {
         if (my !== glowToken) return;
-        wrap.style.setProperty('--glow', (rgb || [25, 136, 216]).join(', '));
-        wrap.classList.add('glow-on');
+        document.documentElement.style.setProperty('--glow', (rgb || [25, 136, 216]).join(', '));
+        glow.classList.add('on');
       };
       if (!url) { show(null); return; }
       sampleIconColor(url).then(show);
