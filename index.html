@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>zentra dev. — Apps & Web Builds</title>
+  <script>try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('logo-anim'); } catch (e) {}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +134,91 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; }
     }
+
+    /* ---------- Phone mockup ---------- */
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .phone-float { animation: floaty 6s ease-in-out infinite; }
+    .phone {
+      position: relative; width: min(100%, 236px); aspect-ratio: 9 / 19; margin: 0 auto;
+      padding: 9px; border-radius: 38px;
+      background: linear-gradient(145deg, #34343b 0%, #0d0d10 55%, #26262c 100%);
+      box-shadow: 0 0 0 1.5px #4a4a52 inset, 0 0 0 1px #000, 0 38px 60px -24px rgba(0, 0, 0, 0.55), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+    }
+    .phone::before { /* side buttons */
+      content: ''; position: absolute; right: -3px; top: 22%; width: 3px; height: 54px; border-radius: 0 3px 3px 0;
+      background: #2c2c32; box-shadow: 0 -70px 0 #2c2c32;
+    }
+    .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #09090b; }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .phone-screen::before { /* camera punch-hole */
+      content: ''; position: absolute; z-index: 3; top: 10px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px;
+      border-radius: 9999px; background: #000; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06);
+    }
+    .phone-screen::after { /* soft glass glare */
+      content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 38%);
+    }
+    .phone-stage { position: relative; display: flex; justify-content: center; }
+    .phone-stage::before {
+      content: ''; position: absolute; width: 78%; aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      border-radius: 9999px; background: radial-gradient(closest-side, rgba(25, 136, 216, 0.35), rgba(25, 136, 216, 0)); filter: blur(10px);
+    }
+    .phone-stage .phone { position: relative; z-index: 1; }
+    .phone-in { animation: popIn 0.8s var(--ease-out) backwards; }
+
+    .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+    @media (min-width: 768px) { .feat-grid.has-phone { grid-template-columns: minmax(0, 1fr) 260px; } }
+
+    /* ---------- Image loading shimmer ---------- */
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes imgShow { to { opacity: 1; } }
+    .skel { position: relative; display: block; overflow: hidden; background: linear-gradient(100deg, #e4e4e7 30%, #f6f6f7 50%, #e4e4e7 70%); background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+    .skel.dark { background: linear-gradient(100deg, #1c1c20 30%, #2e2e35 50%, #1c1c20 70%); background-size: 200% 100%; }
+    .skel.is-loaded { animation: none; }
+    .skel .fade-img { opacity: 0; transition: opacity 0.5s ease; animation: imgShow 0.01s 8s forwards; }
+    .skel.is-loaded .fade-img { opacity: 1; }
+    .skel .fb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .skel.is-error { animation: none; background: #121214; color: #fff; }
+    .skel.is-error .fb { opacity: 1; }
+    .skel.is-error .fade-img { display: none; }
+    .skel-text { color: transparent !important; user-select: none; border-radius: 10px; width: min(72%, 22rem); min-height: 1.2em;
+      background: linear-gradient(100deg, rgba(120,120,130,.22) 30%, rgba(120,120,130,.45) 50%, rgba(120,120,130,.22) 70%); background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+
+    /* ---------- Laptop mockup ---------- */
+    .laptop-float { animation: floaty 7s ease-in-out infinite; }
+    .laptop { width: 100%; max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
+    .laptop-lid {
+      position: relative; padding: 11px 11px 13px; border-radius: 18px 18px 6px 6px;
+      background: linear-gradient(160deg, #34343b 0%, #0d0d10 60%, #26262c 100%);
+      box-shadow: 0 0 0 1.5px #4a4a52 inset, 0 0 0 1px #000, 0 34px 54px -26px rgba(0, 0, 0, 0.55);
+    }
+    .laptop-lid::before { content: ''; position: absolute; top: 4px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 9999px; background: #1c1c20; box-shadow: 0 0 0 1px #3a3a42; }
+    .laptop-screen { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #09090b; }
+    .laptop-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .laptop-screen::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 36%); }
+    .laptop-base { position: relative; height: 13px; margin: 0 -5%; border-radius: 0 0 20px 20px / 0 0 14px 14px; background: linear-gradient(#d4d4d9, #9d9da5); box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0.5); }
+    .laptop-base::before { content: ''; position: absolute; top: 0; left: 50%; width: 18%; height: 5px; margin-left: -9%; border-radius: 0 0 8px 8px; background: #7d7d86; }
+    @media (min-width: 768px) { .feat-grid.has-laptop { grid-template-columns: minmax(0, 1fr) 340px; } }
+
+    /* ---------- Hero logo: self-drawing animation ---------- */
+    @keyframes lgStroke { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+    @keyframes lgPath { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+    @keyframes lgFill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+    @keyframes lgFade { to { stroke-opacity: 0; } }
+    @keyframes lgShow { to { fill-opacity: 1; stroke-opacity: 1; } }
+    @keyframes lgShowT { to { fill-opacity: 1; stroke-opacity: 0; } }
+    html.logo-anim .logo-wait .lg-t { fill-opacity: 0; stroke-opacity: 0; animation: lgShowT 0.01s 3s forwards; }
+    html.logo-anim .logo-wait .lg-p { stroke-opacity: 0; animation: lgShow 0.01s 3s forwards; }
+    .logo-draw .lg-t {
+      stroke: var(--c); stroke-width: 1.1; stroke-linejoin: round; stroke-dasharray: 300 300;
+      animation: lgStroke 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--d) both,
+                 lgFill 0.6s ease-out calc(var(--d) + 0.8s) both,
+                 lgFade 0.45s ease calc(var(--d) + 0.95s) both;
+    }
+    .logo-draw .lg-p { stroke-dasharray: 1.01; animation: lgPath 0.55s cubic-bezier(0.65, 0, 0.35, 1) var(--d) both; }
+    /* once drawn, drop every animation helper so the logo is exactly the original artwork */
+    .logo-draw.logo-done .lg-t { animation: none; stroke: none; stroke-dasharray: none; fill-opacity: 1; }
+    .logo-draw.logo-done .lg-p { animation: none; stroke-dasharray: none; stroke-opacity: 1; }
   </style>
 </head>
 <body class="selection:bg-zentraBlue selection:text-white">
@@ -169,12 +255,12 @@
     <!-- 1. HERO SECTION -->
     <section class="mb-12">
       <div class="mb-5">
-        <svg class="h-11 sm:h-12 w-auto" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">zen</text>
-          <path d="M66 15.5V31.5C66 35.2 68.3 37.2 71.8 37.2C73.4 37.2 74.8 36.8 75.8 36.2" stroke="#121214" stroke-width="4.4" stroke-linecap="round"/>
-          <path d="M59.5 21.5H74.5C77.5 21.5 79.5 19.3 79.5 16.5C79.5 13.5 77.2 11.2 74 11.2C70.2 11.2 66 14.2 66 19.5" stroke="#121214" stroke-width="4.4" stroke-linecap="round"/>
-          <text x="80" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">ra</text>
-          <text x="122" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#1988D8">dev.</text>
+        <svg id="hero-logo" class="logo-wait h-11 sm:h-12 w-auto cursor-pointer" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="zentra dev.">
+          <text class="lg-t" style="--c:#121214;--d:0s" x="0" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">zen</text>
+          <path class="lg-p" style="--d:.45s" pathLength="1" d="M66 15.5V31.5C66 35.2 68.3 37.2 71.8 37.2C73.4 37.2 74.8 36.8 75.8 36.2" stroke="#121214" stroke-width="4.4" stroke-linecap="round"/>
+          <path class="lg-p" style="--d:.75s" pathLength="1" d="M59.5 21.5H74.5C77.5 21.5 79.5 19.3 79.5 16.5C79.5 13.5 77.2 11.2 74 11.2C70.2 11.2 66 14.2 66 19.5" stroke="#121214" stroke-width="4.4" stroke-linecap="round"/>
+          <text class="lg-t" style="--c:#121214;--d:.85s" x="80" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#121214">ra</text>
+          <text class="lg-t" style="--c:#1988D8;--d:1.25s" x="122" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.3" fill="#1988D8">dev.</text>
         </svg>
       </div>
 
@@ -248,61 +334,60 @@
     <!-- 3. FEATURED DARK SHOWCASE CARD -->
     <section id="featured-section" class="reveal mb-16">
       <div class="bg-[#121214] text-white rounded-[28px] p-6 sm:p-9 border border-zinc-800 shadow-xl overflow-hidden relative">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-7">
-          <div class="max-w-lg">
-            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-zentraBlue mb-2">
-              <span>Featured Spotlight</span>
-              <span>•</span>
-              <span id="featured-platform">Android App • 14.2 MB</span>
+        <div id="featured-grid" class="feat-grid">
+          <div class="min-w-0">
+            <div class="max-w-lg mb-6">
+              <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-zentraBlue mb-2">
+                <span>Featured Spotlight</span>
+                <span>•</span>
+                <span id="featured-platform">Android App • 14.2 MB</span>
+              </div>
+              <h2 id="featured-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-2.5">
+                Zentra Pulse — Minimal Audio & Focus Engine.
+              </h2>
+              <p id="featured-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.
+              </p>
             </div>
-            <h2 id="featured-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-2.5">
-              Zentra Pulse — Minimal Audio & Focus Engine.
-            </h2>
-            <p id="featured-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.
-            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 mb-7">
+              <a id="featured-get-link" href="#works" class="press bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+                <span data-icon="download" class="icon i-down w-3.5 h-3.5"></span>
+                <span>Get Build</span>
+              </a>
+              <a id="featured-changelog-link" href="#works" class="press inline-flex items-center gap-1.5 bg-transparent text-white border border-zinc-600 hover:border-white text-xs font-semibold px-4 py-2.5 rounded-full">
+                <span data-icon="file-text" class="icon w-3.5 h-3.5"></span>
+                Changelog
+              </a>
+            </div>
+
+            <div class="bg-[#1B1B1F] border border-zinc-800 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-[11px] text-zinc-400 pb-4 mb-4 border-b border-zinc-800/80">
+                <div class="flex items-center gap-2">
+                  <img id="featured-card-icon" src="" alt="" class="hidden w-5 h-5 rounded-md object-cover border border-zinc-700" />
+                  <span id="featured-card-name" class="font-medium text-zinc-200">Zentra Pulse</span>
+                </div>
+                <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[10px]">v2.4.0</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="zap" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Instant Launch</div>
+                  <p class="text-[11px] text-zinc-400">Lightweight architecture built for fast startup & low memory.</p>
+                </div>
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-zentraBlue mb-1"><span data-icon="layout-grid" class="icon w-3.5 h-3.5"></span>Clean UI System</div>
+                  <p class="text-[11px] text-zinc-400">High legibility, crisp typography, and zero visual noise.</p>
+                </div>
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="shield-check" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Direct Releases</div>
+                  <p class="text-[11px] text-zinc-400">Download verified builds straight from Zentra dev.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="flex items-center gap-2.5 shrink-0">
-            <a id="featured-get-link" href="#works" class="press bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
-              <span data-icon="download" class="icon i-down w-3.5 h-3.5"></span>
-              <span>Get Build</span>
-            </a>
-            <a id="featured-changelog-link" href="#works" class="press inline-flex items-center gap-1.5 bg-transparent text-white border border-zinc-600 hover:border-white text-xs font-semibold px-4 py-2.5 rounded-full">
-              <span data-icon="file-text" class="icon w-3.5 h-3.5"></span>
-              Changelog
-            </a>
-          </div>
-        </div>
-
-        <div class="bg-[#1B1B1F] border border-zinc-800 rounded-2xl p-4 sm:p-6">
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 pb-4 mb-4 border-b border-zinc-800/80">
-            <div class="flex items-center gap-2">
-              <img id="featured-card-icon" src="" alt="" class="hidden w-5 h-5 rounded-md object-cover border border-zinc-700" />
-              <span id="featured-card-dots" class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zentraBlue"></span>
-              </span>
-              <span id="featured-card-name" class="ml-1 font-medium text-zinc-200">Zentra Pulse</span>
-            </div>
-            <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[10px]">v2.4.0</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="zap" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Instant Launch</div>
-              <p class="text-[11px] text-zinc-400">Lightweight architecture built for fast startup & low memory.</p>
-            </div>
-            <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-zentraBlue mb-1"><span data-icon="layout-grid" class="icon w-3.5 h-3.5"></span>Clean UI System</div>
-              <p class="text-[11px] text-zinc-400">High legibility, crisp typography, and zero visual noise.</p>
-            </div>
-            <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="shield-check" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Direct Releases</div>
-              <p class="text-[11px] text-zinc-400">Download verified builds straight from Zentra dev.</p>
-            </div>
-          </div>
+          <div id="featured-media" class="phone-stage hidden"></div>
         </div>
       </div>
     </section>
@@ -418,12 +503,13 @@
     <section id="maker" class="mb-16 scroll-mt-24">
       <div class="reveal bg-white border border-zinc-200 rounded-[28px] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
         <div class="md:col-span-5">
-          <div class="aspect-[4/4.3] rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200">
+          <div class="skel aspect-[4/4.3] rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200">
             <img
               id="maker-image"
               src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
               alt="Zentra dev maker workspace"
-              class="w-full h-full object-cover"
+              loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgFailed(this)"
+              class="fade-img w-full h-full object-cover"
             />
           </div>
         </div>
@@ -570,6 +656,46 @@
         onScroll();
       }
 
+      window.imgLoaded = function (img) { var w = img.closest('.skel'); if (w) w.classList.add('is-loaded'); };
+      window.imgFailed = function (img) { var w = img.closest('.skel'); if (w) w.classList.add('is-error'); };
+      window.sweepImages = function (root) {
+        (root || document).querySelectorAll('.skel img.fade-img').forEach(function (i) { if (i.complete && i.naturalWidth > 0) window.imgLoaded(i); });
+      };
+      window.preconnectImages = function (list) {
+        var seen = {};
+        (list || []).forEach(function (w) {
+          [w.icon, w.image].forEach(function (u) {
+            try {
+              var o = new URL(u, location.href).origin;
+              if (o !== location.origin && o !== 'null' && !seen[o]) {
+                seen[o] = 1;
+                if (!document.querySelector('link[rel="preconnect"][href="' + o + '"]')) {
+                  var l = document.createElement('link'); l.rel = 'preconnect'; l.href = o; document.head.appendChild(l);
+                }
+              }
+            } catch (e) {}
+          });
+        });
+      };
+
+      // Hero logo: draw itself once fonts are ready (replays on click)
+      (function () {
+        var svg = document.getElementById('hero-logo');
+        if (!svg) return;
+        if (!document.documentElement.classList.contains('logo-anim')) { svg.classList.remove('logo-wait'); return; }
+        var started = false;
+        var doneTimer;
+        function finish() { svg.classList.add('logo-done'); }
+        function play() { clearTimeout(doneTimer); svg.classList.remove('logo-done'); svg.classList.add('logo-draw'); doneTimer = setTimeout(finish, 3400); }
+        function start() { if (started) return; started = true; svg.classList.remove('logo-wait'); play(); }
+        var fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('800 34px "Plus Jakarta Sans"') : Promise.resolve();
+        Promise.race([fontReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(start, start);
+        setTimeout(start, 2000);
+        svg.addEventListener('click', function () {
+          svg.classList.remove('logo-draw', 'logo-done'); void svg.getBoundingClientRect(); play();
+        });
+      })();
+
       window.hydrateIcons();
       window.observeReveals();
     })();
@@ -597,7 +723,7 @@
 
     // ---------- helpers ----------
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+    const safeUrl = (u) => { const v = String(u || '').trim(); if (!v) return ''; if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return /^https?:/i.test(v) ? v : ''; return /^[\w./%~@+ -]/.test(v) ? v : ''; };
     function readCache(key) {
       try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
     }
@@ -712,15 +838,36 @@
       ]
     };
 
-    let siteData = readCache(STORAGE_KEY) || defaultSiteData;
-    let worksData = Array.isArray(siteData.works) ? siteData.works : defaultSiteData.works;
-    let faqsData = Array.isArray(siteData.faqs) ? siteData.faqs : defaultSiteData.faqs;
+    // First-time visitors see shimmer placeholders (not sample data) until the live data arrives.
+    const cachedSite = readCache(STORAGE_KEY);
+    let ready = !!(cachedSite && Array.isArray(cachedSite.works));
+    let siteData = ready ? cachedSite : { settings: defaultSiteData.settings, works: [], faqs: [] };
+    let worksData = Array.isArray(siteData.works) ? siteData.works : [];
+    let faqsData = Array.isArray(siteData.faqs) ? siteData.faqs : [];
     let statsData = (readCache(STATS_KEY) || {}).downloads || {};
     let currentCategory = 'all';
 
     // Total shown = base count set in admin + live visitor counter
     function totalDownloads(work) {
       return (Number(work.downloads) || 0) + (Number(statsData[work.id]) || 0);
+    }
+
+
+
+    function skelImg(url, alt, wrap, imgCls, fb, eager) {
+      return `<span class="skel ${wrap}"><span class="fb">${esc(fb || '')}</span><img src="${esc(url)}" alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} onload="imgLoaded(this)" onerror="imgFailed(this)" class="fade-img ${imgCls}"></span>`;
+    }
+
+    const PH_PHONE = 'https://placehold.co/540x1140/121214/FFFFFF?text=zentra+dev.';
+    const PH_LAPTOP = 'https://placehold.co/1440x900/121214/FFFFFF?text=zentra+dev.';
+    function screenImg(url, alt, ph) {
+      return `<img src="${esc(url)}" alt="${esc(alt)}" decoding="async" fetchpriority="high" onload="imgLoaded(this)" onerror="this.onerror=null;this.src='${ph}'" class="fade-img" />`;
+    }
+    function phoneHTML(url, alt) {
+      return `<div class="phone phone-float"><div class="phone-screen skel dark">${screenImg(url, alt, PH_PHONE)}</div></div>`;
+    }
+    function laptopHTML(url, alt) {
+      return `<div class="laptop laptop-float"><div class="laptop-lid"><div class="laptop-screen skel dark">${screenImg(url, alt, PH_LAPTOP)}</div></div><div class="laptop-base"></div></div>`;
     }
 
     function applySiteSettings() {
@@ -758,6 +905,25 @@
         } else {
           featIconEl.classList.add('hidden');
         }
+        const mediaBox = document.getElementById('featured-media');
+        const shotUrl = safeUrl(featuredWork.image);
+        const kind = featuredWork.category === 'android' ? 'phone' : 'laptop';
+        const featGrid = document.getElementById('featured-grid');
+        featGrid.classList.toggle('has-phone', !!shotUrl && kind === 'phone');
+        featGrid.classList.toggle('has-laptop', !!shotUrl && kind === 'laptop');
+        mediaBox.classList.toggle('hidden', !shotUrl);
+        if (shotUrl) {
+          const key = kind + '|' + featuredWork.id + '|' + shotUrl;
+          if (mediaBox.dataset.key !== key) {
+            mediaBox.dataset.key = key;
+            const alt = featuredWork.title + ' screenshot';
+            mediaBox.innerHTML = kind === 'phone' ? phoneHTML(shotUrl, alt) : laptopHTML(shotUrl, alt);
+            sweepImages(mediaBox);
+          }
+        } else {
+          mediaBox.dataset.key = '';
+          mediaBox.innerHTML = '';
+        }
         document.getElementById('featured-get-link').href = targetUrl;
         document.getElementById('featured-changelog-link').href = targetUrl;
       } else {
@@ -765,7 +931,14 @@
       }
 
       const makerImg = safeUrl(s.makerImg);
-      if (makerImg) document.getElementById('maker-image').src = makerImg;
+      if (makerImg) {
+        const mi = document.getElementById('maker-image');
+        if (mi.getAttribute('src') !== makerImg) {
+          const w = mi.closest('.skel');
+          if (w) w.classList.remove('is-loaded', 'is-error');
+          mi.src = makerImg;
+        }
+      }
       if (s.makerBio) document.getElementById('maker-bio').textContent = s.makerBio;
       if (s.makerLocation) document.getElementById('maker-location').textContent = s.makerLocation;
       const gh = safeUrl(s.githubUrl);
@@ -775,6 +948,20 @@
     function renderWorks(animate = false) {
       const grid = document.getElementById('works-grid');
       const emptyState = document.getElementById('empty-works');
+      if (!ready) {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = [0, 1, 2, 3].map(() => `
+          <div class="bg-white border border-zinc-200 rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="skel w-11 h-11 rounded-2xl shrink-0"></span>
+              <div class="flex-1 space-y-2"><span class="skel h-3.5 w-2/3 rounded-full"></span><span class="skel h-2.5 w-1/2 rounded-full"></span></div>
+            </div>
+            <span class="skel h-3 w-full rounded-full mb-2"></span>
+            <span class="skel h-3 w-4/5 rounded-full mb-5"></span>
+            <span class="skel h-8 w-full rounded-full"></span>
+          </div>`).join('');
+        return;
+      }
       const searchQuery = document.getElementById('work-search').value.toLowerCase().trim();
 
       const filtered = worksData.filter(item => {
@@ -801,7 +988,7 @@
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3">
                 ${iconUrl
-                  ? `<img src="${esc(iconUrl)}" alt="${esc(work.title)} logo" class="w-11 h-11 rounded-2xl object-cover border border-zinc-200 bg-zinc-950 shrink-0" />`
+                  ? skelImg(iconUrl, work.title + ' logo', 'w-11 h-11 rounded-2xl border border-zinc-200 shrink-0 font-display font-extrabold text-base', 'w-full h-full object-cover', String(work.title || '?').charAt(0))
                   : `<div class="w-11 h-11 rounded-2xl bg-zinc-950 text-white flex items-center justify-center font-display font-extrabold text-base group-hover:bg-zentraBlue transition-colors shrink-0">${esc(String(work.title || '?').charAt(0))}</div>`
                 }
                 <div>
@@ -838,6 +1025,7 @@
         </a>`;
       }).join('');
       observeReveals(grid);
+      sweepImages(grid);
     }
 
     window.setCategory = function(cat) {
@@ -866,6 +1054,10 @@
 
     function renderFaqs() {
       const container = document.getElementById('faq-list');
+      if (!ready) {
+        container.innerHTML = [0, 1, 2].map(() => '<div class="py-5"><span class="skel h-4 w-3/4 rounded-full"></span></div>').join('');
+        return;
+      }
       container.innerHTML = faqsData.map((faq, idx) => `
         <div class="py-4">
           <button onclick="toggleFaq(${idx})" aria-expanded="false" aria-controls="faq-ans-${idx}" class="group w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
@@ -890,6 +1082,7 @@
     };
 
     function renderAll(animate = false) {
+      preconnectImages(worksData);
       applySiteSettings();
       renderWorks(animate);
       renderFaqs();
@@ -898,6 +1091,8 @@
 
     async function syncFromCloud() {
       renderAll(true);
+      const wasReady = ready;
+      const before = JSON.stringify([siteData, statsData]);
       try {
         const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDoc(statsDocRef)]);
 
@@ -908,23 +1103,27 @@
             works: Array.isArray(cloudData.works) ? cloudData.works : defaultSiteData.works,
             faqs: Array.isArray(cloudData.faqs) ? cloudData.faqs : defaultSiteData.faqs
           };
-          worksData = siteData.works;
-          faqsData = siteData.faqs;
           writeCache(STORAGE_KEY, siteData);
+        } else if (!wasReady) {
+          siteData = defaultSiteData;
         }
 
         if (statsSnap.exists()) {
           statsData = (statsSnap.data() || {}).downloads || {};
           writeCache(STATS_KEY, { downloads: statsData });
         }
-
-        renderAll();
       } catch (err) {
         console.warn('Using local cache:', err);
+        if (!wasReady) siteData = defaultSiteData;
       }
+      worksData = Array.isArray(siteData.works) ? siteData.works : [];
+      faqsData = Array.isArray(siteData.faqs) ? siteData.faqs : [];
+      ready = true;
+      // Skip the re-render when nothing changed, so cached visits never flicker
+      if (!wasReady || JSON.stringify([siteData, statsData]) !== before) renderAll(!wasReady);
     }
 
-    window.addEventListener('DOMContentLoaded', syncFromCloud);
+    syncFromCloud();
   </script>
 </body>
 </html>
