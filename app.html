@@ -238,6 +238,11 @@
           <span id="app-download-label">Download Now</span>
         </a>
 
+        <span id="app-soon-pill" class="hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-amber-50 text-amber-700 border border-amber-200">
+          <span data-icon="sparkles" class="icon w-4 h-4"></span>
+          Coming soon
+        </span>
+
         <a id="app-demo-btn" href="#" target="_blank" rel="noopener" class="btn-outline-white px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center gap-2">
           <span>Live Preview</span>
           <span data-icon="arrow-up-right" class="icon i-upright w-4 h-4"></span>
@@ -255,11 +260,11 @@
         <div id="meta-category" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">Android App</div>
       </div>
       <div>
-        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="package" class="icon w-3.5 h-3.5"></span>Package Size</div>
+        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="package" class="icon w-3.5 h-3.5"></span><span id="meta-l2">Package Size</span></div>
         <div id="meta-size" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">14.2 MB</div>
       </div>
       <div>
-        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="download" class="icon w-3.5 h-3.5"></span>Total Downloads</div>
+        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="download" class="icon w-3.5 h-3.5"></span><span id="meta-l3">Total Downloads</span></div>
         <div id="meta-downloads" data-sk class="font-display font-bold text-sm sm:text-base text-zentraBlue mt-0.5">0</div>
       </div>
     </section>
@@ -279,14 +284,14 @@
 
       <div class="md:col-span-5 bg-[#121214] text-white border border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-zentraBlue">Release Notes</span>
-          <h2 class="font-display text-xl font-extrabold text-white mt-1 mb-3">What's New</h2>
+          <span id="notes-eyebrow" class="text-xs font-bold uppercase tracking-wider text-zentraBlue">Release Notes</span>
+          <h2 id="notes-title" class="font-display text-xl font-extrabold text-white mt-1 mb-3">What's New</h2>
           <p id="app-changelog" data-sk class="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
             • Performance improvements
           </p>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+        <div id="notes-foot" class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
           <span>Version</span>
           <span id="notes-version" class="font-semibold text-zinc-200"></span>
         </div>
@@ -538,7 +543,7 @@
       document.getElementById('app-icon').textContent = '?';
       document.getElementById('app-title').textContent = 'Release not found';
       document.getElementById('app-short').textContent = 'This page does not exist, or the release was removed.';
-      ['app-download-btn', 'app-demo-btn', 'app-version'].forEach(i => document.getElementById(i).classList.add('hidden'));
+      ['app-download-btn', 'app-demo-btn', 'app-version', 'app-soon-pill'].forEach(i => document.getElementById(i).classList.add('hidden'));
       ['meta-category', 'meta-size', 'meta-downloads'].forEach(i => { document.getElementById(i).textContent = '—'; });
       document.getElementById('app-full-desc').textContent = '';
       document.getElementById('app-changelog').textContent = '';
@@ -571,8 +576,9 @@
       document.getElementById('app-download-btn').classList.remove('hidden');
       document.getElementById('app-version').classList.remove('hidden');
       preconnectImages([currentWork]);
+      const soon = currentWork.status === 'soon';
 
-      document.title = `${currentWork.title} (${currentWork.version}) — zentra dev.`;
+      document.title = `${currentWork.title}${currentWork.version && !soon ? ` (${currentWork.version})` : ''} — zentra dev.`;
       document.getElementById('crumb-title').textContent = currentWork.title;
       const iconBox = document.getElementById('app-icon');
       const iconUrl = safeUrl(currentWork.icon);
@@ -583,18 +589,28 @@
         iconBox.textContent = String(currentWork.title || '?').charAt(0);
       }
       document.getElementById('app-title').textContent = currentWork.title;
-      document.getElementById('app-version').textContent = currentWork.version;
+      const verEl = document.getElementById('app-version');
+      verEl.textContent = soon ? 'Coming soon' : currentWork.version;
+      verEl.className = 'text-xs font-bold px-3 py-1 rounded-full ' + (soon ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-zentraBlue/10 text-zentraBlue');
+      verEl.classList.toggle('hidden', !soon && !currentWork.version);
       document.getElementById('notes-version').textContent = currentWork.version;
       document.getElementById('app-short').textContent = currentWork.shortDesc;
 
       document.getElementById('meta-category').textContent = currentWork.categoryLabel;
       document.getElementById('meta-category-icon').innerHTML = ic(({ android: 'smartphone', web: 'globe', tools: 'terminal' })[currentWork.category] || 'package', 'w-3.5 h-3.5');
-      document.getElementById('meta-size').textContent = currentWork.size;
-      animateNumber(document.getElementById('meta-downloads'), totalDownloads(currentWork));
+      document.getElementById('meta-l2').textContent = soon ? 'Status' : 'Package Size';
+      document.getElementById('meta-l3').textContent = soon ? 'Release' : 'Total Downloads';
+      if (soon) {
+        document.getElementById('meta-size').textContent = 'In development';
+        document.getElementById('meta-downloads').textContent = 'Coming soon';
+      } else {
+        document.getElementById('meta-size').textContent = currentWork.size || '—';
+        animateNumber(document.getElementById('meta-downloads'), totalDownloads(currentWork));
+      }
 
       renderMedia(currentWork);
       document.getElementById('app-full-desc').textContent = currentWork.fullDesc;
-      document.getElementById('app-changelog').textContent = currentWork.changelog || '• Initial release';
+      document.getElementById('app-changelog').textContent = currentWork.changelog || (soon ? '• More details soon' : '• Initial release');
 
       const dlBtn = document.getElementById('app-download-btn');
       dlBtn.href = safeUrl(currentWork.downloadUrl) || '#';
@@ -602,12 +618,19 @@
 
       const demoBtn = document.getElementById('app-demo-btn');
       const demoUrl = safeUrl(currentWork.demoUrl);
-      if (demoUrl) {
+      if (demoUrl && currentWork.category !== 'android') {
         demoBtn.href = demoUrl;
         demoBtn.classList.remove('hidden');
       } else {
         demoBtn.classList.add('hidden');
       }
+
+      dlBtn.classList.toggle('hidden', soon);
+      document.getElementById('app-soon-pill').classList.toggle('hidden', !soon);
+      document.getElementById('notes-eyebrow').textContent = soon ? 'Plans' : 'Release Notes';
+      document.getElementById('notes-title').textContent = soon ? "What's coming" : "What's New";
+      document.getElementById('notes-foot').classList.toggle('hidden', soon);
+      document.getElementById('install-guide').classList.toggle('hidden', soon);
 
       const noteEl = document.getElementById('install-note-text');
       if (currentWork.category === 'android') {
@@ -632,7 +655,7 @@
             }
             <div class="truncate">
               <div class="font-display font-bold text-sm text-zinc-950 truncate">${esc(w.title)}</div>
-              <div class="text-xs text-zinc-500">${esc(w.categoryLabel)} • ${esc(w.version)}</div>
+              <div class="text-xs text-zinc-500">${esc(w.categoryLabel)}${w.status === 'soon' ? ' • Coming soon' : (w.version ? ' • ' + esc(w.version) : '')}</div>
             </div>
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-900 shrink-0">View ${ic('arrow-right', 'w-3.5 h-3.5 block i-slide')}</span>
@@ -650,7 +673,7 @@
     // Counts a download once per browser per release. Only the tiny
     // `downloads.<id>` counter is touched, never the works list.
     window.triggerAppDownload = async function() {
-      if (!currentWork) return;
+      if (!currentWork || currentWork.status === 'soon') return;
       showToast(`Downloading ${currentWork.title} (${currentWork.version})...`);
 
       const flagKey = COUNTED_PREFIX + currentWork.id;
