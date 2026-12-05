@@ -1097,10 +1097,15 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        if (ADMIN_UID && user.uid !== ADMIN_UID) {
-          await signOut(auth);
+        if (!ADMIN_UID || user.uid !== ADMIN_UID) {
+          // Do not sign out: visitors signed in with Google on the public site share this session.
+          cloudReady = false;
+          document.getElementById('dashboard-screen').classList.add('hidden');
+          document.getElementById('login-screen').classList.remove('hidden');
           const errEl = document.getElementById('login-error');
-          errEl.textContent = 'This account does not have admin access.';
+          errEl.textContent = ADMIN_UID
+            ? 'This account does not have admin access. Use the "Log out" menu on the main site, or sign in with the admin account below.'
+            : 'Admin UID is not set. Put this UID into ADMIN_UID in admin.html and into firestore.rules: ' + user.uid;
           errEl.classList.remove('hidden');
           return;
         }
