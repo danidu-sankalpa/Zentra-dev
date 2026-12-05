@@ -166,6 +166,7 @@
     .phone-stage .phone { position: relative; z-index: 1; }
     .phone-in { animation: popIn 0.8s var(--ease-out) backwards; }
 
+    .maker-solo { grid-column: 1 / -1 !important; }
     .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
     @media (min-width: 768px) { .feat-grid.has-phone { grid-template-columns: minmax(0, 1fr) 260px; } }
 
@@ -238,8 +239,7 @@
 
       <div class="hidden sm:flex items-center gap-5 text-xs font-medium text-zinc-600">
         <a href="#works" class="hover:text-zinc-950 transition">Works</a>
-        <a href="#craft" class="hover:text-zinc-950 transition">Craft</a>
-        <a href="#maker" class="hover:text-zinc-950 transition">Maker</a>
+        <a href="#maker" class="hover:text-zinc-950 transition">About</a>
         <a href="#faq" class="hover:text-zinc-950 transition">FAQ</a>
       </div>
 
@@ -264,17 +264,17 @@
         </svg>
       </div>
 
-      <div class="fade-up inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-semibold text-zinc-700 mb-4" style="--d:100ms">
+      <div class="fade-up inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 mb-4" style="--d:100ms">
         <span class="live-dot w-2 h-2 rounded-full bg-zentraBlue"></span>
-        <span id="hero-badge-text">Independent App & Web Studio</span>
+        <span id="hero-badge-text">Independent developer</span>
       </div>
 
       <h1 id="hero-title" style="--d:180ms" class="fade-up font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.08] max-w-2xl mb-4">
-        Apps and web experiences built with obsession for detail.
+        Free Android apps and web projects, made by one developer.
       </h1>
 
       <p id="hero-subtitle" style="--d:260ms" class="fade-up text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl mb-7">
-        Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.
+        Download an APK or open a web project. No ads and no sign-up.
       </p>
 
       <div class="fade-up flex flex-wrap items-center gap-3 mb-4" style="--d:340ms">
@@ -283,18 +283,18 @@
           <span>Browse & Download Works</span>
         </a>
 
-        <a id="hero-featured-link" href="#works" class="btn-outline-white px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+        <a id="hero-featured-link" href="#works" class="hidden btn-outline-white px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
           <span>Latest Release</span>
-          <span id="hero-latest-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue">v2.4</span>
+          <span id="hero-latest-tag" class="text-xs font-bold px-2 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue"></span>
           <span data-icon="arrow-right" class="icon i-slide w-4 h-4"></span>
         </a>
 
         <a href="#maker" class="text-xs font-semibold text-zinc-600 hover:text-zinc-950 px-2 py-2 underline underline-offset-4">
-          About the maker
+          About me
         </a>
       </div>
 
-      <p class="fade-up text-[11px] text-zinc-500" style="--d:420ms">
+      <p class="fade-up text-xs text-zinc-500" style="--d:420ms">
         Direct APK & web releases • Free to download
       </p>
     </section>
@@ -305,48 +305,46 @@
         <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="download" class="icon w-5 h-5"></span></span>
         <div>
           <div id="stat-downloads" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">0</div>
-          <div class="text-[11px] text-zinc-500 mt-1">Total downloads</div>
+          <div class="text-xs text-zinc-500 mt-1">Total downloads</div>
         </div>
       </div>
       <div class="group flex items-center gap-3 reveal" style="--d:80ms">
         <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="package" class="icon w-5 h-5"></span></span>
         <div>
           <div id="stat-apps" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">00</div>
-          <div class="text-[11px] text-zinc-500 mt-1">Published builds</div>
+          <div class="text-xs text-zinc-500 mt-1">Published builds</div>
         </div>
       </div>
       <div class="group flex items-center gap-3 reveal" style="--d:160ms">
-        <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="layers" class="icon w-5 h-5"></span></span>
+        <span class="tile tile-light w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0"><span data-icon="refresh-cw" class="icon w-5 h-5"></span></span>
         <div>
-          <div class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">APK + Web</div>
-          <div class="text-[11px] text-zinc-500 mt-1">Supported formats</div>
+          <div id="stat-updated" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 leading-none">—</div>
+          <div class="text-xs text-zinc-500 mt-1">Last updated</div>
         </div>
       </div>
       <div class="group flex items-center gap-3 reveal" style="--d:240ms">
         <span class="tile w-10 h-10 rounded-xl bg-zentraBlue/10 text-zentraBlue flex items-center justify-center shrink-0"><span data-icon="sparkles" class="icon w-5 h-5"></span></span>
         <div>
           <div class="font-display text-xl sm:text-2xl font-extrabold text-zentraBlue leading-none">100% Free</div>
-          <div class="text-[11px] text-zinc-500 mt-1">No paywalls or ads</div>
+          <div class="text-xs text-zinc-500 mt-1">No paywalls or ads</div>
         </div>
       </div>
     </section>
 
     <!-- 3. FEATURED DARK SHOWCASE CARD -->
-    <section id="featured-section" class="reveal mb-16">
+    <section id="featured-section" class="reveal hidden mb-16">
       <div class="bg-[#121214] text-white rounded-[28px] p-6 sm:p-9 border border-zinc-800 shadow-xl overflow-hidden relative">
         <div id="featured-grid" class="feat-grid">
           <div class="min-w-0">
             <div class="max-w-lg mb-6">
-              <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-zentraBlue mb-2">
-                <span>Featured Spotlight</span>
+              <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zentraBlue mb-2">
+                <span>Featured</span>
                 <span>•</span>
-                <span id="featured-platform">Android App • 14.2 MB</span>
+                <span id="featured-platform"></span>
               </div>
               <h2 id="featured-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-2.5">
-                Zentra Pulse — Minimal Audio & Focus Engine.
               </h2>
               <p id="featured-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.
               </p>
             </div>
 
@@ -362,26 +360,26 @@
             </div>
 
             <div class="bg-[#1B1B1F] border border-zinc-800 rounded-2xl p-4 sm:p-5">
-              <div class="flex items-center justify-between text-[11px] text-zinc-400 pb-4 mb-4 border-b border-zinc-800/80">
+              <div class="flex items-center justify-between text-xs text-zinc-400 pb-4 mb-4 border-b border-zinc-800/80">
                 <div class="flex items-center gap-2">
                   <img id="featured-card-icon" src="" alt="" class="hidden w-5 h-5 rounded-md object-cover border border-zinc-700" />
-                  <span id="featured-card-name" class="font-medium text-zinc-200">Zentra Pulse</span>
+                  <span id="featured-card-name" class="font-medium text-zinc-200"></span>
                 </div>
-                <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[10px]">v2.4.0</span>
+                <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[11px]"></span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-3 gap-3">
                 <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="zap" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Instant Launch</div>
-                  <p class="text-[11px] text-zinc-400">Lightweight architecture built for fast startup & low memory.</p>
+                  <div class="text-xs text-zinc-500 mb-1">Type</div>
+                  <div id="featured-fact-cat" class="text-sm font-semibold text-white">—</div>
                 </div>
                 <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-zentraBlue mb-1"><span data-icon="layout-grid" class="icon w-3.5 h-3.5"></span>Clean UI System</div>
-                  <p class="text-[11px] text-zinc-400">High legibility, crisp typography, and zero visual noise.</p>
+                  <div class="text-xs text-zinc-500 mb-1">Size</div>
+                  <div id="featured-fact-size" class="text-sm font-semibold text-white">—</div>
                 </div>
                 <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white mb-1"><span data-icon="shield-check" class="icon w-3.5 h-3.5 text-zentraBlue"></span>Direct Releases</div>
-                  <p class="text-[11px] text-zinc-400">Download verified builds straight from Zentra dev.</p>
+                  <div class="text-xs text-zinc-500 mb-1">Downloads</div>
+                  <div id="featured-fact-dl" class="text-sm font-semibold text-zentraBlue">—</div>
                 </div>
               </div>
             </div>
@@ -396,7 +394,7 @@
     <section id="works" class="mb-16 scroll-mt-24">
       <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zentraBlue">All Works & Downloads</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-zentraBlue">All Works & Downloads</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight mt-1">
             Apps, web builds & tools.
           </h2>
@@ -432,108 +430,43 @@
       <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <div id="empty-works" class="hidden text-center py-12 bg-white border border-zinc-200 rounded-3xl">
-        <p class="text-sm font-semibold text-zinc-800 mb-1">No matching works found</p>
-        <p class="text-xs text-zinc-500">Try clearing your search or switching category filters.</p>
+        <p id="empty-title" class="text-sm font-semibold text-zinc-800 mb-1">No matching works found</p>
+        <p id="empty-sub" class="text-xs text-zinc-500">Try clearing your search or switching category filters.</p>
       </div>
     </section>
 
-    <!-- 5. BENTO CAPABILITIES GRID -->
-    <section id="craft" class="mb-16 scroll-mt-24">
-      <div class="reveal mb-6">
-        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
-          Built for speed, clarity & control.
-        </h2>
-        <p class="text-xs sm:text-sm text-zinc-600 mt-1 max-w-xl">
-          Every mobile app and web interface under Zentra dev. follows the same clean principles.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bento-card group reveal rounded-3xl p-6" style="--d:0ms">
-          <span class="tile tile-light w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-4"><span data-icon="smartphone" class="icon w-5 h-5"></span></span>
-          <div class="text-xs font-bold text-zinc-950 mb-1.5">Native Android Craft</div>
-          <p class="text-xs text-zinc-600 leading-relaxed mb-4">
-            Responsive layouts, smooth transitions, and offline-first capabilities packaged into clean APK releases.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">APK Direct</span>
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">Fast Startup</span>
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">Offline Ready</span>
-          </div>
-        </div>
-
-        <div class="bento-card group reveal rounded-3xl p-6" style="--d:90ms">
-          <span class="tile tile-light w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-4"><span data-icon="globe" class="icon w-5 h-5"></span></span>
-          <div class="text-xs font-bold text-zinc-950 mb-1.5">Modern Web Engineering</div>
-          <p class="text-xs text-zinc-600 leading-relaxed mb-4">
-            Fast-loading web apps, landing pages, and developer utilities designed with sharp visual hierarchy.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">Responsive UI</span>
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">Clean Code</span>
-            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">Zero Bloat</span>
-          </div>
-        </div>
-
-        <div class="feature-tile group reveal bg-[#121214] text-white border border-zinc-800 rounded-3xl p-6" style="--d:180ms">
-          <span class="tile w-10 h-10 rounded-2xl bg-white/10 text-zentraBlue flex items-center justify-center mb-4"><span data-icon="eye" class="icon w-5 h-5"></span></span>
-          <div class="text-xs font-bold text-zentraBlue mb-1.5">Direct & Transparent</div>
-          <p class="text-xs text-zinc-300 leading-relaxed">
-            Clear version numbers, release notes, file sizes, and direct download links—so you always know exactly what build you are getting.
-          </p>
-        </div>
-
-        <div class="bento-card group reveal rounded-3xl p-6 flex flex-col justify-between" style="--d:270ms">
-          <div>
-            <span class="tile tile-light w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-4"><span data-icon="refresh-cw" class="icon w-5 h-5"></span></span>
-            <div class="text-xs font-bold text-zinc-950 mb-1.5">Continuous Updates</div>
-            <p class="text-xs text-zinc-600 leading-relaxed">
-              New features, bug fixes, and fresh projects are published regularly and managed directly through the Zentra dev. admin system.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px]">
-            <span class="text-zinc-500">Status</span>
-            <span class="inline-flex items-center gap-1.5 font-semibold text-zinc-900"><span class="live-dot-green w-2 h-2 bg-emerald-500"></span>Actively Maintained</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. MAKER STORY SECTION -->
+    <!-- 6. ABOUT -->
     <section id="maker" class="mb-16 scroll-mt-24">
       <div class="reveal bg-white border border-zinc-200 rounded-[28px] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
-        <div class="md:col-span-5">
+        <div id="maker-photo-col" class="md:col-span-5 hidden">
           <div class="skel aspect-[4/4.3] rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200">
-            <img
-              id="maker-image"
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
-              alt="Zentra dev maker workspace"
-              loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgFailed(this)"
-              class="fade-img w-full h-full object-cover"
-            />
+            <img id="maker-image" alt="Photo of the developer" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgFailed(this)" class="fade-img w-full h-full object-cover" />
           </div>
         </div>
 
-        <div class="md:col-span-7">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zentraBlue">The Maker</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight mt-1 mb-3">
+        <div id="maker-text-col" class="md:col-span-7 maker-solo">
+          <span class="text-xs font-bold uppercase tracking-wider text-zentraBlue">About</span>
+          <h2 id="maker-title" class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight mt-1 mb-3">
             Made by one developer.
           </h2>
-          <p id="maker-bio" class="text-sm text-zinc-600 leading-relaxed mb-4">
-            No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.
-          </p>
-          <p class="flex items-center gap-1.5 text-xs font-medium text-zinc-500 mb-6">
+          <p id="maker-bio" class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl mb-4"></p>
+          <p id="maker-location-wrap" class="hidden items-center gap-1.5 text-xs font-medium text-zinc-500 mb-6">
             <span data-icon="map-pin" class="icon w-3.5 h-3.5"></span>
-            <span id="maker-location">Crafted in Sri Lanka for users and creators everywhere.</span>
+            <span id="maker-location"></span>
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <a id="link-github" href="https://github.com" target="_blank" rel="noopener" class="btn-primary-black inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
-              <span data-icon="github" class="icon w-3.5 h-3.5"></span>
-              GitHub Profile
+            <a id="link-github" href="#" target="_blank" rel="noopener" class="hidden btn-primary-black inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
+              <span data-icon="github" class="icon w-3.5 h-3.5"></span>GitHub
+            </a>
+            <a id="link-telegram" href="#" target="_blank" rel="noopener" class="hidden btn-primary-black inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
+              <span data-icon="send" class="icon w-3.5 h-3.5"></span>Telegram
+            </a>
+            <a id="link-email" href="#" class="hidden btn-primary-black inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
+              <span data-icon="mail" class="icon w-3.5 h-3.5"></span>Email
             </a>
             <a href="#works" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full">
-              Explore Releases
+              Browse releases
               <span data-icon="arrow-right" class="icon i-slide w-3.5 h-3.5"></span>
             </a>
           </div>
@@ -608,6 +541,8 @@
         'help-circle': `<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>`
       };
 
+      P['send'] = `<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>`;
+      P['mail'] = `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`;
       window.ic = function (name, cls) {
         return '<svg class="' + (cls || 'w-4 h-4') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
       };
@@ -702,7 +637,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const STORAGE_KEY = 'zentra_dev_site_data_v1';
     const STATS_KEY = 'zentra_dev_stats_v1';
@@ -719,7 +654,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const siteDocRef = doc(db, "zentraSite", "main");
-    const statsDocRef = doc(db, "zentraSite", "stats");
+    const countsRef = collection(db, "downloadCounts");
+    const countsFrom = (snap) => { const m = {}; snap.forEach(d => { m[d.id] = Number((d.data() || {}).count) || 0; }); return m; };
 
     // ---------- helpers ----------
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -731,112 +667,57 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
     }
 
-    const defaultSiteData = {
-      settings: {
-        heroBadge: 'Independent App & Web Studio',
-        heroTitle: 'Apps and web experiences built with obsession for detail.',
-        heroSubtitle: 'Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.',
-        featuredId: 'zentra-pulse',
-        featuredHeadline: 'Zentra Pulse — Minimal Audio & Focus Engine.',
-        featuredDesc: 'Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.',
-        makerImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
-        makerBio: 'No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.',
-        githubUrl: 'https://github.com',
-        makerLocation: 'Crafted in Sri Lanka for users and creators everywhere.'
-      },
-      works: [
-        {
-          id: 'zentra-pulse',
-          title: 'Zentra Pulse',
-          category: 'android',
-          categoryLabel: 'Android App',
-          version: 'v2.4.0',
-          size: '14.2 MB',
-          downloads: 5420,
-          featured: true,
-          shortDesc: 'Minimalist offline audio player with custom soundscapes & 120Hz smooth UI.',
-          fullDesc: 'Zentra Pulse is built for people who want zero distractions while listening. Supports FLAC, MP3, WAV, custom equalizer presets, and instant offline playback.',
-          changelog: '• Added dynamic ambient themes\n• Reduced battery usage by 18%\n• Fixed lockscreen media controls on Android 14',
-          icon: 'https://placehold.co/200x200/121214/1988D8?text=ZP',
-          image: 'https://placehold.co/800x450/121214/FFFFFF?text=Zentra+Pulse+v2.4',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download APK (14.2 MB)',
-          demoUrl: ''
-        },
-        {
-          id: 'zentra-folio',
-          title: 'Zentra Minimal UI Kit',
-          category: 'web',
-          categoryLabel: 'Web Project',
-          version: 'v1.8',
-          size: '2.1 MB',
-          downloads: 3190,
-          featured: false,
-          shortDesc: 'High-contrast white & black Tailwind component system for modern creators.',
-          fullDesc: 'A crisp, responsive web template and component library inspired by modern product landing pages. Zero bloat, pure HTML & Tailwind CSS.',
-          changelog: '• Added 12 new bento grid cards\n• Improved mobile touch target spacing',
-          icon: 'https://placehold.co/200x200/18181B/FFFFFF?text=UI',
-          image: 'https://placehold.co/800x450/F4F4F5/121214?text=Zentra+Minimal+Web+UI',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download Source (.ZIP)',
-          demoUrl: 'https://zentra-dev.example.com'
-        },
-        {
-          id: 'quick-note-apk',
-          title: 'ZenNotes Offline',
-          category: 'android',
-          categoryLabel: 'Android App',
-          version: 'v1.3.2',
-          size: '6.8 MB',
-          downloads: 2410,
-          featured: false,
-          shortDesc: 'Instant markdown note-taking app with local encryption and zero cloud lock-in.',
-          fullDesc: 'Open and start typing in under 0.3 seconds. ZenNotes keeps all your thoughts stored locally in clean markdown files you own forever.',
-          changelog: '• Added biometric lock\n• Export notes as clean PDF or Markdown',
-          icon: 'https://placehold.co/200x200/1988D8/FFFFFF?text=ZN',
-          image: 'https://placehold.co/800x450/1988D8/FFFFFF?text=ZenNotes+Android',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download APK (6.8 MB)',
-          demoUrl: ''
-        },
-        {
-          id: 'api-tester-cli',
-          title: 'Zentra JSON Studio',
-          category: 'tools',
-          categoryLabel: 'Dev Tool',
-          version: 'v1.1.0',
-          size: '1.4 MB',
-          downloads: 1460,
-          featured: false,
-          shortDesc: 'Browser-based JSON formatter, validator, and diff checker for developers.',
-          fullDesc: 'Format massive JSON payloads locally inside your browser without sending sensitive API responses to any third-party server.',
-          changelog: '• Added tree-view search\n• One-click TypeScript interface generator',
-          icon: 'https://placehold.co/200x200/121214/FFFFFF?text=JS',
-          image: 'https://placehold.co/800x450/18181B/1988D8?text=Zentra+JSON+Studio',
-          downloadUrl: 'https://github.com',
-          downloadLabel: 'Download Offline Tool',
-          demoUrl: 'https://json.example.com'
-        }
-      ],
-      faqs: [
-        {
-          q: 'Are all apps and web builds free to download?',
-          a: 'Yes. Every public release on Zentra dev. is free to download with zero ads, no subscriptions, and no hidden paywalls.'
-        },
-        {
-          q: 'How do I install Android APKs downloaded from here?',
-          a: 'Tap the downloaded .apk file in your browser or file manager. If Android asks for permission to install from unknown sources, allow it for your browser—all builds here are signed and verified by Zentra dev.'
-        },
-        {
-          q: 'Do I need to create an account to download?',
-          a: 'Never. Click any release card, hit the black Download button, and your file starts downloading immediately.'
-        },
-        {
-          q: 'Can I request a custom app or website?',
-          a: 'Yes! Reach out via GitHub or social links in the Maker section to discuss custom Android apps or web development projects.'
-        }
-      ]
+    const NEW_SETTINGS = {
+      heroBadge: 'Independent developer',
+      heroTitle: 'Free Android apps and web projects, made by one developer.',
+      heroSubtitle: 'Download an APK or open a web project. No ads and no sign-up.',
+      featuredId: '',
+      featuredHeadline: '',
+      featuredDesc: '',
+      makerImg: '',
+      makerName: '',
+      makerBio: 'I build Android apps and web tools on my own, and publish them here for free.',
+      githubUrl: '',
+      telegramUrl: '',
+      email: '',
+      makerLocation: 'Based in Sri Lanka'
     };
+    const NEW_FAQS = [
+      { q: 'Are the apps and web projects free?', a: 'Yes. Everything here is free to download, with no ads and no sign-up.' },
+      { q: 'How do I install an APK?', a: 'Open the downloaded .apk file. These apps are not on the Play Store, so Android will ask you to allow installs from your browser or file manager the first time. You can turn that permission off again afterwards.' },
+      { q: 'Do I need an account to download?', a: 'No. Open a project and press Download.' },
+      { q: 'Can you build something for me?', a: 'Possibly. Use the contact links in the About section and tell me what you need.' }
+    ];
+
+    const defaultSiteData = { settings: NEW_SETTINGS, works: [], faqs: NEW_FAQS };
+
+    // Older saved copy that sounded generic or made claims that can't be verified is replaced with plainer text.
+    const OLD_STOCK_PHOTO = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c';
+    const OLD_SETTINGS = {
+      heroBadge: 'Independent App & Web Studio',
+      heroTitle: 'Apps and web experiences built with obsession for detail.',
+      heroSubtitle: 'Download fast, clean Android applications and explore modern web builds crafted by one developer. No bloat, no clutter—just pure utility.',
+      featuredHeadline: 'Zentra Pulse — Minimal Audio & Focus Engine.',
+      featuredDesc: 'Designed from the ground up with zero bloat. Smooth 120Hz animations, offline playback, custom soundscapes, and instant launch speed on any device.',
+      makerBio: 'No big agency, no intrusive ads, nothing tracking your every click. Zentra dev. is my personal workshop where I build mobile applications and modern web tools focused on speed, simplicity, and clean aesthetics.',
+      makerLocation: 'Crafted in Sri Lanka for users and creators everywhere.',
+      githubUrl: 'https://github.com'
+    };
+    const OLD_FAQ_ANSWERS = {
+      'Yes. Every public release on Zentra dev. is free to download with zero ads, no subscriptions, and no hidden paywalls.': 'Yes. Everything here is free to download, with no ads and no sign-up.',
+      'Tap the downloaded .apk file in your browser or file manager. If Android asks for permission to install from unknown sources, allow it for your browser—all builds here are signed and verified by Zentra dev.': 'Open the downloaded .apk file. These apps are not on the Play Store, so Android will ask you to allow installs from your browser or file manager the first time. You can turn that permission off again afterwards.',
+      'Never. Click any release card, hit the black Download button, and your file starts downloading immediately.': 'No. Open a project and press Download.',
+      'Yes! Reach out via GitHub or social links in the Maker section to discuss custom Android apps or web development projects.': 'Possibly. Use the contact links in the About section and tell me what you need.'
+    };
+    function migrateSettings(s) {
+      const out = { ...s };
+      for (const k in OLD_SETTINGS) if (out[k] === OLD_SETTINGS[k]) out[k] = NEW_SETTINGS[k] || '';
+      if (String(out.makerImg || '').startsWith(OLD_STOCK_PHOTO)) out.makerImg = '';
+      return out;
+    }
+    function migrateFaqs(list) {
+      return (list || []).map(f => (OLD_FAQ_ANSWERS[f.a] ? { q: f.q, a: OLD_FAQ_ANSWERS[f.a] } : f));
+    }
 
     // First-time visitors see shimmer placeholders (not sample data) until the live data arrives.
     const cachedSite = readCache(STORAGE_KEY);
@@ -871,7 +752,7 @@
     }
 
     function applySiteSettings() {
-      const s = { ...defaultSiteData.settings, ...(siteData.settings || {}) };
+      const s = migrateSettings({ ...defaultSiteData.settings, ...(siteData.settings || {}) });
       document.getElementById('hero-badge-text').textContent = s.heroBadge;
       document.getElementById('hero-title').textContent = s.heroTitle;
       document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
@@ -897,6 +778,9 @@
         document.getElementById('featured-desc').textContent = s.featuredDesc || featuredWork.shortDesc;
         document.getElementById('featured-card-name').textContent = featuredWork.title;
         document.getElementById('featured-card-ver').textContent = featuredWork.version;
+        document.getElementById('featured-fact-cat').textContent = featuredWork.categoryLabel || '—';
+        document.getElementById('featured-fact-size').textContent = featuredWork.size || '—';
+        document.getElementById('featured-fact-dl').textContent = totalDownloads(featuredWork).toLocaleString();
         const featIconEl = document.getElementById('featured-card-icon');
         const iconUrl = safeUrl(featuredWork.icon);
         if (iconUrl) {
@@ -931,6 +815,8 @@
       }
 
       const makerImg = safeUrl(s.makerImg);
+      document.getElementById('maker-photo-col').classList.toggle('hidden', !makerImg);
+      document.getElementById('maker-text-col').classList.toggle('maker-solo', !makerImg);
       if (makerImg) {
         const mi = document.getElementById('maker-image');
         if (mi.getAttribute('src') !== makerImg) {
@@ -939,10 +825,25 @@
           mi.src = makerImg;
         }
       }
-      if (s.makerBio) document.getElementById('maker-bio').textContent = s.makerBio;
-      if (s.makerLocation) document.getElementById('maker-location').textContent = s.makerLocation;
+      const name = String(s.makerName || '').trim();
+      document.getElementById('maker-title').textContent = name ? `Made by ${name}.` : 'Made by one developer.';
+      document.getElementById('maker-bio').textContent = s.makerBio || '';
+      const loc = String(s.makerLocation || '').trim();
+      const locWrap = document.getElementById('maker-location-wrap');
+      locWrap.classList.toggle('hidden', !loc);
+      locWrap.classList.toggle('flex', !!loc);
+      document.getElementById('maker-location').textContent = loc;
+
+      const setLink = (id, href) => {
+        const el = document.getElementById(id);
+        el.classList.toggle('hidden', !href);
+        if (href) el.href = href;
+      };
       const gh = safeUrl(s.githubUrl);
-      if (gh) document.getElementById('link-github').href = gh;
+      setLink('link-github', gh && !/^https?:\/\/(www\.)?github\.com\/?$/i.test(gh) ? gh : '');
+      setLink('link-telegram', safeUrl(s.telegramUrl));
+      const mail = String(s.email || '').trim();
+      setLink('link-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? 'mailto:' + mail : '');
     }
 
     function renderWorks(animate = false) {
@@ -974,6 +875,8 @@
       });
 
       if (filtered.length === 0) {
+        document.getElementById('empty-title').textContent = worksData.length ? 'No matching works found' : 'Nothing published yet';
+        document.getElementById('empty-sub').textContent = worksData.length ? 'Try clearing your search or switching category filters.' : 'The first releases will show up here.';
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
@@ -995,7 +898,7 @@
                   <h3 class="font-display font-bold text-base text-zinc-950 group-hover:text-zentraBlue transition-colors">
                     ${esc(work.title)}
                   </h3>
-                  <div class="flex items-center gap-2 text-[11px] text-zinc-500 mt-0.5">
+                  <div class="flex items-center gap-2 text-xs text-zinc-500 mt-0.5">
                     <span class="font-semibold text-zinc-700">${esc(work.categoryLabel)}</span>
                     <span>•</span>
                     <span>${esc(work.version)}</span>
@@ -1005,7 +908,7 @@
                 </div>
               </div>
 
-              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">
                 ${ic('download', 'w-3 h-3')}${totalDownloads(work).toLocaleString()}
               </span>
             </div>
@@ -1017,7 +920,7 @@
 
           <div class="flex items-center justify-between pt-3 border-t border-zinc-100">
             <span class="text-xs font-semibold text-zinc-900 group-hover:underline">View details & changelog</span>
-            <span class="btn-primary-black text-[11px] font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1">
+            <span class="btn-primary-black text-xs font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1">
               <span>Download</span>
               ${ic('arrow-right', 'w-3 h-3 block i-slide')}
             </span>
@@ -1050,6 +953,13 @@
       const totalDl = worksData.reduce((sum, item) => sum + totalDownloads(item), 0);
       animateNumber(document.getElementById('stat-downloads'), totalDl);
       animateNumber(document.getElementById('stat-apps'), worksData.length, 700, 2);
+      const ts = Number(siteData.updatedAt);
+      let upd = '—';
+      if (ts) {
+        const days = Math.floor((Date.now() - ts) / 864e5);
+        upd = days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days < 30 ? days + ' days ago' : new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      document.getElementById('stat-updated').textContent = upd;
     }
 
     function renderFaqs() {
@@ -1058,7 +968,7 @@
         container.innerHTML = [0, 1, 2].map(() => '<div class="py-5"><span class="skel h-4 w-3/4 rounded-full"></span></div>').join('');
         return;
       }
-      container.innerHTML = faqsData.map((faq, idx) => `
+      container.innerHTML = migrateFaqs(faqsData).map((faq, idx) => `
         <div class="py-4">
           <button onclick="toggleFaq(${idx})" aria-expanded="false" aria-controls="faq-ans-${idx}" class="group w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
             <span class="text-sm font-semibold text-zinc-900 group-hover:text-zentraBlue transition-colors">${esc(faq.q)}</span>
@@ -1094,24 +1004,23 @@
       const wasReady = ready;
       const before = JSON.stringify([siteData, statsData]);
       try {
-        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDoc(statsDocRef)]);
+        const [siteSnap, statsSnap] = await Promise.all([getDoc(siteDocRef), getDocs(countsRef)]);
 
         if (siteSnap.exists()) {
           const cloudData = siteSnap.data();
           siteData = {
             settings: { ...defaultSiteData.settings, ...(cloudData.settings || {}) },
             works: Array.isArray(cloudData.works) ? cloudData.works : defaultSiteData.works,
-            faqs: Array.isArray(cloudData.faqs) ? cloudData.faqs : defaultSiteData.faqs
+            faqs: Array.isArray(cloudData.faqs) ? cloudData.faqs : defaultSiteData.faqs,
+            updatedAt: cloudData.updatedAt || 0
           };
           writeCache(STORAGE_KEY, siteData);
         } else if (!wasReady) {
           siteData = defaultSiteData;
         }
 
-        if (statsSnap.exists()) {
-          statsData = (statsSnap.data() || {}).downloads || {};
-          writeCache(STATS_KEY, { downloads: statsData });
-        }
+        statsData = countsFrom(statsSnap);
+        writeCache(STATS_KEY, { downloads: statsData });
       } catch (err) {
         console.warn('Using local cache:', err);
         if (!wasReady) siteData = defaultSiteData;
