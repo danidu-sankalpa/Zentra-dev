@@ -350,8 +350,8 @@
 
             <div class="flex flex-wrap items-center gap-2.5 mb-7">
               <a id="featured-get-link" href="#works" class="press bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
-                <span data-icon="download" class="icon i-down w-3.5 h-3.5"></span>
-                <span>Get Build</span>
+                <span id="featured-get-icon" data-icon="download" class="icon i-down w-3.5 h-3.5"></span>
+                <span id="featured-get-label">Get Build</span>
               </a>
               <a id="featured-changelog-link" href="#works" class="press inline-flex items-center gap-1.5 bg-transparent text-white border border-zinc-600 hover:border-white text-xs font-semibold px-4 py-2.5 rounded-full">
                 <span data-icon="file-text" class="icon w-3.5 h-3.5"></span>
@@ -374,11 +374,11 @@
                   <div id="featured-fact-cat" class="text-sm font-semibold text-white">—</div>
                 </div>
                 <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div class="text-xs text-zinc-500 mb-1">Size</div>
+                  <div id="featured-fact-l2" class="text-xs text-zinc-500 mb-1">Size</div>
                   <div id="featured-fact-size" class="text-sm font-semibold text-white">—</div>
                 </div>
                 <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3.5">
-                  <div class="text-xs text-zinc-500 mb-1">Downloads</div>
+                  <div id="featured-fact-l3" class="text-xs text-zinc-500 mb-1">Downloads</div>
                   <div id="featured-fact-dl" class="text-sm font-semibold text-zentraBlue">—</div>
                 </div>
               </div>
@@ -729,6 +729,8 @@
     let currentCategory = 'all';
 
     // Total shown = base count set in admin + live visitor counter
+    const isSoon = (w) => !!w && w.status === 'soon';
+
     function totalDownloads(work) {
       return (Number(work.downloads) || 0) + (Number(statsData[work.id]) || 0);
     }
@@ -758,7 +760,7 @@
       document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
 
       // "Latest release" = the most recently added work (admin adds new ones at the top)
-      const latest = worksData[0];
+      const latest = worksData.find(w => !isSoon(w));
       const heroLink = document.getElementById('hero-featured-link');
       if (latest) {
         heroLink.href = `app.html?id=${encodeURIComponent(latest.id)}`;
@@ -777,10 +779,18 @@
         document.getElementById('featured-title').textContent = s.featuredHeadline || featuredWork.title;
         document.getElementById('featured-desc').textContent = s.featuredDesc || featuredWork.shortDesc;
         document.getElementById('featured-card-name').textContent = featuredWork.title;
-        document.getElementById('featured-card-ver').textContent = featuredWork.version;
+        const soon = isSoon(featuredWork);
+        const verEl = document.getElementById('featured-card-ver');
+        verEl.textContent = soon ? 'Coming soon' : (featuredWork.version || '');
+        verEl.classList.toggle('hidden', !soon && !featuredWork.version);
         document.getElementById('featured-fact-cat').textContent = featuredWork.categoryLabel || '—';
-        document.getElementById('featured-fact-size').textContent = featuredWork.size || '—';
-        document.getElementById('featured-fact-dl').textContent = totalDownloads(featuredWork).toLocaleString();
+        document.getElementById('featured-fact-l2').textContent = soon ? 'Status' : 'Size';
+        document.getElementById('featured-fact-l3').textContent = soon ? 'Release' : 'Downloads';
+        document.getElementById('featured-fact-size').textContent = soon ? 'In development' : (featuredWork.size || '—');
+        document.getElementById('featured-fact-dl').textContent = soon ? 'Coming soon' : totalDownloads(featuredWork).toLocaleString();
+        document.getElementById('featured-get-label').textContent = soon ? 'View details' : 'Get Build';
+        document.getElementById('featured-get-icon').classList.toggle('hidden', soon);
+        document.getElementById('featured-changelog-link').classList.toggle('hidden', soon);
         const featIconEl = document.getElementById('featured-card-icon');
         const iconUrl = safeUrl(featuredWork.icon);
         if (iconUrl) {
@@ -899,18 +909,14 @@
                     ${esc(work.title)}
                   </h3>
                   <div class="flex items-center gap-2 text-xs text-zinc-500 mt-0.5">
-                    <span class="font-semibold text-zinc-700">${esc(work.categoryLabel)}</span>
-                    <span>•</span>
-                    <span>${esc(work.version)}</span>
-                    <span>•</span>
-                    <span>${esc(work.size)}</span>
+                    ${[work.categoryLabel, isSoon(work) ? '' : work.version, isSoon(work) ? '' : work.size].filter(Boolean).map((b, k) => (k ? '<span>•</span>' : '') + `<span class="${k === 0 ? 'font-semibold text-zinc-700' : ''}">${esc(b)}</span>`).join('')}
                   </div>
                 </div>
               </div>
 
-              <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">
-                ${ic('download', 'w-3 h-3')}${totalDownloads(work).toLocaleString()}
-              </span>
+              ${isSoon(work)
+                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">Coming soon</span>'
+                : `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">${ic('download', 'w-3 h-3')}${totalDownloads(work).toLocaleString()}</span>`}
             </div>
 
             <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-5">
@@ -919,11 +925,11 @@
           </div>
 
           <div class="flex items-center justify-between pt-3 border-t border-zinc-100">
-            <span class="text-xs font-semibold text-zinc-900 group-hover:underline">View details & changelog</span>
-            <span class="btn-primary-black text-xs font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1">
-              <span>Download</span>
-              ${ic('arrow-right', 'w-3 h-3 block i-slide')}
-            </span>
+            ${isSoon(work)
+              ? `<span class="text-xs font-semibold text-zinc-500">In development</span>
+                 <span class="btn-outline-white text-xs font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1"><span>Details</span>${ic('arrow-right', 'w-3 h-3 block i-slide')}</span>`
+              : `<span class="text-xs font-semibold text-zinc-900 group-hover:underline">View details & changelog</span>
+                 <span class="btn-primary-black text-xs font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1"><span>Download</span>${ic('arrow-right', 'w-3 h-3 block i-slide')}</span>`}
           </div>
         </a>`;
       }).join('');
@@ -950,9 +956,10 @@
     };
 
     function updateTotalStats() {
-      const totalDl = worksData.reduce((sum, item) => sum + totalDownloads(item), 0);
+      const releasedWorks = worksData.filter(w => !isSoon(w));
+      const totalDl = releasedWorks.reduce((sum, item) => sum + totalDownloads(item), 0);
       animateNumber(document.getElementById('stat-downloads'), totalDl);
-      animateNumber(document.getElementById('stat-apps'), worksData.length, 700, 2);
+      animateNumber(document.getElementById('stat-apps'), releasedWorks.length, 700, 2);
       const ts = Number(siteData.updatedAt);
       let upd = '—';
       if (ts) {
