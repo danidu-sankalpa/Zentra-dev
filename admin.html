@@ -122,6 +122,8 @@
 
     /* toasts and modals */
     #app-toast:not(.hidden), #admin-toast:not(.hidden) { animation: toastIn 0.35s var(--ease-out); }
+    #email-modal.flex { animation: fadeIn 0.2s ease-out; }
+    #email-modal.flex > div { animation: popIn 0.3s var(--ease-out); }
     #work-editor-modal.flex, #faq-editor-modal.flex { animation: fadeIn 0.2s ease-out; }
     #work-editor-modal.flex > div, #faq-editor-modal.flex > div { animation: popIn 0.3s var(--ease-out); }
 
@@ -235,6 +237,9 @@
         </button>
         <button onclick="switchAdminTab('faqs')" data-tab="faqs" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
           <span data-icon="help-circle" class="icon w-3.5 h-3.5"></span>FAQs
+        </button>
+        <button onclick="switchAdminTab('subs')" data-tab="subs" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="users" class="icon w-3.5 h-3.5"></span>Subscribers <span id="subs-count-badge" class="hidden px-1.5 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue text-[10px]"></span>
         </button>
       </div>
 
@@ -351,7 +356,73 @@
 
         <div id="admin-faqs-list" class="space-y-3"></div>
       </section>
+
+      <!-- TAB 4: SUBSCRIBERS -->
+      <section id="tab-subs" class="admin-tab-panel hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Subscribers</h2>
+            <p class="text-xs text-zinc-500">People who joined with Google to get emails about releases and updates.</p>
+          </div>
+          <button onclick="loadSubscribers(true)" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-full">
+            <span data-icon="refresh" class="icon w-3.5 h-3.5"></span>Refresh
+          </button>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-3xl overflow-hidden">
+          <div class="flex flex-wrap items-center gap-3 p-4 border-b border-zinc-100">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-700 cursor-pointer select-none">
+              <input id="subs-all" type="checkbox" class="w-4 h-4 accent-zinc-900" onchange="toggleAllSubs(this.checked)" />
+              <span id="subs-selected-label">Select all</span>
+            </label>
+            <input id="subs-search" type="search" placeholder="Search name or email" oninput="renderSubscribers()" class="flex-1 min-w-[160px] bg-zinc-50 border border-zinc-200 rounded-full px-4 py-2 text-xs outline-none focus:border-zinc-900" />
+            <button onclick="copySelectedEmails()" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full">
+              <span data-icon="copy" class="icon w-3.5 h-3.5"></span>Copy emails
+            </button>
+            <button onclick="sendEmailToSelected()" class="btn-primary-black inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full">
+              <span data-icon="mail" class="icon w-3.5 h-3.5"></span>Send email
+            </button>
+          </div>
+          <div id="subs-list" class="divide-y divide-zinc-100"></div>
+        </div>
+      </section>
     </main>
+  </div>
+
+  <!-- SEND EMAIL MODAL -->
+  <div id="email-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl my-8">
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="font-display text-lg font-extrabold text-zinc-950">Send email</h3>
+        <button type="button" onclick="closeEmailModal()" class="w-8 h-8 rounded-full hover:bg-zinc-100 flex items-center justify-center text-zinc-500" aria-label="Close"><span data-icon="x" class="icon w-4 h-4"></span></button>
+      </div>
+      <p id="email-to" class="text-xs text-zinc-500 mb-4"></p>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Subject</label>
+          <input type="text" id="email-subject" maxlength="150" placeholder="New app released: ..." class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Message</label>
+          <textarea id="email-message" rows="6" maxlength="5000" placeholder="Write your message..." class="input-field" style="resize:vertical"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Button text (optional)</label>
+            <input type="text" id="email-btn-text" maxlength="40" placeholder="Open app page" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Button link</label>
+            <input type="url" id="email-btn-url" placeholder="https://..." class="input-field" />
+          </div>
+        </div>
+        <p id="email-status" class="hidden text-xs font-medium rounded-xl px-3 py-2 leading-relaxed"></p>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button type="button" id="email-test-btn" onclick="submitEmail(true)" class="btn-outline-white text-xs font-bold px-4 py-2.5 rounded-full">Send test to me</button>
+          <button type="button" id="email-send-btn" onclick="submitEmail(false)" class="btn-primary-black text-xs font-bold px-5 py-2.5 rounded-full">Send</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ADD / EDIT WORK MODAL -->
@@ -436,15 +507,11 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Screenshot (image link)</label>
-          <div class="flex items-start gap-3">
-            <div id="prev-img" class="w-24 h-28 rounded-2xl border border-zinc-200 bg-zinc-50 overflow-hidden shrink-0 flex items-center justify-center text-[10px] text-zinc-400"></div>
-            <div class="flex-1 min-w-0">
-              <input type="text" inputmode="url" id="edit-work-img" oninput="queuePreview()" placeholder="https://.../screenshot.png   or   images/shot.png" class="input-field" />
-              <p id="shot-hint" class="text-[11px] text-zinc-500 mt-1"></p>
-              <p class="text-[11px] text-zinc-500 mt-1">Use a direct image link (ends with .png / .jpg / .webp). Images kept in your own GitHub repo load fastest.</p>
-            </div>
-          </div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Screenshots (image links, one per line)</label>
+          <textarea id="edit-work-img" rows="4" oninput="queuePreview()" placeholder="https://.../screen1.png&#10;https://.../screen2.png&#10;images/screen3.png" class="input-field" style="resize:vertical"></textarea>
+          <div id="prev-img" class="flex gap-2 overflow-x-auto mt-2 pb-1"></div>
+          <p id="shot-hint" class="text-[11px] text-zinc-500 mt-1"></p>
+          <p class="text-[11px] text-zinc-500 mt-1">Android apps: add up to 12 links, one per line. Visitors can swipe through them in the phone. Web projects use only the first line. Use direct image links (.png / .jpg / .webp).</p>
         </div>
 
         <div>
@@ -517,6 +584,10 @@
         'zap': `<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>`,
         'layers': `<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>`,
         'package': `<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
+        'mail': `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+        'users': `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+        'copy': `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
+        'refresh': `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
         'github': `<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>`,
         'layout-grid': `<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`,
         'refresh-cw': `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
@@ -588,7 +659,7 @@
       window.preconnectImages = function (list) {
         var seen = {};
         (list || []).forEach(function (w) {
-          [w.icon, w.image].forEach(function (u) {
+          [w.icon, w.image].concat(Array.isArray(w.images) ? w.images : []).forEach(function (u) {
             try {
               var o = new URL(u, location.href).origin;
               if (o !== location.origin && o !== 'null' && !seen[o]) {
@@ -735,6 +806,17 @@
       box.innerHTML = u ? skelImg(u, 'preview', 'w-full h-full', 'w-full h-full object-cover object-top', '', true) : 'No image';
       sweepImages(box);
     }
+    function setShotPreviews(text) {
+      const box = document.getElementById('prev-img');
+      const urls = String(text || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 12);
+      const key = urls.join('|');
+      if (box.dataset.key === key) return;
+      box.dataset.key = key;
+      box.innerHTML = urls.length
+        ? urls.map(u => `<span class="w-16 h-28 rounded-xl border border-zinc-200 bg-zinc-50 overflow-hidden shrink-0 block">${skelImg(u, 'preview', 'w-full h-full', 'w-full h-full object-cover object-top', '', true)}</span>`).join('')
+        : '<span class="text-[11px] text-zinc-400">No images yet</span>';
+      sweepImages(box);
+    }
     window.applyStatusUI = function() {
       const soon = document.getElementById('edit-work-status').value === 'soon';
       ['edit-work-ver', 'edit-work-size', 'edit-work-dl-url'].forEach(id => { document.getElementById(id).required = !soon; });
@@ -744,7 +826,7 @@
     };
     window.updatePreviews = function() {
       setPreview('prev-icon', document.getElementById('edit-work-icon').value);
-      setPreview('prev-img', document.getElementById('edit-work-img').value);
+      setShotPreviews(document.getElementById('edit-work-img').value);
       const cat = document.getElementById('edit-work-cat').value;
       document.getElementById('shot-hint').textContent = cat === 'android'
         ? 'Shown inside a phone frame: use a tall portrait screenshot (e.g. 1080×2340).'
@@ -838,9 +920,166 @@
       showAdminToast('Logged out.');
     };
 
+    // ---------- Subscribers ----------
+    let subsData = [];
+    let subsSelected = new Set();
+    let subsLoaded = false;
+
+    function subDate(v) {
+      try { const d = v && v.toDate ? v.toDate() : null; return d ? d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—'; } catch (e) { return '—'; }
+    }
+
+    window.loadSubscribers = async function(force) {
+      if (subsLoaded && !force) return;
+      const list = document.getElementById('subs-list');
+      list.innerHTML = '<div class="p-8 text-center text-xs text-zinc-500">Loading...</div>';
+      try {
+        const snap = await getDocs(collection(db, 'subscribers'));
+        subsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        subsData.sort((a, b) => ((b.joinedAt && b.joinedAt.seconds) || 0) - ((a.joinedAt && a.joinedAt.seconds) || 0));
+        subsSelected = new Set([...subsSelected].filter(id => subsData.some(x => x.id === id)));
+        subsLoaded = true;
+        const badge = document.getElementById('subs-count-badge');
+        badge.textContent = subsData.length;
+        badge.classList.toggle('hidden', !subsData.length);
+        renderSubscribers();
+      } catch (err) {
+        console.warn(err);
+        list.innerHTML = '<div class="p-8 text-center text-xs text-red-600">Could not load subscribers. Check that the Firestore rules (subscribers block) are published and ADMIN_UID matches your account.</div>';
+      }
+    };
+
+    function visibleSubs() {
+      const q = (document.getElementById('subs-search').value || '').trim().toLowerCase();
+      return subsData.filter(x => !q || String(x.email || '').toLowerCase().includes(q) || String(x.name || '').toLowerCase().includes(q));
+    }
+
+    window.renderSubscribers = function() {
+      const list = document.getElementById('subs-list');
+      const rows = visibleSubs();
+      if (!subsData.length) {
+        list.innerHTML = '<div class="p-10 text-center text-xs text-zinc-500">Nobody has joined yet.</div>';
+      } else if (!rows.length) {
+        list.innerHTML = '<div class="p-10 text-center text-xs text-zinc-500">No matches.</div>';
+      } else {
+        list.innerHTML = rows.map(x => {
+          const initial = esc(String(x.name || x.email || '?').trim().charAt(0).toUpperCase());
+          const photo = safeUrl(x.photo);
+          return `<label class="flex items-center gap-3 px-4 py-3 hover:bg-zinc-50 cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-zinc-900 shrink-0" data-sub="${esc(x.id)}" ${subsSelected.has(x.id) ? 'checked' : ''} onchange="toggleSub(this.dataset.sub, this.checked)" />
+            <span class="w-9 h-9 rounded-full overflow-hidden bg-zinc-900 text-white text-sm font-bold flex items-center justify-center relative shrink-0">
+              <span class="absolute inset-0 flex items-center justify-center">${initial}</span>
+              ${photo ? `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />` : ''}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-zinc-950 truncate">${esc(x.name || 'No name')}</span>
+              <span class="block text-xs text-zinc-500 truncate">${esc(x.email || '')}</span>
+            </span>
+            <span class="text-[11px] text-zinc-400 whitespace-nowrap">${esc(subDate(x.joinedAt))}</span>
+          </label>`;
+        }).join('');
+      }
+      updateSubsToolbar();
+    };
+
+    function updateSubsToolbar() {
+      const rows = visibleSubs();
+      const n = subsSelected.size;
+      document.getElementById('subs-selected-label').textContent = n ? `${n} selected of ${subsData.length}` : `Select all (${subsData.length})`;
+      const all = document.getElementById('subs-all');
+      all.checked = rows.length > 0 && rows.every(x => subsSelected.has(x.id));
+      all.indeterminate = n > 0 && !all.checked;
+    }
+
+    window.toggleSub = function(id, on) {
+      if (on) subsSelected.add(id); else subsSelected.delete(id);
+      updateSubsToolbar();
+    };
+
+    window.toggleAllSubs = function(on) {
+      visibleSubs().forEach(x => { if (on) subsSelected.add(x.id); else subsSelected.delete(x.id); });
+      renderSubscribers();
+    };
+
+    function selectedEmails() {
+      return subsData.filter(x => subsSelected.has(x.id)).map(x => x.email).filter(Boolean);
+    }
+
+    window.copySelectedEmails = async function() {
+      const emails = selectedEmails();
+      if (!emails.length) { showAdminToast('Select at least one subscriber first.'); return; }
+      try { await navigator.clipboard.writeText(emails.join(', ')); showAdminToast(emails.length + ' email(s) copied.'); }
+      catch (e) { window.prompt('Copy these emails:', emails.join(', ')); }
+    };
+
+    window.sendEmailToSelected = function() {
+      const emails = selectedEmails();
+      if (!emails.length) { showAdminToast('Select at least one subscriber first.'); return; }
+      document.getElementById('email-to').textContent = 'To: ' + emails.length + ' subscriber' + (emails.length === 1 ? '' : 's') + '. Addresses stay hidden from each other.';
+      setEmailStatus('');
+      const m = document.getElementById('email-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('email-subject').focus();
+    };
+
+    window.closeEmailModal = function() {
+      const m = document.getElementById('email-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    function setEmailStatus(msg, ok) {
+      const el = document.getElementById('email-status');
+      el.textContent = msg || '';
+      el.classList.toggle('hidden', !msg);
+      el.classList.toggle('bg-emerald-50', !!ok);
+      el.classList.toggle('text-emerald-800', !!ok);
+      el.classList.toggle('bg-red-50', !ok);
+      el.classList.toggle('text-red-700', !ok);
+    }
+
+    window.submitEmail = async function(isTest) {
+      const subject = document.getElementById('email-subject').value.trim();
+      const message = document.getElementById('email-message').value.trim();
+      const buttonText = document.getElementById('email-btn-text').value.trim();
+      const buttonUrl = document.getElementById('email-btn-url').value.trim();
+      if (!subject || !message) { setEmailStatus('Write a subject and a message first.'); return; }
+      if (buttonUrl && !/^https:\/\//i.test(buttonUrl)) { setEmailStatus('The button link must start with https://'); return; }
+      const ids = [...subsSelected];
+      if (!isTest) {
+        if (!ids.length) { setEmailStatus('Select at least one subscriber.'); return; }
+        if (!confirm('Send this email to ' + ids.length + ' subscriber(s)?')) return;
+      }
+      const sendBtn = document.getElementById('email-send-btn'), testBtn = document.getElementById('email-test-btn');
+      sendBtn.disabled = testBtn.disabled = true;
+      setEmailStatus(isTest ? 'Sending a test to your email...' : 'Sending...', true);
+      try {
+        const user = auth.currentUser;
+        if (!user) throw new Error('You are signed out. Sign in again.');
+        const token = await user.getIdToken();
+        const r = await fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ subject, message, buttonText, buttonUrl, ids, test: !!isTest })
+        });
+        let data = {};
+        try { data = await r.json(); } catch (e) { /* not json */ }
+        if (r.status === 404) throw new Error('The email function is not deployed yet. Upload the "api" folder and package.json to your project, then redeploy.');
+        if (!r.ok) throw new Error(data.error || ('Request failed (' + r.status + ')'));
+        setEmailStatus(isTest ? 'Test sent. Check your inbox.' : ('Sent to ' + data.sent + ' of ' + data.total + '.' + (data.failed ? ' ' + data.failed + ' failed.' : '')), true);
+        if (!isTest && !data.failed) { showAdminToast('Email sent to ' + data.sent + ' subscriber(s).'); setTimeout(closeEmailModal, 1200); }
+      } catch (err) {
+        setEmailStatus(err.message || 'Could not send.');
+      } finally {
+        sendBtn.disabled = testBtn.disabled = false;
+      }
+    };
+
     window.switchAdminTab = function(tabName) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      if (tabName === 'subs') loadSubscribers();
 
       document.querySelectorAll('.admin-tab-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
@@ -948,7 +1187,7 @@
         document.getElementById('edit-work-dl-label').value = work.downloadLabel || '';
         document.getElementById('edit-work-demo-url').value = work.demoUrl || '';
         document.getElementById('edit-work-icon').value = work.icon || '';
-        document.getElementById('edit-work-img').value = work.image || '';
+        document.getElementById('edit-work-img').value = (Array.isArray(work.images) && work.images.length ? work.images : [work.image]).filter(Boolean).join('\n');
         document.getElementById('edit-work-base-dl').value = Number(work.downloads) || 0;
       } else {
         heading.textContent = 'Add New Release';
@@ -989,6 +1228,7 @@
       const title = document.getElementById('edit-work-title').value.trim();
       const baseDl = Math.max(0, Number(document.getElementById('edit-work-base-dl').value) || 0);
 
+      const shotLines = document.getElementById('edit-work-img').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 12);
       const payload = {
         id: existingId || (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'release') + '-' + Date.now().toString().slice(-4),
         title,
@@ -1005,7 +1245,8 @@
         downloadLabel: document.getElementById('edit-work-dl-label').value.trim() || 'Download Build',
         demoUrl: document.getElementById('edit-work-demo-url').value.trim(),
         icon: document.getElementById('edit-work-icon').value.trim(),
-        image: document.getElementById('edit-work-img').value.trim() || (cat === 'android' ? `https://placehold.co/540x1140/121214/FFFFFF?text=${encodeURIComponent(title)}` : `https://placehold.co/1440x900/121214/FFFFFF?text=${encodeURIComponent(title)}`)
+        images: shotLines.length > 1 ? shotLines : [],
+        image: shotLines[0] || (cat === 'android' ? `https://placehold.co/540x1140/121214/FFFFFF?text=${encodeURIComponent(title)}` : `https://placehold.co/1440x900/121214/FFFFFF?text=${encodeURIComponent(title)}`)
       };
 
       if (existingId) {
