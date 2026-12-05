@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/__/auth/:path*", "destination": "https://zentra-dev-f17b6.firebaseapp.com/__/auth/:path*" }
+  ],
+  "functions": {
+    "api/send-email.js": { "maxDuration": 30 }
+  }
+}
