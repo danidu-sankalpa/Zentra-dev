@@ -165,10 +165,6 @@
     }
     .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #09090b; }
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .phone-screen::before { /* camera punch-hole */
-      content: ''; position: absolute; z-index: 3; top: 8px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
-      border-radius: 9999px; background: #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.06);
-    }
     .phone-screen::after { /* soft glass glare */
       content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background: linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 38%);
@@ -265,7 +261,7 @@
     /* ---------- Greeting ---------- */
     @keyframes greetFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(6deg); } }
     @keyframes greetIn { from { opacity: 0; transform: translateY(5px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    .greet-ic { animation: greetFloat 5s ease-in-out infinite; }
+    .greet-ic { overflow: visible; }
     .greet-in { animation: greetIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
@@ -275,7 +271,7 @@
   <header class="sticky top-3 z-40 px-4">
     <nav class="max-w-3xl mx-auto rounded-full px-3 py-2 flex items-center justify-between gap-2">
       <a href="#" id="nav-greeting" class="flex items-center gap-2.5 pl-1 pr-2 py-0.5 min-w-0 focus:outline-none" aria-label="zentra dev. home">
-        <span class="greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br from-amber-300 to-orange-400 shadow-[0_6px_16px_-4px_rgba(251,146,60,0.7),inset_0_1px_1px_rgba(255,255,255,0.6)]"></span>
+        <span class="greet-ic relative w-10 h-10 shrink-0" data-orb aria-hidden="true"></span>
         <span class="min-w-0 leading-tight greet-in">
           <span class="greet-hi block font-display font-bold text-[13px] text-zinc-950 truncate">Hello</span>
           <span class="greet-sub block text-[11px] text-zinc-500 truncate">Welcome to zentra dev.</span>
@@ -412,18 +408,18 @@
                 <span id="featured-card-ver" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[11px]"></span>
               </div>
 
-              <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3 sm:p-3.5 min-w-0">
-                  <div class="text-[11px] sm:text-xs text-zinc-500 mb-1 truncate">Type</div>
-                  <div id="featured-fact-cat" class="text-[13px] sm:text-sm font-semibold text-white leading-snug break-words">—</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl px-4 py-3 sm:p-3.5 min-w-0 flex sm:block items-center justify-between gap-3">
+                  <div class="text-xs text-zinc-500 sm:mb-1 shrink-0">Type</div>
+                  <div id="featured-fact-cat" class="text-sm font-semibold text-white leading-snug text-right sm:text-left">—</div>
                 </div>
-                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3 sm:p-3.5 min-w-0">
-                  <div id="featured-fact-l2" class="text-[11px] sm:text-xs text-zinc-500 mb-1 truncate">Size</div>
-                  <div id="featured-fact-size" class="text-[13px] sm:text-sm font-semibold text-white leading-snug break-words">—</div>
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl px-4 py-3 sm:p-3.5 min-w-0 flex sm:block items-center justify-between gap-3">
+                  <div id="featured-fact-l2" class="text-xs text-zinc-500 sm:mb-1 shrink-0">Size</div>
+                  <div id="featured-fact-size" class="text-sm font-semibold text-white leading-snug text-right sm:text-left">—</div>
                 </div>
-                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl p-3 sm:p-3.5 min-w-0">
-                  <div id="featured-fact-l3" class="text-[11px] sm:text-xs text-zinc-500 mb-1 truncate">Downloads</div>
-                  <div id="featured-fact-dl" class="text-[13px] sm:text-sm font-semibold text-zentraBlue leading-snug break-words">—</div>
+                <div class="feature-tile bg-[#121214] border border-zinc-800/90 rounded-xl px-4 py-3 sm:p-3.5 min-w-0 flex sm:block items-center justify-between gap-3">
+                  <div id="featured-fact-l3" class="text-xs text-zinc-500 sm:mb-1 shrink-0">Downloads</div>
+                  <div id="featured-fact-dl" class="text-sm font-semibold text-zentraBlue leading-snug text-right sm:text-left">—</div>
                 </div>
               </div>
             </div>
@@ -1116,10 +1112,7 @@
         if (key === last) return;
         var first = last === '';
         last = key;
-        var ic = el.querySelector('.greet-ic'), txt = el.querySelector('.greet-in');
-        ic.className = 'greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br ' + BG[p[1]][0];
-        ic.style.boxShadow = '0 6px 16px -4px ' + BG[p[1]][1] + ', inset 0 1px 1px rgba(255,255,255,0.6)';
-        ic.innerHTML = '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[p[1]] + '</svg>';
+        var txt = el.querySelector('.greet-in');
         el.querySelector('.greet-hi').textContent = p[0];
         el.querySelector('.greet-sub').textContent = n ? n : 'Welcome to zentra dev.';
         if (!first) { txt.classList.remove('greet-in'); void txt.offsetWidth; txt.classList.add('greet-in'); }
@@ -1129,5 +1122,6 @@
       window.addEventListener('zentra-join-change', render);
     })();
   </script>
+  <script src="orb.js" defer></script>
 </body>
 </html>

@@ -144,10 +144,6 @@
     }
     .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #09090b; }
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .phone-screen::before { /* camera punch-hole */
-      content: ''; position: absolute; z-index: 3; top: 8px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
-      border-radius: 9999px; background: #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.06);
-    }
     .phone-screen::after { /* soft glass glare */
       content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background: linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 38%);
@@ -162,11 +158,11 @@
     /* ---------- Page glow (tinted by the app icon colors) ---------- */
     :root { --glow: 25, 136, 216; }
     #page-glow {
-      position: absolute; top: 0; left: 0; right: 0; height: 520px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+      position: absolute; top: 0; left: 0; right: 0; height: 680px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
       background:
-        radial-gradient(55% 90% at 16% 0%, rgba(var(--glow), 0.16), rgba(var(--glow), 0) 72%),
-        radial-gradient(38% 65% at 92% 0%, rgba(var(--glow), 0.07), rgba(var(--glow), 0) 72%);
-      -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+        radial-gradient(75% 95% at 14% 0%, rgba(var(--glow), 0.42), rgba(var(--glow), 0) 72%),
+        radial-gradient(55% 75% at 96% 4%, rgba(var(--glow), 0.22), rgba(var(--glow), 0) 72%);
+      -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
     }
     #page-glow.on { opacity: 1; }
 
@@ -252,7 +248,7 @@
     /* ---------- Greeting ---------- */
     @keyframes greetFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(6deg); } }
     @keyframes greetIn { from { opacity: 0; transform: translateY(5px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    .greet-ic { animation: greetFloat 5s ease-in-out infinite; }
+    .greet-ic { overflow: visible; }
     .greet-in { animation: greetIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
@@ -262,7 +258,7 @@
   <header class="sticky top-3 z-40 px-4">
     <nav class="max-w-3xl mx-auto rounded-full px-3 py-2 flex items-center justify-between gap-2">
       <a href="index.html" id="nav-greeting" class="flex items-center gap-2.5 pl-1 pr-2 py-0.5 min-w-0 focus:outline-none" aria-label="zentra dev. home">
-        <span class="greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br from-amber-300 to-orange-400 shadow-[0_6px_16px_-4px_rgba(251,146,60,0.7),inset_0_1px_1px_rgba(255,255,255,0.6)]"></span>
+        <span class="greet-ic relative w-10 h-10 shrink-0" data-orb aria-hidden="true"></span>
         <span class="min-w-0 leading-tight greet-in">
           <span class="greet-hi block font-display font-bold text-[13px] text-zinc-950 truncate">Hello</span>
           <span class="greet-sub block text-[11px] text-zinc-500 truncate">Welcome to zentra dev.</span>
@@ -334,18 +330,18 @@
       </p>
     </section>
 
-    <section class="reveal grid grid-cols-3 gap-3 sm:gap-4 py-5 px-4 sm:px-6 bg-white border border-zinc-200 rounded-3xl mb-8">
-      <div>
+    <section class="reveal grid grid-cols-1 sm:grid-cols-3 sm:gap-4 py-2 sm:py-5 px-5 sm:px-6 bg-white border border-zinc-200 rounded-3xl mb-8 divide-y divide-zinc-100 sm:divide-y-0">
+      <div class="flex sm:block items-center justify-between gap-4 py-3.5 sm:py-0">
         <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span id="meta-category-icon" class="icon w-3.5 h-3.5"></span>Category</div>
-        <div id="meta-category" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">Android App</div>
+        <div id="meta-category" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 sm:mt-0.5 text-right sm:text-left">Android App</div>
       </div>
-      <div>
+      <div class="flex sm:block items-center justify-between gap-4 py-3.5 sm:py-0">
         <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="package" class="icon w-3.5 h-3.5"></span><span id="meta-l2">Package Size</span></div>
-        <div id="meta-size" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 mt-0.5">14.2 MB</div>
+        <div id="meta-size" data-sk class="font-display font-bold text-sm sm:text-base text-zinc-950 sm:mt-0.5 text-right sm:text-left">14.2 MB</div>
       </div>
-      <div>
+      <div class="flex sm:block items-center justify-between gap-4 py-3.5 sm:py-0">
         <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500"><span data-icon="download" class="icon w-3.5 h-3.5"></span><span id="meta-l3">Total Downloads</span></div>
-        <div id="meta-downloads" data-sk class="font-display font-bold text-sm sm:text-base text-zentraBlue mt-0.5">0</div>
+        <div id="meta-downloads" data-sk class="font-display font-bold text-sm sm:text-base text-zentraBlue sm:mt-0.5 text-right sm:text-left">0</div>
       </div>
     </section>
 
@@ -1078,10 +1074,7 @@
         if (key === last) return;
         var first = last === '';
         last = key;
-        var ic = el.querySelector('.greet-ic'), txt = el.querySelector('.greet-in');
-        ic.className = 'greet-ic w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 bg-gradient-to-br ' + BG[p[1]][0];
-        ic.style.boxShadow = '0 6px 16px -4px ' + BG[p[1]][1] + ', inset 0 1px 1px rgba(255,255,255,0.6)';
-        ic.innerHTML = '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[p[1]] + '</svg>';
+        var txt = el.querySelector('.greet-in');
         el.querySelector('.greet-hi').textContent = p[0];
         el.querySelector('.greet-sub').textContent = n ? n : 'Welcome to zentra dev.';
         if (!first) { txt.classList.remove('greet-in'); void txt.offsetWidth; txt.classList.add('greet-in'); }
@@ -1091,5 +1084,6 @@
       window.addEventListener('zentra-join-change', render);
     })();
   </script>
+  <script src="orb.js" defer></script>
 </body>
 </html>
