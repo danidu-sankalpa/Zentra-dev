@@ -53,6 +53,29 @@ async function listSubscribers(idToken) {
   return out;
 }
 
+async function listBetaMembers(idToken, releaseId) {
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${idToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: {
+      from: [{ collectionId: 'betaMembers' }],
+      where: { fieldFilter: { field: { fieldPath: 'releaseId' }, op: 'EQUAL', value: { stringValue: releaseId } } },
+      limit: 500
+    } })
+  });
+  if (!r.ok) throw new Error('Could not read beta testers (' + r.status + '). Publish the Firestore rules and check ADMIN_UID.');
+  const rows = await r.json();
+  const out = [];
+  (rows || []).forEach((row) => {
+    const f = row.document && row.document.fields;
+    if (!f) return;
+    const email = f.email && f.email.stringValue;
+    const uid = f.uid && f.uid.stringValue;
+    if (email && uid) out.push({ id: uid, email });
+  });
+  return out;
+}
+
 function buildHtml({ message, buttonText, buttonUrl }) {
   const site = process.env.SITE_URL || '';
   const body = esc(message).replace(/\r?\n/g, '<br>');
@@ -154,10 +177,11 @@ module.exports = async function handler(req, res) {
       recipients = [admin.email];
     } else {
       const ids = Array.isArray(body.ids) ? new Set(body.ids.map(String)) : null;
-      if (!ids || !ids.size) return json(res, 400, { error: 'Select at least one subscriber.' });
-      const all = await listSubscribers(idToken);
+      if (!ids || !ids.size) return json(res, 400, { error: 'Select at least one recipient.' });
+      const releaseId = String(body.releaseId || '').slice(0, 80);
+      const all = body.source === 'beta' && releaseId ? await listBetaMembers(idToken, releaseId) : await listSubscribers(idToken);
       recipients = all.filter((s) => ids.has(s.id)).map((s) => s.email);
-      if (!recipients.length) return json(res, 400, { error: 'No matching subscribers found.' });
+      if (!recipients.length) return json(res, 400, { error: 'No matching recipients found.' });
       if (recipients.length > 200) return json(res, 400, { error: 'Send to at most 200 people at a time.' });
     }
 
