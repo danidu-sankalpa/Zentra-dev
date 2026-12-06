@@ -173,7 +173,7 @@ function renderSlot() {
   if (!u) {
     slot.innerHTML = `
       <button type="button" id="zj-join-btn" class="btn-primary-black inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full text-xs font-semibold">
-        <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center">${GOOGLE_G('w-3.5 h-3.5')}</span>
+        <span class="w-6 h-6 rounded-full g-badge flex items-center justify-center">${GOOGLE_G('w-3.5 h-3.5')}</span>
         <span>Join</span>
       </button>`;
     slot.querySelector('#zj-join-btn').addEventListener('click', openModal);
@@ -263,50 +263,42 @@ function toast(msg) {
 let modalEl = null;
 
 function benefit(icon, title, text, delay) {
-  return `<div class="zj-row flex items-start gap-3" style="animation-delay:${delay}ms">
-    <span class="w-9 h-9 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0">${ic(icon, 'w-[18px] h-[18px]')}</span>
-    <div><div class="text-sm font-semibold text-zinc-950">${title}</div><div class="text-xs text-zinc-500 leading-relaxed">${text}</div></div>
+  return `<div class="zp-item zj-row" style="animation-delay:${delay}ms">
+    <span class="zp-ico">${ic(icon, 'w-[18px] h-[18px]')}</span>
+    <div><b>${title}</b><span class="d">${text}</span></div>
   </div>`;
 }
 
 function modalBody(mode, extra) {
   if (mode === 'success') {
-    return `<div class="px-7 py-12 text-center">
-      <div class="relative w-20 h-20 mx-auto mb-5"><span class="zj-ring"></span><span class="zj-ring b"></span>
-        <span class="relative w-20 h-20 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30">
-          <svg class="zj-check w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        </span></div>
-      <h2 class="font-display text-2xl font-extrabold text-zinc-950 tracking-tight mb-1.5">You're in.</h2>
-      <p class="text-sm text-zinc-600 leading-relaxed">Updates will be sent to<br><span class="font-semibold text-zinc-900">${esc(extra.email)}</span></p>
+    return `<div class="px-7 py-10 text-center">
+      <span class="zp-done"><svg class="zj-check w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h2 class="zp-title" style="padding:0">You're in.</h2>
+      <p class="zp-sub">Updates will be sent to<br><span class="font-semibold text-zinc-900">${esc(extra.email)}</span></p>
     </div>`;
   }
   const u = state.user;
   const cta = u
     ? `<button type="button" id="zj-continue" class="btn-primary-black w-full inline-flex items-center justify-center gap-2.5 py-3.5 rounded-full text-sm font-bold">${ic('bell', 'w-4 h-4')}<span>Subscribe as ${esc(u.name || u.email)}</span></button>`
     : `<button type="button" id="zj-google" class="btn-primary-black w-full inline-flex items-center justify-center gap-3 py-3 rounded-full text-sm font-bold">
-         <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center">${GOOGLE_G('w-4 h-4')}</span><span>Join now with Google</span></button>`;
+         <span class="w-7 h-7 rounded-full g-badge flex items-center justify-center">${GOOGLE_G('w-4 h-4')}</span><span>Join now with Google</span></button>`;
   return `
-    <div class="relative px-7 pt-9 pb-6 text-center overflow-hidden" style="background: radial-gradient(120% 90% at 50% 0%, rgba(25,136,216,0.14), rgba(25,136,216,0) 70%);">
-      <button type="button" id="zj-close" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 hover:bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-600 transition">${ic('x', 'w-4 h-4')}</button>
-      <div class="relative w-[72px] h-[72px] mx-auto mb-5">
-        <span class="zj-ring"></span><span class="zj-ring b"></span>
-        <span class="zj-bell relative w-[72px] h-[72px] rounded-[22px] bg-zinc-950 text-white flex items-center justify-center shadow-xl shadow-zinc-950/20">${ic('bell', 'w-8 h-8')}</span>
-      </div>
-      <h2 class="font-display text-2xl font-extrabold text-zinc-950 tracking-tight mb-2">Be the first to know.</h2>
-      <p class="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto">Get an email when a new app is released, when an app gets an update, and for important news from <span class="font-semibold text-zinc-900">zentra <span class="text-zentraBlue">dev.</span></span></p>
+    <div class="zp-head">
+      <button type="button" id="zj-close" aria-label="Close" class="zp-close">${ic('x', 'w-4 h-4')}</button>
+      <div class="zp-kicker">${ic('bell', 'w-3.5 h-3.5')} Updates</div>
+      <h2 class="zp-title">Be the first to know.</h2>
+      <p class="zp-sub">Get an email when a new app is released, when an app gets an update, and for important news from <span class="font-semibold text-zinc-900">zentra <span class="text-zentraBlue">dev.</span></span></p>
     </div>
-    <div class="px-7 pb-7">
-      <div class="space-y-4 pb-6 border-b border-zinc-100">
+    <div class="zp-body">
+      <div class="zp-list">
         ${benefit('package', 'New releases', 'Know the moment a new app or project goes live.', 80)}
         ${benefit('refresh', 'Updates', 'Hear about new versions of the apps you use.', 160)}
         ${benefit('sparkles', 'Important news', 'Only things worth your time. No spam.', 240)}
       </div>
-      <div class="pt-6">
-        ${cta}
-        <p id="zj-error" class="hidden mt-3 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 leading-relaxed"></p>
-        <button type="button" id="zj-later" class="w-full mt-2 py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-900 transition">Maybe later</button>
-        <p class="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400 mt-2">${ic('lock', 'w-3 h-3')}We only use your name, email and photo from Google. Leave any time.</p>
-      </div>
+      ${cta}
+      <p id="zj-error" class="hidden mt-3 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 leading-relaxed"></p>
+      <button type="button" id="zj-later" class="w-full mt-2 py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-900 transition">Maybe later</button>
+      <p class="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400 mt-1">${ic('lock', 'w-3 h-3')}We only use your name, email and photo from Google. Leave any time.</p>
     </div>`;
 }
 
