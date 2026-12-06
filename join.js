@@ -413,7 +413,39 @@ function closeModal() {
 }
 
 // ---------------------------------------------------------------- public API
+// Sign in with Google WITHOUT subscribing to email updates (used by the Beta program).
+async function signInOnly() {
+  busy = true;
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    let user;
+    try {
+      user = (await signInWithPopup(auth, provider)).user;
+    } catch (err) {
+      if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+        await signInWithRedirect(auth, provider);
+        return null;
+      }
+      throw err;
+    }
+    state.user = { uid: user.uid, email: user.email || '', name: user.displayName || '', photo: user.photoURL || '' };
+    writeCache({ name: state.user.name, photo: state.user.photo, email: state.user.email });
+    busy = false;
+    await refreshJoined();
+    state.ready = true;
+    publish();
+    return state.user;
+  } finally {
+    busy = false;
+  }
+}
+
 window.zentraJoin = {
+  signIn: signInOnly,
+  errorText,
+  db,
+  auth,
   open: openModal,
   get state() { return { ...state }; },
   onChange(fn) { listeners.add(fn); fn({ ...state }); return () => listeners.delete(fn); }

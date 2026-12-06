@@ -325,6 +325,8 @@
         </a>
       </div>
 
+      <div id="beta-slot"></div>
+
       <p class="text-xs text-zinc-500">
         Hosted by <span class="font-semibold text-zinc-800">zentra <span class="text-zentraBlue">dev.</span></span> • Free, no ads.
       </p>
@@ -576,10 +578,15 @@
     let statsData = (readCache(STATS_KEY) || {}).downloads || {};
     let currentWork = null;
 
+    let betaState = null; // null = unknown, 'active' = beta panel shown, 'inactive' = no beta
+    window.addEventListener('zentra-beta-state', (e) => { betaState = e.detail && e.detail.active ? 'active' : 'inactive'; updateJoinBtn(); });
+
     function updateJoinBtn() {
       const btn = document.getElementById('app-join-btn');
       if (!btn) return;
       if (!currentWork) { btn.classList.add('hidden'); return; }
+      // apps with an open beta show the Beta panel instead of the plain Join button
+      if (currentWork.beta && currentWork.beta.enabled && betaState !== 'inactive') { btn.classList.add('hidden'); return; }
       const soon = currentWork.status === 'soon';
       const st = (window.zentraJoin && window.zentraJoin.state) || { ready: false, user: null, joined: false };
       let cached = null;
@@ -947,6 +954,12 @@
         demoBtn.classList.add('hidden');
       }
 
+      if (currentWork.beta && currentWork.beta.enabled) {
+        betaState = null;
+        setTimeout(() => { if (betaState === null) { betaState = 'inactive'; updateJoinBtn(); } }, 9000);
+      } else { betaState = 'inactive'; }
+      window.__zentraWork = currentWork;
+      window.dispatchEvent(new CustomEvent('zentra-work', { detail: currentWork }));
       updateJoinBtn();
       dlBtn.classList.toggle('hidden', soon);
       document.getElementById('app-soon-pill').classList.toggle('hidden', !soon);
@@ -1044,6 +1057,7 @@
     initAppPage();
   </script>
   <script type="module" src="join.js"></script>
+  <script type="module" src="beta.js"></script>
   <script>
     (function () {
       var el = document.getElementById('nav-greeting');
