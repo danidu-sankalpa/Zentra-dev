@@ -1063,10 +1063,10 @@
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
           body: JSON.stringify({ subject, message, buttonText, buttonUrl, ids, test: !!isTest })
         });
-        let data = {};
-        try { data = await r.json(); } catch (e) { /* not json */ }
+        let data = {}, raw = '';
+        try { raw = await r.text(); data = JSON.parse(raw); } catch (e) { /* not json */ }
         if (r.status === 404) throw new Error('The email function is not deployed yet. Upload the "api" folder and package.json to your project, then redeploy.');
-        if (!r.ok) throw new Error(data.error || ('Request failed (' + r.status + ')'));
+        if (!r.ok) throw new Error(data.error || ('Request failed (' + r.status + ')' + (raw ? ': ' + raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) : '')));
         setEmailStatus(isTest ? 'Test sent. Check your inbox.' : ('Sent to ' + data.sent + ' of ' + data.total + '.' + (data.failed ? ' ' + data.failed + ' failed.' : '')), true);
         if (!isTest && !data.failed) { showAdminToast('Email sent to ' + data.sent + ' subscriber(s).'); setTimeout(closeEmailModal, 1200); }
       } catch (err) {
