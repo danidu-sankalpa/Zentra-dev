@@ -238,6 +238,9 @@
         <button onclick="switchAdminTab('faqs')" data-tab="faqs" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
           <span data-icon="help-circle" class="icon w-3.5 h-3.5"></span>FAQs
         </button>
+        <button onclick="switchAdminTab('beta')" data-tab="beta" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
+          <span data-icon="flask" class="icon w-3.5 h-3.5"></span>Beta
+        </button>
         <button onclick="switchAdminTab('subs')" data-tab="subs" class="admin-tab-btn inline-flex items-center gap-1.5 btn-outline-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap">
           <span data-icon="users" class="icon w-3.5 h-3.5"></span>Subscribers <span id="subs-count-badge" class="hidden px-1.5 py-0.5 rounded-full bg-zentraBlue/10 text-zentraBlue text-[10px]"></span>
         </button>
@@ -355,6 +358,49 @@
         </div>
 
         <div id="admin-faqs-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 5: BETA TESTERS -->
+      <section id="tab-beta" class="admin-tab-panel hidden">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-zinc-950">Beta testers</h2>
+            <p class="text-xs text-zinc-500">People who joined the beta of a specific app.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="beta-app" onchange="onBetaAppChange()" class="input-field !w-auto !py-2 text-xs"></select>
+            <button onclick="loadBetaMembers(true)" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-full">
+              <span data-icon="refresh" class="icon w-3.5 h-3.5"></span>Refresh
+            </button>
+          </div>
+        </div>
+
+        <div id="beta-summary" class="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-4 mb-4 text-xs text-zinc-600"></div>
+
+        <div class="bg-white border border-zinc-200 rounded-3xl overflow-hidden">
+          <div class="flex flex-wrap items-center gap-3 p-4 border-b border-zinc-100">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-700 cursor-pointer select-none">
+              <input id="beta-all" type="checkbox" class="w-4 h-4 accent-violet-600" onchange="toggleAllBeta(this.checked)" />
+              <span id="beta-selected-label">Select all</span>
+            </label>
+            <input id="beta-search" type="search" placeholder="Search name, email or number" oninput="renderBetaMembers()" class="flex-1 min-w-[160px] bg-zinc-50 border border-zinc-200 rounded-full px-4 py-2 text-xs outline-none focus:border-zinc-900" />
+            <button onclick="copyBetaEmails()" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full">
+              <span data-icon="copy" class="icon w-3.5 h-3.5"></span>Copy emails
+            </button>
+            <button onclick="copyBetaNumbers()" class="btn-outline-white inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full">
+              <span data-icon="copy" class="icon w-3.5 h-3.5"></span>Copy numbers
+            </button>
+            <button onclick="sendEmailToBeta()" class="btn-primary-black inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full">
+              <span data-icon="mail" class="icon w-3.5 h-3.5"></span>Email testers
+            </button>
+            <button onclick="removeSelectedBeta()" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full text-red-600 border border-red-200 hover:bg-red-50">Remove</button>
+          </div>
+          <div class="px-4 py-3 border-b border-zinc-100 bg-zinc-50/60">
+            <label class="block text-[11px] font-semibold text-zinc-600 mb-1">WhatsApp message (used by the WhatsApp buttons) &mdash; <code>{name}</code> becomes the person's first name</label>
+            <input id="beta-wa-text" type="text" value="Hi {name}, the beta build is ready. Check your email or the zentra dev. site." oninput="renderBetaMembers()" class="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-zinc-900" />
+          </div>
+          <div id="beta-list" class="divide-y divide-zinc-100"></div>
+        </div>
       </section>
 
       <!-- TAB 4: SUBSCRIBERS -->
@@ -616,6 +662,7 @@
         'zap': `<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>`,
         'layers': `<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>`,
         'package': `<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
+        'flask': `<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>`,
         'mail': `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
         'users': `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
         'copy': `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
@@ -726,7 +773,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, getDocs, setDoc, deleteDoc, collection } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, setDoc, deleteDoc, collection, writeBatch, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
     const STORAGE_KEY = 'zentra_dev_site_data_v1';
@@ -1044,9 +1091,178 @@
       catch (e) { window.prompt('Copy these emails:', emails.join(', ')); }
     };
 
+    // ---------- Beta testers ----------
+    let betaAll = [];
+    let betaSelected = new Set();
+    let betaLoaded = false;
+    let betaProgCache = {};
+    let emailTarget = { kind: 'subs', releaseId: '' };
+
+    function betaWorks() { return siteState.works.filter(w => w.beta); }
+
+    function fillBetaSelect() {
+      const sel = document.getElementById('beta-app');
+      const prev = sel.value;
+      const list = betaWorks();
+      sel.innerHTML = list.length
+        ? list.map(w => `<option value="${esc(w.id)}">${esc(w.title)}</option>`).join('')
+        : '<option value="">No app has a beta yet</option>';
+      if (prev && list.some(w => w.id === prev)) sel.value = prev;
+    }
+
+    window.onBetaAppChange = function() { betaSelected = new Set(); renderBetaMembers(); };
+
+    window.loadBetaMembers = async function(force) {
+      fillBetaSelect();
+      if (betaLoaded && !force) { renderBetaMembers(); return; }
+      const list = document.getElementById('beta-list');
+      list.innerHTML = '<div class="p-8 text-center text-xs text-zinc-500">Loading...</div>';
+      try {
+        const [ms, ps] = await Promise.all([getDocs(collection(db, 'betaMembers')), getDocs(collection(db, 'betaPrograms'))]);
+        betaAll = ms.docs.map(d => ({ docId: d.id, ...d.data() }));
+        betaAll.sort((a, b) => ((b.joinedAt && b.joinedAt.seconds) || 0) - ((a.joinedAt && a.joinedAt.seconds) || 0));
+        betaProgCache = {};
+        ps.forEach(d => { betaProgCache[d.id] = d.data(); });
+        betaLoaded = true;
+        renderBetaMembers();
+      } catch (err) {
+        console.warn(err);
+        list.innerHTML = '<div class="p-8 text-center text-xs text-red-600">Could not load beta testers. Publish the new Firestore rules (beta section) and check ADMIN_UID.</div>';
+      }
+    };
+
+    function betaRows() {
+      const id = document.getElementById('beta-app').value;
+      const q = (document.getElementById('beta-search').value || '').trim().toLowerCase();
+      return betaAll.filter(x => x.releaseId === id && (!q || String(x.email || '').toLowerCase().includes(q) || String(x.name || '').toLowerCase().includes(q) || String(x.whatsapp || '').includes(q)));
+    }
+
+    function waLink(x) {
+      const digits = String(x.whatsapp || '').replace(/\D/g, '');
+      if (!digits) return '';
+      const first = String(x.name || '').trim().split(/\s+/)[0] || 'there';
+      const text = (document.getElementById('beta-wa-text').value || '').replace(/\{name\}/g, first);
+      return `https://wa.me/${digits}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+    }
+
+    window.renderBetaMembers = function() {
+      const id = document.getElementById('beta-app').value;
+      const w = siteState.works.find(x => x.id === id);
+      const sum = document.getElementById('beta-summary');
+      const list = document.getElementById('beta-list');
+      if (!w) {
+        sum.textContent = 'Open a Beta program from a release (Releases tab → edit → "Open a Beta program") and it will appear here.';
+        list.innerHTML = '';
+        updateBetaToolbar();
+        return;
+      }
+      const p = betaProgCache[id];
+      const mine = betaAll.filter(x => x.releaseId === id);
+      const withWa = mine.filter(x => x.whatsapp).length;
+      sum.innerHTML = p
+        ? `<b class="text-zinc-900">${esc(w.title)}</b> &middot; beta is <b class="${p.open ? 'text-emerald-700' : 'text-red-600'}">${p.open ? 'open' : 'closed'}</b> &middot; seats <b class="text-violet-700">${mine.length} / ${Number(p.limit) || 0}</b> &middot; ${withWa} shared a WhatsApp number${Number(p.count) !== mine.length ? ` <span class="text-amber-700">(counter says ${Number(p.count) || 0})</span>` : ''}`
+        : `<b class="text-zinc-900">${esc(w.title)}</b> &middot; the beta has not been saved to the cloud yet. Save the release again.`;
+      const rows = betaRows();
+      if (!mine.length) {
+        list.innerHTML = '<div class="p-10 text-center text-xs text-zinc-500">Nobody has joined this beta yet.</div>';
+      } else if (!rows.length) {
+        list.innerHTML = '<div class="p-10 text-center text-xs text-zinc-500">No matches.</div>';
+      } else {
+        list.innerHTML = rows.map(x => {
+          const initial = esc(String(x.name || x.email || '?').trim().charAt(0).toUpperCase());
+          const photo = safeUrl(x.photo);
+          const wa = waLink(x);
+          return `<div class="flex items-center gap-3 px-4 py-3 hover:bg-zinc-50">
+            <input type="checkbox" class="w-4 h-4 accent-violet-600 shrink-0" data-m="${esc(x.uid)}" ${betaSelected.has(x.uid) ? 'checked' : ''} onchange="toggleBeta(this.dataset.m, this.checked)" />
+            <span class="w-9 h-9 rounded-full overflow-hidden bg-zinc-900 text-white text-sm font-bold flex items-center justify-center relative shrink-0">
+              <span class="absolute inset-0 flex items-center justify-center">${initial}</span>
+              ${photo ? `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />` : ''}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-zinc-950 truncate">${esc(x.name || 'No name')}</span>
+              <span class="block text-xs text-zinc-500 truncate">${esc(x.email || '')}</span>
+              <span class="block text-[11px] ${x.whatsapp ? 'text-emerald-700 font-medium' : 'text-zinc-400'} truncate">${x.whatsapp ? esc(x.whatsapp) : 'No WhatsApp number'}</span>
+            </span>
+            ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-full px-3 py-1.5">WhatsApp</a>` : ''}
+            <span class="hidden sm:block text-[11px] text-zinc-400 whitespace-nowrap">${esc(subDate(x.joinedAt))}</span>
+          </div>`;
+        }).join('');
+      }
+      updateBetaToolbar();
+    };
+
+    function updateBetaToolbar() {
+      const rows = betaRows();
+      const mineIds = new Set(betaAll.filter(x => x.releaseId === document.getElementById('beta-app').value).map(x => x.uid));
+      betaSelected = new Set([...betaSelected].filter(u => mineIds.has(u)));
+      const n = betaSelected.size;
+      document.getElementById('beta-selected-label').textContent = n ? `${n} selected of ${mineIds.size}` : `Select all (${mineIds.size})`;
+      const all = document.getElementById('beta-all');
+      all.checked = rows.length > 0 && rows.every(x => betaSelected.has(x.uid));
+      all.indeterminate = n > 0 && !all.checked;
+    }
+
+    window.toggleBeta = function(uid, on) { if (on) betaSelected.add(uid); else betaSelected.delete(uid); updateBetaToolbar(); };
+    window.toggleAllBeta = function(on) { betaRows().forEach(x => { if (on) betaSelected.add(x.uid); else betaSelected.delete(x.uid); }); renderBetaMembers(); };
+
+    function selectedBeta() {
+      const id = document.getElementById('beta-app').value;
+      return betaAll.filter(x => x.releaseId === id && betaSelected.has(x.uid));
+    }
+
+    window.copyBetaEmails = async function() {
+      const v = selectedBeta().map(x => x.email).filter(Boolean);
+      if (!v.length) { showAdminToast('Select at least one tester first.'); return; }
+      try { await navigator.clipboard.writeText(v.join(', ')); showAdminToast(v.length + ' email(s) copied.'); } catch (e) { window.prompt('Copy these emails:', v.join(', ')); }
+    };
+
+    window.copyBetaNumbers = async function() {
+      const v = selectedBeta().map(x => x.whatsapp).filter(Boolean);
+      if (!v.length) { showAdminToast('None of the selected testers shared a number.'); return; }
+      try { await navigator.clipboard.writeText(v.join(', ')); showAdminToast(v.length + ' number(s) copied.'); } catch (e) { window.prompt('Copy these numbers:', v.join(', ')); }
+    };
+
+    window.sendEmailToBeta = function() {
+      const id = document.getElementById('beta-app').value;
+      const w = siteState.works.find(x => x.id === id);
+      const sel = selectedBeta();
+      if (!w || !sel.length) { showAdminToast('Select at least one tester first.'); return; }
+      emailTarget = { kind: 'beta', releaseId: id };
+      document.getElementById('email-to').textContent = 'To: ' + sel.length + ' beta tester' + (sel.length === 1 ? '' : 's') + ' of ' + w.title + '. Addresses stay hidden from each other.';
+      if (!document.getElementById('email-subject').value) document.getElementById('email-subject').value = w.title + ' beta: your build is ready';
+      if (!document.getElementById('email-btn-url').value) document.getElementById('email-btn-url').value = location.origin + '/app.html?id=' + encodeURIComponent(id);
+      if (!document.getElementById('email-btn-text').value) document.getElementById('email-btn-text').value = 'Open ' + w.title;
+      if (!document.getElementById('email-message').value) document.getElementById('email-message').value = 'Good news! A new beta build of ' + w.title + (w.beta && w.beta.version ? ' (' + w.beta.version + ')' : '') + ' is ready.\n\nOpen the app page, sign in, and press "Download beta". Please tell me about anything that looks wrong or confusing.\n\nThank you for testing!';
+      setEmailStatus('');
+      const m = document.getElementById('email-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('email-subject').focus();
+    };
+
+    window.removeSelectedBeta = async function() {
+      const id = document.getElementById('beta-app').value;
+      const sel = selectedBeta();
+      if (!sel.length) { showAdminToast('Select at least one tester first.'); return; }
+      if (!confirm('Remove ' + sel.length + ' tester(s) from this beta? Their seats will be released.')) return;
+      try {
+        const batch = writeBatch(db);
+        sel.forEach(x => batch.delete(doc(db, 'betaMembers', x.docId)));
+        batch.update(doc(db, 'betaPrograms', id), { count: increment(-sel.length) });
+        await batch.commit();
+        betaSelected = new Set();
+        showAdminToast('Removed.');
+        await loadBetaMembers(true);
+      } catch (err) {
+        console.error(err);
+        showAdminToast('Could not remove. Check the rules and try again.');
+      }
+    };
+
     window.sendEmailToSelected = function() {
       const emails = selectedEmails();
       if (!emails.length) { showAdminToast('Select at least one subscriber first.'); return; }
+      emailTarget = { kind: 'subs', releaseId: '' };
       document.getElementById('email-to').textContent = 'To: ' + emails.length + ' subscriber' + (emails.length === 1 ? '' : 's') + '. Addresses stay hidden from each other.';
       setEmailStatus('');
       const m = document.getElementById('email-modal');
@@ -1078,7 +1294,7 @@
       const buttonUrl = document.getElementById('email-btn-url').value.trim();
       if (!subject || !message) { setEmailStatus('Write a subject and a message first.'); return; }
       if (buttonUrl && !/^https:\/\//i.test(buttonUrl)) { setEmailStatus('The button link must start with https://'); return; }
-      const ids = [...subsSelected];
+      const ids = emailTarget.kind === 'beta' ? [...betaSelected] : [...subsSelected];
       if (!isTest) {
         if (!ids.length) { setEmailStatus('Select at least one subscriber.'); return; }
         if (!confirm('Send this email to ' + ids.length + ' subscriber(s)?')) return;
@@ -1093,7 +1309,7 @@
         const r = await fetch('/api/send-email', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({ subject, message, buttonText, buttonUrl, ids, test: !!isTest })
+          body: JSON.stringify({ subject, message, buttonText, buttonUrl, ids, test: !!isTest, source: emailTarget.kind, releaseId: emailTarget.releaseId })
         });
         let data = {}, raw = '';
         try { raw = await r.text(); data = JSON.parse(raw); } catch (e) { /* not json */ }
@@ -1112,6 +1328,7 @@
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
       if (tabName === 'subs') loadSubscribers();
+      if (tabName === 'beta') loadBetaMembers();
 
       document.querySelectorAll('.admin-tab-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
@@ -1455,9 +1672,4 @@
       } else {
         cloudReady = false;
         document.getElementById('dashboard-screen').classList.add('hidden');
-        document.getElementById('login-screen').classList.remove('hidden');
-      }
-    });
-  </script>
-</body>
-</html>
+  
