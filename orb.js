@@ -74,9 +74,11 @@
     g.addColorStop(0.5, 'rgba(99,102,241,' + (0.30 + 0.30 * pulse).toFixed(3) + ')');
     g.addColorStop(1, 'rgba(99,102,241,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R * 2.3, 0, TAU); ctx.fill();
-    // dark core
-    var d = ctx.createRadialGradient(0, -3, 1, 0, 0, R);
-    d.addColorStop(0, '#120a3d'); d.addColorStop(1, '#05020f');
+    // luminous glass core (no dark centre)
+    var d = ctx.createRadialGradient(-3, -4, 1, 0, 0, R);
+    d.addColorStop(0, 'rgba(255,255,255,0.95)');
+    d.addColorStop(0.45, 'rgba(196,181,253,0.55)');
+    d.addColorStop(1, 'rgba(99,102,241,0.38)');
     ctx.fillStyle = d; ctx.beginPath(); ctx.arc(0, 0, R - 0.5, 0, TAU); ctx.fill();
     // layered wobbling rings
     var N = 72, L = 6;
@@ -92,7 +94,7 @@
       }
       ctx.closePath();
       var last = k === L - 1;
-      ctx.strokeStyle = last ? 'rgba(235,230,255,0.95)' : 'rgba(' + (110 + k * 12) + ',' + (96 + k * 6) + ',255,' + (0.30 + k * 0.05 + pulse * 0.25).toFixed(3) + ')';
+      ctx.strokeStyle = last ? 'rgba(99,82,240,0.95)' : 'rgba(' + (120 + k * 10) + ',' + (100 + k * 6) + ',255,' + (0.38 + k * 0.06 + pulse * 0.25).toFixed(3) + ')';
       ctx.lineWidth = last ? 1.3 : 0.9;
       ctx.shadowColor = 'rgba(124,104,255,0.95)';
       ctx.shadowBlur = last ? 7 : 3;
