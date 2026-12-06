@@ -93,7 +93,7 @@ async function sendViaGmail(list, subject, html, text) {
   const nodemailer = require('nodemailer');
   const tr = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
   const from = process.env.MAIL_FROM || `zentra dev. <${user}>`;
-  let sent = 0, failed = 0;
+  let sent = 0, failed = 0, lastError = '';
   // one message per 40 people, everyone in BCC so addresses stay private
   for (let i = 0; i < list.length; i += 40) {
     const chunk = list.slice(i, i + 40);
@@ -102,10 +102,11 @@ async function sendViaGmail(list, subject, html, text) {
       sent += chunk.length;
     } catch (e) {
       console.error('send failed', e && e.message);
+      lastError = (e && e.message) || 'send failed';
       failed += chunk.length;
     }
   }
-  return { sent, failed };
+  return { sent, failed, error: lastError };
 }
 
 module.exports = async function handler(req, res) {
@@ -165,7 +166,8 @@ module.exports = async function handler(req, res) {
     const result = process.env.RESEND_API_KEY
       ? await sendViaResend(recipients, subject, html, text)
       : await sendViaGmail(recipients, subject, html, text);
-    return json(res, result.sent ? 200 : 502, { ...result, total: recipients.length, test: !!body.test });
+    if (!result.sent) return json(res, 502, { error: 'Gmail rejected the email: ' + (result.error || 'unknown error') + ' (check GMAIL_USER and the 16-letter App password, no spaces)', ...result });
+    return json(res, 200, { ...result, total: recipients.length, test: !!body.test });
   } catch (e) {
     console.error(e);
     return json(res, 500, { error: e && e.message ? e.message : 'Something went wrong.' });
