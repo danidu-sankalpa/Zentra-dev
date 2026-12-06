@@ -15,7 +15,10 @@ const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyCgGZNzd80jjn42hPtmMr88rye
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function json(res, code, body) {
-  res.status(code).setHeader('Cache-Control', 'no-store').json(body);
+  res.statusCode = code;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(body));
 }
 
 async function verifyAdmin(idToken) {
@@ -57,7 +60,7 @@ function buildHtml({ message, buttonText, buttonUrl }) {
     ? `<p style="margin:28px 0 4px"><a href="${esc(buttonUrl)}" style="display:inline-block;background:#121214;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 26px;border-radius:999px">${esc(buttonText)}</a></p>`
     : '';
   const foot = site
-    ? `You are receiving this because you joined updates on <a href="${esc(site)}" style="color:#1988D8">${esc(site.replace(/^https?:\\/\\//, ''))}</a>. To stop these emails, sign in on the site and choose “Unsubscribe”.`
+    ? `You are receiving this because you joined updates on <a href="${esc(site)}" style="color:#1988D8">${esc(site.replace(/^https?:\/\//, ''))}</a>. To stop these emails, sign in on the site and choose “Unsubscribe”.`
     : 'You are receiving this because you joined zentra dev. updates. To stop these emails, sign in on the site and choose “Unsubscribe”.';
   return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center">
@@ -106,6 +109,20 @@ async function sendViaGmail(list, subject, html, text) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method === 'GET') {
+    // Open /api/send-email in a browser to check the setup (no secrets are shown).
+    let nodemailerOk = false;
+    try { require.resolve('nodemailer'); nodemailerOk = true; } catch (e) { /* not installed */ }
+    return json(res, 200, {
+      ok: true,
+      adminUidSet: !!process.env.ADMIN_UID,
+      gmailUserSet: !!process.env.GMAIL_USER,
+      gmailPasswordSet: !!process.env.GMAIL_APP_PASSWORD,
+      resendKeySet: !!process.env.RESEND_API_KEY,
+      nodemailerInstalled: nodemailerOk,
+      node: process.version
+    });
+  }
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
   try {
     const auth = String(req.headers.authorization || '');
@@ -116,7 +133,13 @@ module.exports = async function handler(req, res) {
     const admin = await verifyAdmin(idToken);
     if (!admin) return json(res, 403, { error: 'This account is not the admin.' });
 
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    let body = req.body;
+    if (typeof body === 'string') body = JSON.parse(body || '{}');
+    if (!body || typeof body !== 'object') {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+    }
     const subject = String(body.subject || '').trim().slice(0, 150);
     const message = String(body.message || '').trim().slice(0, 5000);
     const buttonText = String(body.buttonText || '').trim().slice(0, 40);
