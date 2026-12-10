@@ -235,3 +235,13 @@ header nav::before, header nav::after { display: none !important; }
 /* platform icons */
 .plat-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .plat { width: 30px; height: 30px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; color: #b8b8c0; background: rgba(255, 255, 255, 0.05); border: 1px solid #2a2a31; }
+
+/* ---------- Full-width frosted top bar ---------- */
+header { padding: 0 !important; top: 0 !important; }
+header nav, header.scrolled nav { border-radius: 0 !important; border-width: 0 0 1px 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; box-shadow: none !important; background: rgba(12, 12, 15, 0.62) !important; }
+header.scrolled nav { background: rgba(10, 10, 12, 0.78) !important; }
+.nav-logo { display: block; }
+
+/* platform icons: white circle, black glyph */
+.plat { width: 30px; height: 30px; color: #09090b !important; background: #fafafa !important; border: 0 !important; }
+.plat svg { display: block; width: 15px; height: 15px; margin: 0; }

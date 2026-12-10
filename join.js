@@ -183,7 +183,6 @@ function renderSlot() {
   slot.innerHTML = `
     <button type="button" id="zj-avatar-btn" aria-haspopup="true" aria-expanded="${menuOpen}" aria-label="Your profile" class="group inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full hover:bg-zinc-100 transition">
       <span class="zj-avatar-ring p-[2px] rounded-full"><span class="block bg-white p-[2px] rounded-full">${avatarHTML(u, 'w-8 h-8')}</span></span>
-      <span class="zj-chev text-zinc-500 transition-transform duration-300 ${menuOpen ? 'rotate-180' : ''}">${ic('chevron', 'w-3.5 h-3.5')}</span>
     </button>
     <div id="zj-menu" class="zj-menu ${menuOpen ? 'open' : ''} absolute right-0 top-full mt-3 w-[288px] max-w-[calc(100vw-2rem)] rounded-[26px] z-50 text-left overflow-hidden">
       <div class="relative px-5 pt-6 pb-4 text-center" style="background: radial-gradient(120% 100% at 50% -10%, rgba(25,136,216,0.16), rgba(25,136,216,0) 70%);">
