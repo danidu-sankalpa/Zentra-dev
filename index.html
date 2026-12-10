@@ -265,7 +265,7 @@
     /* ---------- Greeting ---------- */
     @keyframes greetFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(6deg); } }
     @keyframes greetIn { from { opacity: 0; transform: translateY(5px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-    .greet-hi { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; background: linear-gradient(95deg, #fafafa 20%, #7cc4f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .greet-hi { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; background: linear-gradient(95deg, #fafafa 20%, #7cc4f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .greet-sub { font-size: 12px; font-weight: 500; color: #8e8e98; margin-top: 2px; }
     @media (min-width: 640px) { .greet-hi { font-size: 20px; } .greet-sub { font-size: 12.5px; } }
     .greet-in { animation: greetIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -1023,7 +1023,7 @@
               </div>
 
               ${isSoon(work)
-                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">Coming soon</span>'
+                ? '<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">Coming soon</span>'
                 : `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">${ic('download', 'w-3 h-3')}${totalDownloads(work).toLocaleString()}</span>`}
             </div>
 

@@ -177,3 +177,61 @@ input, textarea, select { color-scheme: dark; }
 .pg-dot.on { background: #fafafa !important; }
 .pg-hint { color: #6a6a74 !important; }
 #app-toast, #join-toast { background: #1e1e23 !important; color: #fafafa !important; border-color: #33333b !important; }
+
+/* WhatsApp opt-in (beta popup) */
+.zb-wa-off { opacity: 0.4; filter: grayscale(0.6); pointer-events: none; }
+.zp-input:disabled { cursor: not-allowed; }
+.zp-check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: #d4d4d8; user-select: none; }
+.zp-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.zp-box { width: 22px; height: 22px; flex: none; border-radius: 7px; border: 1.5px solid #4a4a54; display: flex; align-items: center; justify-content: center; color: transparent; transition: all 0.18s; }
+.zp-check input:checked + .zp-box { background: rgb(var(--glow)); border-color: rgb(var(--glow)); color: var(--glow-ink); box-shadow: 0 0 0 3px rgba(var(--glow), 0.22); }
+.zp-check input:focus-visible + .zp-box { box-shadow: 0 0 0 3px rgba(var(--glow), 0.4); }
+
+/* =====================================================================
+   Calm pass: frosted toolbar, soft glows, no flashy animation
+   ===================================================================== */
+header nav, header.scrolled nav {
+  background: rgba(22, 22, 26, 0.58) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important; backdrop-filter: blur(18px) saturate(130%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.65) !important;
+}
+header.scrolled nav { background: rgba(18, 18, 22, 0.72) !important; }
+header nav::before, header nav::after { display: none !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header nav, header.scrolled nav { background: rgba(24, 24, 28, 0.96) !important; } }
+
+#page-glow { background: radial-gradient(75% 95% at 14% 0%, rgba(var(--glow), 0.20), rgba(var(--glow), 0) 72%), radial-gradient(55% 75% at 96% 4%, rgba(var(--glow), 0.09), rgba(var(--glow), 0) 72%) !important; }
+.phone-stage::before { background: radial-gradient(closest-side, rgba(var(--glow, 25, 136, 216), 0.14), rgba(var(--glow, 25, 136, 216), 0)) !important; }
+
+.zb-btn { animation: none !important; background: rgb(var(--glow)) !important; box-shadow: 0 6px 16px -8px rgba(var(--glow), 0.55) !important; transition: transform 0.2s, filter 0.2s; }
+.zb-btn::after { display: none !important; }
+.zb-btn .zb-flask { animation: none !important; }
+.zb-btn:hover { transform: none; filter: brightness(1.08); }
+.zb-btn:active { transform: scale(0.98); }
+.zb-btn[disabled], .zb-btn.is-off { background: #26262c !important; color: #8e8e98; box-shadow: none !important; }
+.zb-bar { animation: none; box-shadow: none; background: rgb(var(--glow)); }
+.zb-panel { animation: none; border-color: rgba(var(--glow), 0.28); background: radial-gradient(90% 140% at 0% 0%, rgba(var(--glow), 0.09), rgba(var(--glow), 0) 65%), #131316; box-shadow: none; }
+.bento-card.has-beta { border-color: rgba(var(--glow), 0.30) !important; background: radial-gradient(85% 70% at 0% 0%, rgba(var(--glow), 0.08), rgba(var(--glow), 0) 65%), linear-gradient(180deg, #151519, #121215) !important; box-shadow: none !important; }
+.bento-card.has-beta:hover { border-color: rgba(var(--glow), 0.55) !important; box-shadow: 0 14px 30px -22px rgba(var(--glow), 0.5) !important; }
+.beta-hero { box-shadow: none !important; background: radial-gradient(90% 120% at 0% 0%, rgba(124, 58, 237, 0.12), rgba(124, 58, 237, 0) 60%), #121215 !important; }
+.beta-hero::before { animation: none !important; opacity: 0.5; }
+.zp-box { box-shadow: none; }
+.zp-check input:checked + .zp-box { box-shadow: none !important; }
+.zp-input:focus { box-shadow: 0 0 0 2px rgba(var(--glow), 0.18); }
+.btn-primary-black:hover { box-shadow: none !important; }
+.zj-menu { box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8) !important; }
+.zj-card { box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8) !important; }
+
+/* WhatsApp optional link + collapsible box */
+.zb-wa-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #a1a1aa; background: none; border: 0; padding: 4px 2px; cursor: pointer; transition: color 0.2s; }
+.zb-wa-link:hover { color: #fafafa; }
+.zb-wa-chev { display: inline-flex; transition: transform 0.25s; }
+.zb-wa-link[aria-expanded="true"] .zb-wa-chev { transform: rotate(180deg); }
+.zb-wa-box { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s ease, opacity 0.25s ease; }
+.zb-wa-box.open { grid-template-rows: 1fr; opacity: 1; }
+.zb-wa-in { overflow: hidden; min-height: 0; }
+.zb-wa-off { opacity: 1; filter: none; pointer-events: auto; }
+
+/* platform icons */
+.plat-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.plat { width: 30px; height: 30px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; color: #b8b8c0; background: rgba(255, 255, 255, 0.05); border: 1px solid #2a2a31; }
